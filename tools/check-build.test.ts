@@ -22,13 +22,13 @@ test('unhashed drops the hash Vite adds', () => {
 });
 
 test('a clean build passes', () => {
-  const dir = build({ 'index.html': '<p>Hi</p>', 'scene-styles.json': '{}', 'assets/app-x1y2z3w4.js': 'const story = "launch"', ...songs });
+  const dir = build({ 'index.html': '<p>Hi</p>', 'scene-files.json': '{}', 'assets/app-x1y2z3w4.js': 'const story = "launch"', ...songs });
   assert.deepEqual(checkBuild(dir), []);
   rmSync(dir, { recursive: true });
 });
 
 test('a fact-check list in the JavaScript fails', () => {
-  const dir = build({ 'scene-styles.json': '{}', 'assets/onScreen-kmHCxDyL.js': 'x={unconfirmed:["The year"]}', ...songs });
+  const dir = build({ 'scene-files.json': '{}', 'assets/onScreen-kmHCxDyL.js': 'x={unconfirmed:["The year"]}', ...songs });
   assert.equal(checkBuild(dir).length, 1);
   rmSync(dir, { recursive: true });
 });
@@ -36,15 +36,15 @@ test('a fact-check list in the JavaScript fails', () => {
 test('a song outside the playlist fails, and so does a missing one', () => {
   const [first, ...rest] = Object.keys(songs);
   assert.ok(first);
-  const dir = build({ 'scene-styles.json': '{}', ...Object.fromEntries(rest.map(path => [path, ''])), 'assets/house-melodic-01-AbCd1234.m4a': '' });
+  const dir = build({ 'scene-files.json': '{}', ...Object.fromEntries(rest.map(path => [path, ''])), 'assets/house-melodic-01-AbCd1234.m4a': '' });
   const problems = checkBuild(dir);
   assert.equal(problems.length, 2);
   assert.ok(problems.some(p => p.startsWith('house-melodic-01.m4a ships')));
   rmSync(dir, { recursive: true });
 });
 
-test('a build without scene-styles.json fails', () => {
+test('a build without scene-files.json fails', () => {
   const dir = build({ 'index.html': '', ...songs });
-  assert.ok(checkBuild(dir).some(p => p.startsWith('scene-styles.json is missing')));
+  assert.ok(checkBuild(dir).some(p => p.startsWith('scene-files.json is missing')));
   rmSync(dir, { recursive: true });
 });

@@ -39,6 +39,7 @@ export const motionTokens = {
     slow: { value: 320, description: 'Content entering the page, such as expanded experience details.' },
     settle: { value: 500, description: 'Something new rolling into place after a setting changes: a display control\'s new icon, the headline\'s new words.' },
     load: { value: 1000, description: 'A chart\'s data loading into place, such as a bar growing, eased with coast as charting libraries do. The MBC videos\' charts load over the same second.' },
+    shimmer: { value: 3000, description: 'A demo still loading after a second and a half in view: one quiet band of light drifting across its empty frame, then a pause, repeated until the demo arrives.' },
     sweep: { value: 1400, description: 'A light passing once across the home headline when music starts.' },
     roomLightIn: { value: 750, description: 'After hours: the soft light under the pointer coming up as the pointer enters the room.' },
     roomLightOut: { value: 2400, description: 'After hours: the soft light under the pointer fading after the pointer leaves the room.' },

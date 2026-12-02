@@ -43,8 +43,8 @@ export function checkBuild(dir: string): string[] {
       if (text.includes(marker.text)) problems.push(`${relative(dir, file)} has "${marker.text}": ${marker.why}.`);
     }
   }
-  if (!all.some(path => path === join(dir, 'scene-styles.json'))) problems.push('scene-styles.json is missing: demos would wait on every failed stylesheet (apps/site/scene-styles.ts).');
-  if (all.some(path => path.includes(`${join(dir, '.vite')}`))) problems.push("Vite's manifest (.vite) ships; scene-styles.ts should delete it.");
+  if (!all.some(path => path === join(dir, 'scene-files.json'))) problems.push('scene-files.json is missing: demos would run without fetching their files first (apps/site/scene-files.ts).');
+  if (all.some(path => path.includes(`${join(dir, '.vite')}`))) problems.push("Vite's manifest (.vite) ships; scene-files.ts should delete it.");
   const songs = all.filter(path => extname(path) === '.m4a').map(path => unhashed(path.split('/').pop() ?? ''));
   const wanted = playlist.map(track => track.file);
   for (const song of songs) if (!wanted.includes(song)) problems.push(`${song} ships, but it isn't in the playlist (content/src/playlist.ts).`);

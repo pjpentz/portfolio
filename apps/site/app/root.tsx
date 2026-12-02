@@ -8,6 +8,7 @@ import '@portfolio/tokens/fonts.css';
 import '@portfolio/tokens/tokens.css';
 import './site.css';
 import { hasRoomBelow, ROOMS, roomOf } from './after-hours/rooms.ts';
+import { sceneLists } from './scene-files.ts';
 import { musicLibrary } from './music.ts';
 // Dev only: the studio's options link opens the site in a theme, or as touch (options.ts).
 import './options.ts';
@@ -19,19 +20,10 @@ const settingsScript = displaySettingsScript();
 // Music plays this playlist of recorded tracks. Only their URLs: nothing loads until someone presses play.
 music.setLibrary(musicLibrary);
 
-// Each scene's stylesheets (scene-styles.ts writes the file at build), fetched
-// only once a stylesheet has failed, so a demo waits on its own and no other's.
-let sceneStyles: Promise<Record<string, string[]> | undefined> | undefined;
-setSceneStylesheets(async id => {
-  // Any failure, including a body cut off after the headers, falls back to waiting on every failed stylesheet.
-  sceneStyles ??= fetch('/scene-styles.json')
-    .then(response => (response.ok ? (response.json() as Promise<Record<string, string[]>>) : undefined))
-    .catch(() => undefined);
-  const styles = await sceneStyles;
-  // A fetch that failed, often in the same dropped connection, is tried again next time rather than kept.
-  if (!styles) sceneStyles = undefined;
-  return styles?.[id];
-});
+// Each scene's stylesheets, from the list of its files (app/scene-files.ts), so
+// after a stylesheet fails a demo waits on its own and no other's. Without the
+// list, it waits on every failed stylesheet.
+setSceneStylesheets(async id => (await sceneLists().catch(() => null))?.[id]?.css);
 
 export const links: Route.LinksFunction = () => [
   // A placeholder icon, the wordmark's initials, until the launch designs the real one.
@@ -40,6 +32,10 @@ export const links: Route.LinksFunction = () => [
   // text draws in Inter from the first paint rather than swapping from a fallback.
   // Every typeface but Editorial uses it; it's the same file the stylesheet names.
   { rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+  // The list of each demo's files (app/scene-files.ts), fetched with the page rather
+  // than when the first demo nears the screen, so no demo waits a round trip for it.
+  // A built site only: the dev server has none.
+  ...(import.meta.env.PROD ? [{ rel: 'preload', href: '/scene-files.json', as: 'fetch', crossOrigin: 'anonymous' } as const] : []),
 ];
 
 /**

@@ -1,6 +1,6 @@
 {
   "extends": "../../../tsconfig.base.json",
-  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "types": ["node"] },
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "types": ["node", "vite/client"] },
   // The public copy of the repo has no tests here (tools/publish.ts leaves out the lab's), and an
   // empty "files" keeps tsc from treating no inputs as an error.
   "files": [],

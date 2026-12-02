@@ -35,3 +35,11 @@
 
 /* Muted, not subtle: placeholders and the failed-load fallback carry information. */
 .media-frame-placeholder { color: var(--color-text-muted); }
+
+/* The failed-load label inside a player, which fills the frame: centred like the frame's own. */
+.media-frame :where(.demo-playback, .hero-playback) > .media-frame-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}

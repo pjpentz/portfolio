@@ -1,4 +1,5 @@
-// A demo's scene code: one more try after a failed download, then the failure.
+// A demo's scene code: tries again after a failed download, the failure shown after
+// two in a row, and more tries while the page is open until it loads.
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, mock, test } from 'node:test';
 import { setShare } from './dom.ts';
@@ -77,6 +78,70 @@ test('leaving the page cancels a waiting retry', async () => {
   assert.equal(calls, 1);
 });
 
+/** A loader that fails its first `failures` calls, then loads. */
+function flaky(failures: number) {
+  const scene = { id: 'scene' };
+  const counter = { calls: 0 };
+  const load = (() => (++counter.calls <= failures ? Promise.reject(new Error('offline')) : Promise.resolve(scene))) as unknown as Load;
+  return { scene, counter, load };
+}
+
+test('a scene that keeps failing keeps trying, further apart, and loads in the end', async () => {
+  const { scene, counter, load } = flaky(3);
+  await show(load);
+  await act(async () => mock.timers.tick(2000));
+  await settle();
+  assert.equal(counter.calls, 2);
+  assert.equal(state.failed, true);
+  await act(async () => mock.timers.tick(2000));
+  await settle();
+  assert.equal(counter.calls, 2, 'the third try waits longer');
+  await act(async () => mock.timers.tick(2000));
+  await settle();
+  assert.equal(counter.calls, 3);
+  await act(async () => mock.timers.tick(8000));
+  await settle();
+  assert.equal(counter.calls, 4);
+  assert.equal(state.scene, scene);
+  assert.equal(state.failed, false, 'the failure clears once it loads');
+});
+
+test('the connection coming back tries at once', async () => {
+  const { scene, counter, load } = flaky(2);
+  await show(load);
+  await act(async () => mock.timers.tick(2000));
+  await settle();
+  assert.equal(state.failed, true);
+  await act(async () => { window.dispatchEvent(new Event('online')); });
+  await settle();
+  assert.equal(counter.calls, 3);
+  assert.equal(state.scene, scene);
+});
+
+test('a failed scene away from the screen waits until it nears it again', async () => {
+  const { scene, counter, load } = flaky(1);
+  await show(load);
+  const host = container.querySelector('[data-host]') as Element;
+  await act(async () => setShare(host, 0));
+  await act(async () => mock.timers.tick(30000));
+  await settle();
+  assert.equal(counter.calls, 1, 'no tries while it is away');
+  await act(async () => setShare(host, 1));
+  await settle();
+  assert.equal(counter.calls, 2);
+  assert.equal(state.scene, scene);
+});
+
+test('once loaded, it stops listening', async () => {
+  const { counter, load } = flaky(0);
+  await show(load);
+  assert.equal(counter.calls, 1);
+  await act(async () => { window.dispatchEvent(new Event('online')); });
+  await act(async () => mock.timers.tick(30000));
+  await settle();
+  assert.equal(counter.calls, 1);
+});
+
 const { restoreFailedStylesheets, setSceneStylesheets } = await import('../src/demo/DemoPlayback.tsx');
 const HREF = '/assets/scene-AbCd1234.css';
 
@@ -152,5 +217,17 @@ test('a stylesheet lookup that fails falls back to every failed stylesheet', asy
   again().dispatchEvent(new Event('load'));
   assert.equal(await restored, true);
   setSceneStylesheets(undefined);
+  old.remove();
+});
+
+test('scenes retrying together share one request for a failed stylesheet', async () => {
+  const { old, again } = failedStylesheet();
+  const first = restoreFailedStylesheets('a');
+  const second = restoreFailedStylesheets('b');
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  const link = again();
+  assert.equal((document.head.append as unknown as { mock: { callCount: () => number } }).mock.callCount(), 1, 'one request, not one per scene');
+  link.dispatchEvent(new Event('load'));
+  assert.deepEqual(await Promise.all([first, second]), [true, true]);
   old.remove();
 });

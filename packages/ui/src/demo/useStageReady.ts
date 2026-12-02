@@ -2,6 +2,11 @@ import { useLayoutEffect, useState, type RefObject } from 'react';
 
 /** The longest a demo waits for its images and fonts before it shows anyway. */
 const MOST_MS = 4000;
+/**
+ * The same over a still, which shows the frame meanwhile, so a slow connection
+ * keeps the still rather than fading in a scene whose screenshots are missing.
+ */
+const MOST_OVER_STILL_MS = 15000;
 
 /**
  * Whether a freshly mounted demo has everything it draws: the images inside it
@@ -11,7 +16,7 @@ const MOST_MS = 4000;
  * the frame the still shows. A demo whose files are already loaded, such as a
  * hero carried over from its home card, is ready before its first paint.
  */
-export function useStageReady(host: RefObject<HTMLElement | null>): boolean {
+export function useStageReady(host: RefObject<HTMLElement | null>, overStill = false): boolean {
   const [ready, setReady] = useState(false);
   useLayoutEffect(() => {
     const element = host.current;
@@ -26,7 +31,7 @@ export function useStageReady(host: RefObject<HTMLElement | null>): boolean {
     const done = () => {
       if (alive) setReady(true);
     };
-    const timer = setTimeout(done, MOST_MS);
+    const timer = setTimeout(done, overStill ? MOST_OVER_STILL_MS : MOST_MS);
     void Promise.all([
       ...images.map(image => image.decode().catch(() => undefined)),
       document.fonts?.ready,
@@ -35,6 +40,6 @@ export function useStageReady(host: RefObject<HTMLElement | null>): boolean {
       alive = false;
       clearTimeout(timer);
     };
-  }, [host]);
+  }, [host, overStill]);
   return ready;
 }

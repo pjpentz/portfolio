@@ -528,6 +528,7 @@
   --motion-duration-slow: 320ms;
   --motion-duration-settle: 500ms;
   --motion-duration-load: 1000ms;
+  --motion-duration-shimmer: 3000ms;
   --motion-duration-sweep: 1400ms;
   --motion-duration-roomLightIn: 750ms;
   --motion-duration-roomLightOut: 2400ms;

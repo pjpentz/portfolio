@@ -42,20 +42,20 @@ export function HeroPlayback({ load, lift = 'subtle', placeholder, still }: Hero
   return (
     <div ref={host} className="hero-playback" data-lift={lift}>
       {still && <DemoStill {...still} />}
-      {scene && <Playing scene={scene} host={host} />}
-      {failed && placeholder && !still && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
+      {scene && <Playing scene={scene} host={host} overStill={!!still} />}
+      {failed && !scene && placeholder && !still && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
     </div>
   );
 }
 
-function Playing({ scene, host }: { scene: SceneDefinition; host: RefObject<HTMLDivElement | null> }) {
+function Playing({ scene, host, overStill }: { scene: SceneDefinition; host: RefObject<HTMLDivElement | null>; overStill: boolean }) {
   const settings = useOptionalDisplaySettings();
   const reduced = useReducedMotion() || forcedReducedMotion();
   const [visible] = useInView(host);
   const tabVisible = useTabVisible();
   const stage = useRef<HTMLDivElement>(null);
   // Hidden on its first frame until its images and fonts are in, so the still stays up meanwhile.
-  const ready = useStageReady(stage);
+  const ready = useStageReady(stage, overStill);
   const live = visible && tabVisible && !reduced && ready;
   // Leaving the screen, hiding the tab or reduced motion stops it at once:
   // nobody is watching it stop. Opening the card holds its frame (below), and

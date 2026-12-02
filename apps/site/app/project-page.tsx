@@ -34,7 +34,7 @@ export function ProjectPage({ slug, hrefFor = path => path }: { slug: ProjectSlu
             layout="stacked"
           />
         }
-        media={<ProjectMedia media={project.hero} label={project.name} />}
+        media={<ProjectMedia media={project.hero} label={project.name} priority />}
         width="wide"
       />
 
@@ -56,14 +56,17 @@ export function ProjectPage({ slug, hrefFor = path => path }: { slug: ProjectSlu
   );
 }
 
-/** A coded demo when the scene exists, a figure built for the page, otherwise a labeled 4:3 placeholder. */
-function ProjectMedia({ media, label }: { media: Media; label: string }) {
+/**
+ * A coded demo when the scene exists, a figure built for the page, otherwise a
+ * labeled 4:3 placeholder. `priority` fetches its still at once: only the hero's.
+ */
+function ProjectMedia({ media, label, priority = false }: { media: Media; label: string; priority?: boolean }) {
   if (media.figure === 'mbc-outcomes') return <Outcomes {...mbcOutcomes} />;
   const load = media.demo ? demos[media.demo] : undefined;
   return (
     <MediaFrame placeholder={media.placeholder}>
       {/* Keyed by demo: the route stays mounted between projects, and each demo loads its own scene. */}
-      {load && <DemoPlayback key={media.demo} load={load} label={label} placeholder={media.placeholder} frozen={media.frozen} still={media.demo ? heroStill(media.demo, 'page', true) : undefined} />}
+      {load && <DemoPlayback key={media.demo} load={load} label={label} placeholder={media.placeholder} frozen={media.frozen} still={media.demo ? heroStill(media.demo, 'page', priority) : undefined} />}
     </MediaFrame>
   );
 }

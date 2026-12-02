@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './demo-still.css';
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -31,9 +31,11 @@ export type DemoStillProps = {
 };
 
 /**
- * A hero's opening frame as an image, under the stage, so a slow connection
+ * A demo's opening frame as an image, under the stage, so a slow connection
  * shows the work at once instead of an empty card. The live demo fades in over
- * it on the same frame and covers it; if the scene's code fails, it stays.
+ * it on the same frame and covers it; while the scene's code can't load, it
+ * stays. An image that fails is asked for again when the connection returns,
+ * or a few seconds later.
  *
  * It's placed in CSS with the camera's own framing (frameShot in the demo
  * engine), so it lines up at every card size before any script runs: the
@@ -53,25 +55,53 @@ export function DemoStill({ motion, reduced, priority = false }: DemoStillProps)
   if (!samePlace(motion, reduced)) throw new Error('A still and its reduced-motion still must share one frame.');
   const [shown, setShown] = useState(priority);
   useEffect(() => setShown(true), []);
+  const [attempt, setAttempt] = useState(0);
+  const [broken, setBroken] = useState(false);
+  const image = useRef<HTMLImageElement>(null);
+  // The priority still is in the prerendered page, so it can fail before React
+  // is listening: a request that already ended without a picture counts too.
+  useEffect(() => {
+    const img = image.current;
+    if (img?.complete && img.naturalWidth === 0) setBroken(true);
+  }, [shown, attempt]);
+  useEffect(() => {
+    if (!broken) return;
+    const again = () => {
+      setBroken(false);
+      setAttempt(count => count + 1);
+    };
+    const timer = setTimeout(again, RETRY_MS);
+    window.addEventListener('online', again);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('online', again);
+    };
+  }, [broken]);
   if (!shown) return null;
   return (
     <div className="demo-still" aria-hidden="true">
-      <picture>
+      {/* A new picture each attempt, so the browser asks for its file again. */}
+      <picture key={attempt}>
         {SOURCES.map(({ media, image, theme, card }) => (
           <source key={media} media={media} srcSet={(image === 'reduced' ? reduced : motion)[theme][card]} />
         ))}
         <img
+          ref={image}
           src={motion.light.large}
           alt=""
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
+          onError={() => setBroken(true)}
           style={placement(motion)}
         />
       </picture>
     </div>
   );
 }
+
+/** How long a still that failed to load waits before asking again, unless the connection returns first. */
+const RETRY_MS = 8000;
 
 const SMALL = '(max-width: 767px)';
 const DARK = '(prefers-color-scheme: dark)';

@@ -5,7 +5,7 @@ import { archive } from '@portfolio/content/archive';
 import { profile } from '@portfolio/content';
 import { flags } from '@portfolio/content/flags';
 import { projectSlugs } from '@portfolio/content/paths';
-import { writeSceneStyles } from './scene-styles.ts';
+import { writeSceneFiles } from './scene-files.ts';
 
 // Static site: every route is prerendered to HTML at build time, then runs as
 // one app, so display settings and playing demos survive page changes.
@@ -26,7 +26,7 @@ export default {
   async buildEnd({ reactRouterConfig }) {
     const client = join(reactRouterConfig.buildDirectory, 'client');
     await copyFile(join(client, '404', 'index.html'), join(client, '404.html'));
-    writeSceneStyles(client);
+    writeSceneFiles(client);
     // Search engines' map of the site: every prerendered page but the 404, at its address on the site.
     const pages = (Array.isArray(reactRouterConfig.prerender) ? reactRouterConfig.prerender : []).filter(path => path !== '/404');
     const urls = pages.map(path => `  <url><loc>${new URL(path, profile.site).href}</loc></url>`).join('\n');
