@@ -1,0 +1,536 @@
+/* The design system page. Styled only with portfolio tokens, so it doubles as
+   a check that they work together. Rhythm: 32 between blocks, 16 from a
+   heading to its content, 8 inside a tile; 12 only inside small controls. */
+
+/* The page's own layering. Raised surfaces are lighter than what they sit on, as on
+   the site: in Light, white sections on the card gray; in Dark, card-gray sections on
+   the page's near-black. Hover and selection inside a section step lighter again. A
+   sample keeps the real surface it's used on, whatever the section's color. */
+.system {
+  --ds-backdrop: var(--color-surface-card);
+  --ds-raised: var(--color-surface-page);
+  --ds-hover: var(--color-surface-hover);
+  --ds-selected: var(--color-surface-pressed);
+  --ds-card-edge: none;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--ds-backdrop);
+  color: var(--color-text-primary);
+  font-family: var(--font-body-family);
+  color-scheme: light;
+}
+.system[data-theme='dark'] {
+  --ds-backdrop: var(--color-surface-page);
+  --ds-raised: var(--color-surface-card);
+  --ds-hover: color-mix(in srgb, var(--color-surface-card), var(--color-surface-pressed));
+  --ds-selected: var(--color-surface-pressed);
+  /* A card-gray sample sits on a card-gray section here, so it takes a hairline. */
+  --ds-card-edge: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+  color-scheme: dark;
+}
+/* The inspector docks as a third column: the page reflows beside it instead of being covered. */
+.system:has(> .ds-inspector) { grid-template-columns: 224px minmax(0, 1fr) 360px; }
+.system :where(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+.system :where(ul, ol) { list-style: none; }
+.system code { font-family: var(--font-mono-family); }
+/* Zero specificity, so portfolio components keep their own focus/ring. */
+.system :where(:focus-visible) { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+/* Navigation ------------------------------------------------------------- */
+
+.ds-nav {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  height: 100dvh;
+  /* Not a scroll area, so the toolbar's menus can open over the page. */
+  z-index: 20;
+  padding: var(--space-16) var(--space-12);
+  border-right: var(--stroke-default) solid var(--color-border-subtle);
+}
+.ds-nav a { color: inherit; text-decoration: none; }
+.ds-nav-head { display: grid; gap: var(--space-8); }
+.ds-nav-brand { padding: var(--space-4) var(--space-8); }
+.ds-nav-brand span { color: var(--color-text-muted); }
+.ds-nav-sections { display: grid; align-content: start; gap: var(--space-24); min-height: 0; overflow-y: auto; }
+.ds-nav-group { display: grid; gap: var(--space-2); }
+.ds-nav-group p { padding: var(--space-4) var(--space-8); color: var(--color-text-muted); }
+.ds-nav-group a { display: block; padding: var(--space-4) var(--space-8); border-radius: var(--radius-8); color: var(--color-text-secondary); }
+.ds-nav-group a:hover { color: var(--color-text-primary); }
+.ds-nav-group a[aria-current] { background: var(--ds-raised); color: var(--color-text-primary); }
+/* Phones only: the button that opens the sections. */
+.ds-nav .ds-nav-more { display: none; }
+
+/* The way out to Figma: its own row under a divider, marked as external. */
+.ds-nav .ds-nav-figma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding: var(--space-12) var(--space-8) var(--space-4);
+  border-top: var(--stroke-default) solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+.ds-nav .ds-nav-figma .ds-icon { color: var(--color-icon-muted); }
+.ds-nav .ds-nav-figma:hover, .ds-nav .ds-nav-figma:hover .ds-icon { color: var(--color-text-primary); }
+
+.ds-icon { display: block; flex: none; }
+
+/* View controls: a row of icon buttons under the brand. */
+.ds-toolbar { display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-4); }
+.ds-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+.ds-tool:hover { background: var(--ds-raised); color: var(--color-icon-primary); }
+.ds-tool[aria-expanded='true'], .ds-tool[aria-pressed='true'] { background: var(--ds-raised); color: var(--color-icon-primary); box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+.ds-aa { font-family: var(--font-display-family); }
+/* The shared tooltip, over the menus below the toolbar. */
+.ds-tool .tooltip { z-index: 40; }
+/* In the sidebar the first button sits at the window's left edge, so its tooltip lines up with the button's left side. */
+@media (min-width: 768px) {
+  .ds-toolbar > .ds-tool:first-child .tooltip { left: 0; transform: translate(0, calc(-1 * var(--space-2))); }
+  .ds-toolbar > .ds-tool:first-child .tooltip[data-open] { transform: none; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .ds-toolbar > .ds-tool:first-child .tooltip { transform: none; }
+}
+
+.ds-menu-anchor { position: relative; }
+/* Menus open down from the toolbar. */
+.ds-menu {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  left: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 192px;
+  padding: var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-page);
+  box-shadow: var(--shadow-panel);
+}
+.ds-menu-title { padding: var(--space-4) var(--space-8); color: var(--color-text-muted); }
+.ds-menu [role='menuitemradio'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-menu [role='menuitemradio']:hover, .ds-menu [role='menuitemradio']:focus { outline: none; background: var(--color-surface-hover); }
+.ds-menu-label { flex: 1; }
+.ds-menu-check { width: var(--size-icon); color: var(--color-icon-primary); }
+
+/* Page ------------------------------------------------------------------- */
+
+.ds-page { min-width: 0; }
+.ds-main {
+  display: grid;
+  gap: var(--layout-card-gap);
+  max-width: var(--layout-width-hero);
+  margin: 0 auto;
+  padding: var(--layout-page-top) var(--layout-gutter) var(--layout-page-bottom);
+}
+.ds-main, .ds-section, .ds-section-body, .ds-group { min-width: 0; }
+
+.ds-intro { display: grid; gap: var(--space-16); padding-bottom: var(--space-24); }
+.ds-lead { max-width: var(--layout-width-column); color: var(--color-text-secondary); }
+.ds-sync { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); color: var(--color-text-muted); }
+
+.ds-section {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-32);
+  border-radius: var(--radius-16);
+  background: var(--ds-raised);
+  scroll-margin-top: var(--space-64);
+}
+.ds-section-body { display: grid; gap: var(--space-24); }
+/* A light divider between subsections, centered in the space between them. */
+.ds-section-body > * + * { padding-top: var(--space-24); border-top: var(--stroke-default) solid var(--color-border-subtle); }
+
+.ds-group { display: grid; gap: var(--space-16); }
+.ds-group > h3 { color: var(--color-text-primary); }
+.ds-list { display: grid; gap: var(--space-2); max-width: var(--layout-width-column); }
+/* Rows and tiles pad their hover fill; pull them out by that padding so their content lines up with the headings. */
+.ds-list, .ds-type-list { margin-inline: calc(-1 * var(--space-8)); }
+.ds-tiles, .ds-ctiles { margin-inline: calc(-1 * var(--space-4)); }
+
+/* Items: every hoverable, inspectable token. */
+.ds-item {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-item:hover { background: var(--ds-hover); }
+.ds-item[aria-expanded='true'] { background: var(--ds-selected); }
+/* Changed in the last sync: a dot after the name. */
+.ds-item[data-changed] .ds-row-name::after {
+  content: '';
+  display: inline-block;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin-left: var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-inspect-measure);
+  vertical-align: 1px;
+}
+.ds-row-name { color: var(--color-text-secondary); }
+.ds-muted { color: var(--color-text-muted); }
+
+/* Tiles ------------------------------------------------------------------ */
+
+.ds-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-16) var(--space-8); }
+.ds-tiles.is-wide { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ds-tiles.is-ramp { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: var(--space-16) var(--space-2); }
+.ds-tile { display: grid; gap: var(--space-8); padding: var(--space-4); }
+.ds-tile-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* A color role as itself: no frame except where the role is a surface or a border. */
+.ds-sample { display: flex; align-items: center; height: var(--space-64); }
+.ds-sample.is-fill { border-radius: var(--radius-8); box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+.ds-sample.is-border { box-sizing: border-box; border: var(--stroke-default) solid; border-radius: var(--radius-8); background: var(--color-surface-card); }
+.ds-sample.is-icons { gap: var(--space-12); }
+.ds-sample.is-on-inverse { justify-content: center; border-radius: var(--radius-8); background: var(--color-surface-inverse); }
+.ds-mark-focus { width: var(--space-48); height: var(--space-24); margin-left: var(--space-4); border-radius: var(--radius-full); background: var(--color-surface-card); outline: 2px solid; outline-offset: 2px; }
+/* In a section the card gray can be the section's own color, so these sit in the backdrop's
+   color there. The inspector's previews keep the card gray of each theme. */
+.ds-section .ds-sample.is-border, .ds-section .ds-mark-focus { background: var(--ds-backdrop); }
+.ds-mark-measure { box-sizing: border-box; width: var(--space-64); height: var(--space-8); border-inline: var(--stroke-default) solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% var(--stroke-default) no-repeat; }
+
+/* Every tile shows its sample on the surface it's used on, here and in Components:
+   the page, with a hairline, by default; a card's gray for what floats on a card
+   (windows, panels, focus, the player). One rule, so the tiles read as one set. */
+.ds-tile-visual { display: flex; align-items: center; justify-content: center; height: var(--space-96); border-radius: var(--radius-8); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+.ds-tile-visual[data-surface='card'] { background: var(--color-surface-card); box-shadow: var(--ds-card-edge); }
+.ds-tile-visual.is-tall { height: var(--space-128); }
+.ds-shape-radius { width: 40px; height: 40px; box-sizing: border-box; border: var(--stroke-default) solid var(--color-text-primary); background: var(--color-surface-page); }
+.ds-shape-stroke { width: var(--space-48); height: 0; border-top: 0 solid var(--color-text-primary); }
+.ds-shape-size { display: grid; place-items: center; outline: var(--stroke-default) dashed var(--color-inspect-measure); color: var(--color-icon-primary); }
+.ds-window-sample { display: block; width: 136px; height: 80px; overflow: hidden; border-radius: var(--radius-8); background: var(--color-surface-page); }
+.ds-window-bar { display: flex; gap: var(--space-4); padding: var(--space-8); border-bottom: var(--stroke-default) solid var(--color-border-subtle); }
+.ds-window-bar i { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-border-strong); }
+.ds-panel-sample { display: block; width: 96px; height: var(--space-64); border-radius: var(--radius-8); background: var(--color-surface-page); }
+.ds-focus-sample { display: inline-block; padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); background: var(--color-surface-page); color: var(--color-text-primary); }
+
+/* Typography ------------------------------------------------------------- */
+
+.ds-typefaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-16); }
+.ds-typeface {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--ds-backdrop);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-typeface:hover { box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-strong); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+.ds-typeface[aria-pressed='true'] { box-shadow: inset 0 0 0 var(--stroke-default) var(--color-text-primary); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+.ds-typeface .type-label-sm { color: var(--color-text-muted); }
+.ds-type-list { display: grid; gap: var(--space-8); }
+.ds-type-row { display: grid; grid-template-columns: var(--space-96) minmax(0, 1fr); gap: var(--space-16); align-items: baseline; padding: var(--space-8); }
+.ds-type-sample { display: grid; gap: var(--space-4); min-width: 0; }
+.ds-type-meta { color: var(--color-text-muted); }
+
+/* Spacing and layout ----------------------------------------------------- */
+
+.ds-space-row { display: grid; grid-template-columns: var(--space-32) minmax(0, 1fr); gap: var(--space-16); align-items: center; padding: var(--space-4) var(--space-8); }
+.ds-space-row .type-mono-sm { color: var(--color-text-muted); text-align: right; }
+.ds-space-bar { display: block; min-width: var(--stroke-default); height: var(--space-8); border-radius: var(--radius-full); background: var(--color-inspect-measure); }
+.ds-measure-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, var(--space-64)); gap: var(--space-16); align-items: baseline; padding: var(--space-4) var(--space-8); }
+.ds-measure-row > span:not(:first-child) { color: var(--color-text-muted); text-align: right; }
+.ds-measure-row > span[data-active] { color: var(--color-text-primary); }
+.ds-measure-head { align-items: end; padding-bottom: var(--space-8); }
+.ds-measure-head > span:not(:first-child) { display: grid; }
+/* A name and a value, for timings a bar would misread as durations. */
+.ds-value-row { display: grid; grid-template-columns: var(--space-96) minmax(0, 1fr); gap: var(--space-16); align-items: baseline; padding: var(--space-4) var(--space-8); }
+.ds-value-row .type-mono-sm { color: var(--color-text-muted); }
+.ds-easing { overflow: visible; color: var(--color-text-primary); }
+.ds-easing path { stroke: currentColor; stroke-width: var(--stroke-icon); }
+.ds-easing-frame { stroke: var(--color-border-subtle); stroke-width: var(--stroke-default); }
+.ds-width-row { display: grid; grid-template-columns: var(--space-96) minmax(0, 1fr) var(--space-48); gap: var(--space-16); align-items: center; padding: var(--space-4) var(--space-8); }
+.ds-width-row .type-mono-sm { color: var(--color-text-muted); text-align: right; }
+.ds-width-track { height: var(--space-8); }
+.ds-width-bar { display: block; height: 100%; border-radius: var(--radius-full); background: var(--color-inspect-measure); }
+
+/* Tables ----------------------------------------------------------------- */
+
+.ds-table-wrap { overflow-x: auto; }
+.ds-table { width: 100%; border-collapse: collapse; }
+.ds-table caption { padding-bottom: var(--space-8); color: var(--color-text-muted); text-align: left; }
+.ds-section-body > .ds-table-wrap:only-child caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ds-table th, .ds-table td { padding: var(--space-8) var(--space-16) var(--space-8) 0; border-bottom: var(--stroke-default) solid var(--color-border-subtle); font-weight: inherit; text-align: left; vertical-align: top; }
+.ds-table thead th { color: var(--color-text-muted); }
+.ds-table tbody th { min-width: 240px; }
+.ds-table tbody th > * { display: block; }
+.ds-table tbody th code { margin-top: var(--space-2); color: var(--color-text-secondary); }
+.ds-table tbody th span { margin-top: var(--space-2); color: var(--color-text-muted); }
+.ds-table td { color: var(--color-text-secondary); white-space: nowrap; }
+.ds-table [data-active] { color: var(--color-text-primary); }
+.ds-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-8);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+  vertical-align: -1px;
+}
+.ds-link, .ds-alias {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Zero specificity, so a .type-* class on the button sets its size. */
+:where(.ds-link, .ds-alias) { font: inherit; }
+.ds-link { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+.ds-link:hover { text-decoration-color: currentColor; }
+.ds-alias { color: var(--color-text-secondary); }
+.ds-alias:hover { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hover card ------------------------------------------------------------- */
+
+.ds-popover {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-width: min(280px, calc(100vw - var(--space-16)));
+  overflow-wrap: anywhere;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-panel);
+}
+.ds-popover code, .ds-popover-value { color: var(--color-text-secondary); }
+
+/* Inspector -------------------------------------------------------------- */
+
+.ds-inspector {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  height: 100dvh;
+  overflow-y: auto;
+  padding: var(--space-24);
+  border-left: var(--stroke-default) solid var(--color-border-subtle);
+  background: var(--color-surface-page);
+  color: inherit;
+  font: inherit;
+}
+dialog.ds-inspector { margin: 0; max-width: none; max-height: none; border: 0; border-left: var(--stroke-default) solid var(--color-border-subtle); left: auto; }
+dialog.ds-inspector::backdrop { background: color-mix(in srgb, var(--color-text-primary), transparent 80%); }
+.ds-inspector-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
+.ds-inspector-head > div { display: grid; gap: var(--space-4); }
+.ds-inspector-head p { color: var(--color-text-muted); }
+.ds-inspector-head h2:focus:not(:focus-visible) { outline: none; }
+.ds-icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-32);
+  height: var(--space-32);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-8)) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+.ds-icon-button:hover { background: var(--color-surface-hover); color: var(--color-icon-primary); }
+
+/* A hairline round the preview, so the half in the panel's own theme doesn't read as empty space. */
+.ds-preview { display: grid; place-items: center; overflow: hidden; min-height: var(--space-128); padding: var(--space-16); border: var(--stroke-default) solid var(--color-border-subtle); border-radius: var(--radius-12); background: var(--color-surface-card); overflow-wrap: anywhere; }
+.ds-preview.is-split { grid-template-columns: 1fr 1fr; padding: 0; }
+/* Each cell is the page surface of its theme, like the tiles. */
+.ds-preview-cell {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: var(--space-128);
+  padding: var(--space-16);
+  background: var(--color-surface-page);
+}
+.ds-preview-cell:has(.ds-window-sample, .ds-panel-sample, .ds-focus-sample) { background: var(--color-surface-card); }
+/* Its own class, so a component drawn in the cell, such as Tooltip, keeps its own text color. */
+.ds-preview-theme { color: var(--color-text-muted); }
+.ds-preview .ds-sample.is-fill, .ds-preview .ds-sample.is-border { width: 100%; }
+.ds-preview .ds-space-bar { max-width: 100%; }
+.ds-preview .ds-window-sample { width: 100%; max-width: 136px; }
+.ds-inspector-description { color: var(--color-text-secondary); }
+.ds-inspector-change { padding: var(--space-8) var(--space-12); border-radius: var(--radius-8); background: var(--color-inspect-area); }
+
+.ds-block { display: grid; gap: var(--space-8); padding-top: var(--space-16); border-top: var(--stroke-default) solid var(--color-border-subtle); }
+.ds-block > h3 { color: var(--color-text-muted); }
+.ds-values > div { display: grid; grid-template-columns: var(--space-96) minmax(0, 1fr); gap: var(--space-8); padding: var(--space-4) 0; }
+.ds-values dt { color: var(--color-text-muted); }
+.ds-values > div[data-active] dt { color: var(--color-text-primary); }
+.ds-values dd { display: grid; justify-items: start; gap: var(--space-2); overflow-wrap: anywhere; }
+.ds-values dd .type-label-sm { color: var(--color-text-muted); }
+.ds-used { display: grid; gap: var(--space-4); }
+.ds-used li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-8); }
+.ds-used li > span { color: var(--color-text-muted); }
+
+.ds-copy {
+  display: grid;
+  grid-template-columns: var(--space-48) minmax(0, 1fr) var(--size-icon);
+  align-items: center;
+  gap: var(--space-8);
+  width: calc(100% + var(--space-16));
+  margin: 0 calc(-1 * var(--space-8));
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-copy:hover { background: var(--color-surface-hover); }
+.ds-copy > .type-label-sm { color: var(--color-text-muted); }
+.ds-copy code { overflow-wrap: anywhere; user-select: text; }
+.ds-copy-icon { color: var(--color-icon-muted); opacity: 0; }
+.ds-copy:hover .ds-copy-icon, .ds-copy:focus-visible .ds-copy-icon, .ds-copy[data-copied] .ds-copy-icon { opacity: 1; }
+.ds-copy[data-copied] .ds-copy-icon { color: var(--color-icon-primary); }
+.ds-copy-error { color: var(--color-text-secondary); }
+.ds-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Narrow windows --------------------------------------------------------- */
+
+/* Below 1100px there's no room to dock: the inspector floats over the page instead. */
+@media (max-width: 1099px) {
+  .system:has(> .ds-inspector) { grid-template-columns: 224px minmax(0, 1fr); }
+  .ds-inspector { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; width: min(360px, 100vw); height: auto; box-shadow: var(--shadow-panel); }
+}
+/* The Layout collection's Mobile mode, below its 640px breakpoint. */
+@media (max-width: 639px) {
+  .ds-section { padding: var(--space-16); }
+  .ds-type-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .ds-measure-row { grid-template-columns: minmax(0, 1fr) repeat(3, var(--space-48)); gap: var(--space-8); overflow-wrap: anywhere; }
+}
+/* Phones: the navigation becomes a bar that stays at the top of the window, with the settings and a button for the sections. */
+@media (max-width: 767px) {
+  /* A block, so the bar's sticky range is the whole page rather than its own grid row. */
+  .system { display: block; }
+  .ds-nav { position: sticky; top: 0; height: auto; padding: var(--space-8) var(--space-16); border-right: 0; border-bottom: var(--stroke-default) solid var(--color-border-subtle); background: var(--ds-backdrop); }
+  .ds-nav .ds-nav-figma { display: none; }
+  .ds-nav-head { display: flex; align-items: center; gap: var(--space-4); }
+  .ds-nav-brand { margin-right: auto; }
+  .ds-nav .ds-nav-more { display: grid; }
+  /* It sits at the screen's edge, so its tooltip lines up with the button's right side. */
+  .ds-nav-more .tooltip { left: auto; right: 0; transform: translate(0, calc(-1 * var(--space-2))); }
+  .ds-nav-more .tooltip[data-open] { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-nav-more .tooltip { transform: none; }
+  }
+  .ds-nav-sections { display: none; }
+  /* Open, the sections drop down like the Typeface menu. */
+  .ds-nav-sections[data-open] {
+    position: absolute;
+    top: calc(100% + var(--space-4));
+    right: var(--space-16);
+    display: grid;
+    gap: var(--space-8);
+    min-width: 224px;
+    max-height: calc(100dvh - var(--space-64));
+    overflow-y: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-12);
+    background: var(--color-surface-page);
+    box-shadow: var(--shadow-panel);
+  }
+  .ds-nav-sections .ds-nav-group a:hover, .ds-nav-sections .ds-nav-group a[aria-current] { background: var(--color-surface-hover); color: var(--color-text-primary); }
+  .ds-menu { left: auto; right: 0; }
+}
+
+/* Components -------------------------------------------------------------- */
+
+/* Each variant or state as a tile, like the tokens: the live component, inert,
+   on the page's surface, its label under it, and one button over the whole tile. */
+.ds-ctiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: var(--space-16) var(--space-8); }
+.ds-ctiles.is-icons { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.ds-ctile { position: relative; display: grid; align-content: start; gap: var(--space-8); padding: var(--space-4); border-radius: var(--radius-8); }
+.ds-ctile:has(.ds-ctile-hit:hover) { background: var(--ds-hover); }
+.ds-ctile:has(.ds-ctile-hit[aria-expanded='true']) { background: var(--ds-selected); }
+.ds-ctile:has(.ds-ctile-hit:focus-visible) { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.ds-ctile-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  min-height: var(--space-96);
+  padding: var(--space-16);
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--color-surface-page);
+  box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
+  color: var(--color-text-primary);
+}
+.ds-ctile-visual[data-surface='card'] { padding: 0; background: var(--color-surface-card); box-shadow: var(--ds-card-edge); }
+.ds-ctile-visual[data-surface='card'] > * { flex: 1; }
+.ds-ctile.is-small .ds-ctile-visual { min-height: var(--space-64); color: var(--color-icon-primary); }
+.ds-ctile-hit { position: static; padding: 0; }
+.ds-ctile-hit:hover, .ds-ctile-hit[aria-expanded='true'] { background: none; }
+.ds-ctile-hit:focus-visible { outline: none; }
+.ds-ctile-hit::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-8); }
+
+/* A demo's pill sits on the card the way a demo carries it. */
+.ds-player { position: relative; height: var(--space-96); border-radius: var(--radius-8); background: var(--color-surface-card); }
+/* The pill's card fills its tile, so it carries the tile's edge. */
+.ds-ctile-visual > .ds-player { box-shadow: var(--ds-card-edge); }
+
+/* The inspector's component details. */
+.ds-preview-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-12); color: var(--color-icon-primary); }
+.ds-preview .ds-player { width: 100%; }
+.ds-notes { display: grid; gap: var(--space-4); margin: 0; padding: 0; color: var(--color-text-secondary); list-style: none; }
+.ds-inspector-link { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--color-text-secondary); text-decoration: none; }
+.ds-inspector-link:hover { color: var(--color-text-primary); }

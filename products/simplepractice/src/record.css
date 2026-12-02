@@ -1,0 +1,105 @@
+/* A measure's results page and its scoring-guide drawer, from Patrick's Figma
+   (View results, frames 52, 53 and 55). Page coordinates, 1440 wide. */
+
+.sp-record { position: absolute; inset: 0; }
+.sp-record-page { position: absolute; left: 0; top: 0; width: 1440px; height: 1402px; }
+.sp-record-page > *, .sp-record-body > * { position: absolute; }
+.sp-record-body { left: 0; top: 0; width: 100%; height: 100%; }
+.sp-record-band { position: absolute; left: 204px; right: 0; top: 56px; height: 88px; background: var(--sp-surface-default); }
+
+.sp-record-title { left: 276px; top: 160px; display: flex; justify-content: space-between; width: 1100px; }
+.sp-record-name { font-size: 18px; line-height: 24px; font-weight: 600; }
+.sp-record-completed { font-size: 12px; line-height: 20px; color: var(--sp-text-secondary); }
+.sp-record-actions { display: flex; gap: 8px; margin-top: 12px; }
+.sp-icon-button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--sp-smoke-200); color: var(--sp-smoke-700); }
+.sp-icon-button.is-hover { background: var(--sp-smoke-300); }
+
+.sp-score-card, .sp-interpretation { top: 228px; height: 200px; border: 1px solid var(--sp-border-default); border-radius: 8px; background: var(--sp-surface-default); }
+.sp-score-card { left: 276px; width: 352px; }
+.sp-score-title { margin-top: 23px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; }
+.sp-score-card .sp-gauge { left: 88px; top: 63px; }
+
+.sp-interpretation { left: 652px; width: 724px; padding: 23px; }
+.sp-interpretation-title { display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.sp-interpretation-title svg { color: var(--sp-smoke-700); }
+.sp-interpretation p { margin: 12px 0 0; }
+.sp-interpretation p:first-of-type { margin-top: 16px; }
+.sp-interpretation b { font-weight: 600; }
+.sp-guide-link { position: absolute; left: 23px; top: 131px; padding: 4px 2px; color: var(--sp-text-link); font-weight: 600; line-height: 24px; }
+.sp-guide-link.is-hover, .sp-guide-link.is-pressed { color: var(--sp-ocean-700); text-decoration: underline; text-underline-offset: 2px; }
+
+.sp-answers { left: 276px; top: 452px; width: 1100px; border: 1px solid var(--sp-border-default); border-radius: 4px; overflow: hidden; }
+.sp-answers-head, .sp-answer { display: grid; grid-template-columns: 46px 465px 240px 104px 104px 139px; }
+.sp-answers-head { grid-template-columns: 511px 240px 104px 104px 139px; height: 55px; padding-top: 17px; border-bottom: 3px solid var(--sp-border-default); font-weight: 600; }
+.sp-answers-head span { padding: 0 16px; }
+.sp-answers-head span:first-child { padding-left: 15px; }
+.sp-answers-head span:nth-child(n + 3) { text-align: right; }
+.sp-answers-prompt { height: 40px; padding: 11px 15px; border-bottom: 1px solid var(--sp-border-default); background: var(--sp-table-head); font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-answers-prompt b { font-weight: 600; }
+.sp-answer { border-bottom: 1px solid var(--sp-border-default); background: var(--sp-surface-default); }
+.sp-answer:last-child { border-bottom: 0; }
+.sp-answer.is-hover { background: var(--sp-row-hover); }
+.sp-answer > span { padding: 16px 16px 15px; }
+.sp-answer > .sp-answer-number { padding: 16px 8px 15px 15px; font-weight: 600; text-align: center; }
+.sp-answer > .sp-answer-question { padding-left: 0; }
+.sp-answer-score { border-left: 1px solid var(--sp-border-default); border-right: 1px solid var(--sp-border-default); text-align: right; }
+.sp-answer-change { display: flex; align-items: flex-start; justify-content: flex-end; }
+.sp-answer-change svg { margin-top: 4px; }
+.sp-answer-change.is-better { color: var(--sp-mint-800); }
+.sp-answer-change.is-worse { color: var(--sp-wine-800); }
+
+.sp-sources { left: 276px; top: 1231px; width: 1140px; }
+.sp-sources-title { font-size: 16px; line-height: 24px; font-weight: 600; }
+.sp-sources p { margin: 12px 0 0; }
+.sp-sources i { display: block; width: 16px; height: 1px; margin-top: 24px; background: var(--sp-smoke-500); }
+.sp-sources .sp-disclaimer { width: 524px; font-size: 12px; line-height: 16px; }
+
+/* A saved note, at the top of the page above the score, as a sticky note: a lemon
+   card with NOTE and a quiet menu for edit and delete, then the text and who wrote
+   it and when, both in the page's own ink. Colors in colors.css (--sp-note-*). */
+.sp-saved-note { left: 276px; top: 228px; width: 1100px; height: 100px; padding: 12px 12px 14px 23px; border: 1px solid var(--sp-note-edge); border-radius: 8px; background: var(--sp-note-fill); color: var(--sp-text-primary); }
+.sp-saved-note-head { display: flex; align-items: center; height: 28px; }
+.sp-saved-note-head b { color: var(--sp-note-label); font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+.sp-saved-note-action { display: grid; margin-left: auto; place-items: center; width: 28px; height: 28px; border-radius: 4px; color: var(--sp-smoke-700); }
+.sp-saved-note-action.is-hover { background: color-mix(in srgb, var(--sp-note-edge) 45%, transparent); }
+.sp-saved-note p { margin: 0; font-size: 16px; line-height: 24px; }
+.sp-saved-note-meta { margin-top: 4px; font-size: 12px; line-height: 16px; }
+
+
+/* ---------- Drawers: the scoring guide and Add note ---------- */
+
+.sp-backdrop { position: absolute; inset: 0; z-index: 3; background: rgb(0 0 0 / 25%); }
+/* 8px from the window's top, right and bottom edges, whatever the window's height. */
+.sp-drawer {
+  position: absolute;
+  left: 816px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 3;
+  width: 616px;
+  border-radius: 4px;
+  background: var(--sp-surface-default);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 6%);
+}
+.sp-drawer-head { position: relative; height: 80px; padding: 24px; border-bottom: 1px solid var(--sp-border-default); font-size: 24px; line-height: 32px; font-weight: 500; }
+.sp-drawer-close { position: absolute; left: 564px; top: 24px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; color: var(--sp-text-secondary); }
+.sp-drawer-close.is-hover { background: var(--sp-smoke-200); }
+.sp-guide-table { width: 568px; margin: 30px 24px 0; border: 1px solid var(--sp-border-default); border-radius: 4px; overflow: hidden; }
+.sp-guide-row { display: grid; grid-template-columns: 108px 460px; height: 52px; border-bottom: 1px solid var(--sp-border-default); }
+.sp-guide-row:last-child { border-bottom: 0; }
+.sp-guide-row.is-head { height: 52px; border-bottom-width: 3px; font-weight: 600; }
+.sp-guide-row span { display: flex; align-items: center; gap: 12px; padding: 0 15px; }
+.sp-guide-row span:first-child { border-right: 1px solid var(--sp-border-default); }
+.sp-guide-row.is-head span:first-child { border-right: 0; }
+.sp-guide-row i { width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.sp-guide-row i.is-sky { --tone: var(--sp-sky-500); }
+.sp-guide-row i.is-wine { --tone: var(--sp-wine-600); }
+.sp-guide-citation { width: 484px; margin: 16px 24px 0; }
+
+.sp-note-editor { margin: 32px 24px 0; border: 1px solid var(--sp-smoke-300); border-radius: 4px; background: var(--sp-surface-default); }
+.sp-note-editor.is-focused { border-color: var(--sp-ocean-800); box-shadow: 0 0 0 3px var(--sp-ocean-200); }
+.sp-note-editor .sp-editor-tools { padding: 8px 12px 0; color: var(--sp-text-secondary); }
+.sp-note-editor-text { min-height: 60px; padding: 8px 16px 12px; font-size: 16px; line-height: 24px; }
+.sp-note-editor-placeholder { color: var(--sp-smoke-400); }
+.sp-drawer-foot { position: absolute; left: 24px; right: 24px; bottom: 0; display: flex; align-items: center; justify-content: flex-end; height: 80px; border-top: 1px solid var(--sp-border-default); }
+.sp-caret { display: inline-block; width: 1px; height: 20px; margin-left: 1px; vertical-align: -4px; background: var(--sp-text-primary); }

@@ -1,0 +1,75 @@
+/* Saywave transform scene. Real size: 1 world pixel = 1 UI pixel.
+   The pill and canvases come from @portfolio/ui-saywave, scoped under .sw.
+   The Slack window is a host-app replica. Patrick asked that it feel like
+   Slack, so its type sizes and spacing are Slack's, measured from
+   docs/context/projects/saywave/slack-layout-reference.png, and product
+   replicas keep their product's values. Only its colors, radius and shadow
+   come from the portfolio's tokens. The caption is portfolio UI and uses a
+   type class (.type-lead in World.tsx). */
+
+.sx-scene *,
+.sx-scene *::before,
+.sx-scene *::after { box-sizing: border-box; }
+
+.sx-world { position: relative; }
+
+/* ---------- Slack window ---------- */
+
+.sx-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: var(--color-surface-page);
+  box-shadow: var(--demo-window-shadow);
+  color: var(--color-text-primary);
+  font-family: var(--font-body-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+.sx-window svg { flex: none; }
+
+/* The channel header doubles as the title bar: traffic lights, then the channel. */
+.sx-header { display: flex; flex: none; align-items: center; gap: 6px; height: 48px; padding: 0 20px 0 16px; border-bottom: var(--stroke-default) solid var(--color-border-subtle); font-size: 16px; font-weight: 600; }
+.sx-header svg:last-child { color: var(--color-icon-muted); }
+/* macOS traffic lights: the window is active, so they're colored. */
+.sx-lights { display: flex; gap: 8px; margin-right: 16px; }
+.sx-lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.sx-lights i:nth-child(2) { background: #febc2e; }
+.sx-lights i:nth-child(3) { background: #28c840; }
+
+/* The messages, anchored to the bottom like Slack's. */
+/* Tight above the messages, roomier above the composer, so the conversation breathes. */
+.sx-pane { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 16px 20px 48px; }
+.sx-message { display: flex; gap: 12px; }
+.sx-message-body { font-size: 15px; line-height: 22px; }
+.sx-message-head { display: flex; align-items: baseline; gap: 8px; }
+.sx-author { font-weight: 600; }
+.sx-time { color: var(--color-text-muted); font-size: 12px; }
+
+/* Initials tile: Slack's square avatars, without photos. */
+.sx-avatar { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; font-size: 13px; font-weight: 600; background: var(--color-surface-pressed); color: var(--color-text-secondary); }
+
+/* The composer. */
+.sx-composer { display: flex; align-items: center; gap: 10px; height: 48px; margin: 0 12px 16px; padding: 0 12px 0 10px; border: var(--stroke-default) solid var(--color-border-strong); border-radius: var(--radius-12); background: var(--color-surface-page); }
+.sx-composer-plus { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-surface-card); color: var(--color-text-secondary); }
+.sx-composer-field { position: relative; flex: 1; min-width: 0; font-size: 15px; line-height: 22px; white-space: nowrap; }
+.sx-placeholder { position: absolute; left: 0; top: 0; color: var(--color-text-muted); }
+.sx-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--color-text-primary); }
+/* The loop's clear: the text fades in place while the caret sits at the start. */
+.sx-clearing { position: absolute; left: 0; top: 0; }
+.sx-composer-send { display: flex; color: var(--color-text-subtle); }
+.sx-composer-send[data-ready] { color: var(--color-text-primary); }
+
+/* ---------- Caption ---------- */
+
+/* The words as spoken, between the window and the pill, on the desktop. */
+.sx-caption {
+  position: absolute;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  white-space: pre;
+  color: var(--color-text-primary);
+}

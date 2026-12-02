@@ -1,0 +1,15 @@
+/* Touch target: on a coarse pointer, a link or control smaller than 44px gets an
+   invisible hit area that size around its middle, without changing how it looks.
+   Pressable controls take it through pressable.css; a text link opts in with
+   .touch-target. Keep 16px between two 28px targets, or their areas overlap. */
+
+@media (pointer: coarse) {
+  :where(.pressable, .touch-target) { position: relative; }
+
+  :where(.pressable, .touch-target)::after {
+    --touch-target: 44px;
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - var(--touch-target)) / 2)); /* allow-literal: the 44px touch target, not page spacing */
+  }
+}

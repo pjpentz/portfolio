@@ -1,0 +1,24 @@
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-24);
+  /* Figma strokes sit inside the frame: 8px of padding includes the 1px divider. */
+  padding-bottom: calc(var(--space-8) - var(--stroke-default));
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.section-heading-title {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.section-heading-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Phones push the meta to the end of the row, as in the Figma mobile template. */
+@media (max-width: 639px) {
+  .section-heading-title { flex: 1; }
+}

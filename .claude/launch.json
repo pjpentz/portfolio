@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "pnpm --filter @portfolio/site exec react-router dev --host 127.0.0.1 --port \"$PORT\" --strictPort"
+      ],
+      "port": 5190,
+      "autoPort": true
+    },
+    {
+      "name": "site-build",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "serve"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "studio",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "pnpm --filter @portfolio/studio exec vite --host 127.0.0.1 --port \"$PORT\" --strictPort"
+      ],
+      "port": 5180,
+      "autoPort": true
+    }
+  ]
+}

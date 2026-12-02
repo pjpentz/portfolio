@@ -1,0 +1,137 @@
+.tooltip {
+  position: absolute;
+  /* 8px from the control's outer edge; 100% stops inside its 1px border. */
+  bottom: calc(100% + var(--space-8) + var(--stroke-default));
+  left: 50%;
+  z-index: 10;
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+  cursor: default;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, var(--space-2));
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-exit),
+    transform var(--motion-duration-base) var(--motion-easing-exit),
+    visibility 0s var(--motion-duration-base);
+}
+
+/* The pointer can cross the 8px gap onto the tooltip without closing it. */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--space-8);
+}
+
+.tooltip[data-open] {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-enter),
+    transform var(--motion-duration-base) var(--motion-easing-enter),
+    visibility 0s;
+}
+
+/* To the right, centred on the control, rising in from the left. */
+.tooltip.is-right {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + var(--space-8) + var(--stroke-default));
+  transform: translate(calc(-1 * var(--space-2)), -50%);
+}
+
+.tooltip.is-right::after {
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  left: auto;
+  width: var(--space-8);
+  height: auto;
+}
+
+.tooltip.is-right[data-open] { transform: translate(0, -50%); }
+
+/* Above or below, flush with the control's end rather than centred, for a control at
+   the edge of the screen, so the words stay on it. */
+.tooltip.is-end {
+  right: 0;
+  left: auto;
+  transform: translate(0, var(--space-2));
+}
+
+.tooltip.is-end[data-open] { transform: none; }
+
+/* Below, for controls at the top of a view, dropping in from above. */
+.tooltip.is-bottom {
+  top: calc(100% + var(--space-8) + var(--stroke-default));
+  bottom: auto;
+  transform: translate(-50%, calc(-1 * var(--space-2)));
+}
+
+.tooltip.is-bottom::after {
+  top: auto;
+  bottom: 100%;
+}
+
+.tooltip.is-bottom[data-open] { transform: translate(-50%, 0); }
+.tooltip.is-bottom.is-end { transform: translate(0, calc(-1 * var(--space-2))); }
+.tooltip.is-bottom.is-end[data-open] { transform: none; }
+
+.tooltip.is-inline {
+  position: static;
+  display: inline-block;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* It fades in place; one already rising when reduced motion turns on stops at once. */
+  .tooltip {
+    transform: translate(-50%, 0);
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-exit),
+      visibility 0s var(--motion-duration-base);
+  }
+
+  .tooltip[data-open] {
+    transform: translate(-50%, 0);
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-enter),
+      visibility 0s;
+  }
+
+  .tooltip.is-right,
+  .tooltip.is-right[data-open] { transform: translate(0, -50%); }
+
+  .tooltip.is-bottom,
+  .tooltip.is-bottom[data-open] { transform: translate(-50%, 0); }
+
+  .tooltip.is-end,
+  .tooltip.is-end[data-open],
+  .tooltip.is-bottom.is-end { transform: none; }
+
+  .tooltip.is-inline { transform: none; }
+}
+
+/* With a small icon before the words: the icon at 12 px, centred on the words. */
+.tooltip.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tooltip-icon {
+  width: var(--space-12);
+  height: var(--space-12);
+  flex: none;
+}

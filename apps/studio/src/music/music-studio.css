@@ -1,0 +1,227 @@
+/* ?view=music: the live player in the hero, its states, and the takes to keep or cut. Studio only. */
+
+.ms-root {
+  min-height: 100vh;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms-root :where(h1, h2, h3, p, ul, figure) { margin: 0; }
+.ms-root ul { padding: 0; list-style: none; }
+.ms-root a { color: inherit; text-decoration: none; }
+.ms-muted { color: var(--color-text-muted); }
+.ms-space { flex: 1; }
+
+.ms-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  min-height: var(--space-64);
+  padding: var(--space-8) var(--space-24);
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+  background: var(--color-surface-page);
+}
+
+.ms-bar h1 { font-weight: inherit; }
+
+/* Patrick's transport: a row of its own under the bar's choices. */
+.ms-transport {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ms-transport .segment { margin: 0 var(--space-8) 0 var(--space-4); }
+.ms-transport .segment:disabled, .ms-transport .icon-button:disabled { opacity: 0.4; cursor: default; }
+
+.ms-now {
+  display: inline-flex;
+  gap: var(--space-8);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--layout-section-gap);
+  padding: 0 var(--layout-gutter) var(--layout-section-gap);
+}
+
+.ms-main > * {
+  width: 100%;
+  max-width: var(--layout-width-column);
+}
+
+/* The hero at the site's own size, with room under it for the open panel. */
+.ms-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 720px;
+  padding-top: var(--space-32);
+}
+
+.ms-note { max-width: var(--layout-width-prose); padding-top: 320px; }
+
+.ms-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* The boards are wider than the column, so the states sit two across, each wide enough for its panel, or one across on a phone. */
+.ms-main > .ms-section { max-width: 1120px; }
+
+.ms-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: var(--space-32) var(--space-24);
+}
+
+.ms-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.ms-stage {
+  position: relative;
+  height: 264px;
+  padding: var(--space-24);
+  overflow: hidden;
+  border: var(--stroke-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-page);
+}
+
+.ms-stage .music-menu { animation: none; }
+
+/* A closed control needs only its row. */
+.ms-stage[data-closed] { height: 120px; }
+
+/* The rail frame: the stack in the bottom left, as on a page. */
+.ms-stage[data-rail] { display: flex; align-items: flex-end; }
+
+.ms-still-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-page);
+}
+
+.ms-frame figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Takes. */
+
+.ms-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border: var(--stroke-default) dashed var(--color-border-strong);
+  border-radius: var(--radius-12);
+}
+
+.ms-empty code {
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-card);
+}
+
+.ms-takes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.ms-channel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.ms-channel-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.ms-take-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.ms-take {
+  display: grid;
+  grid-template-columns: 28px 160px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) 0;
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.ms-take[data-pick='cut'] { opacity: 0.45; }
+.ms-set { color: var(--color-text-primary); }
+
+.ms-play {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-icon-primary);
+}
+
+.ms-take-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ms-wave {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ms-wave svg { display: block; width: 100%; height: 100%; }
+.ms-wave path { fill: none; stroke-width: 1; }
+.ms-wave-rest { stroke: var(--color-border-strong); }
+.ms-wave-played { stroke: var(--color-text-primary); }
+
+.ms-wave:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: var(--radius-8);
+  box-shadow: var(--focus-ring);
+}
+
+.ms-pick {
+  display: inline-flex;
+  gap: var(--space-4);
+}
+
+/* The rail frames: three icons stacked, and the player below Music while it plays. */
+.ms-stage[data-rail][data-closed] { height: 232px; }

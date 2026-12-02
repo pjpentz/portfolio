@@ -1,0 +1,123 @@
+/* Simplified Chrome window, real size. Its colors sit on the demo stage, whose
+   data-theme picks the set. The window outline, radius and shadow come from
+   @portfolio/demo-engine/look.css; the download bubble keeps Chrome's own. */
+
+.demo-stage {
+  --kit-chrome-frame: #f8f9fa;
+  --kit-chrome-light: #dadce0;
+  --kit-chrome-address: #eceef1;
+  --kit-chrome-text: #1f1f1f;
+  --kit-chrome-muted: #474747;
+  --kit-chrome-blue: #0b57d0;
+  --kit-chrome-tool-hover: rgb(31 31 31 / 8%);
+  --kit-chrome-tool-open: rgb(31 31 31 / 12%);
+  --kit-chrome-bubble: #fff;
+  --kit-chrome-pulse: #e9eef6;
+  --kit-chrome-page: #fff;
+}
+
+.demo-stage[data-theme='dark'] {
+  --kit-chrome-frame: #25272c;
+  --kit-chrome-light: #4a4d55;
+  --kit-chrome-address: #1b1c20;
+  --kit-chrome-text: #e3e3e3;
+  --kit-chrome-muted: #c4c7c5;
+  --kit-chrome-blue: #a8c7fa;
+  --kit-chrome-tool-hover: rgb(227 227 227 / 10%);
+  --kit-chrome-tool-open: rgb(227 227 227 / 16%);
+  --kit-chrome-bubble: #2b2d31;
+  --kit-chrome-pulse: #33373e;
+  --kit-chrome-page: #141414;
+}
+
+.kit-chrome, .kit-chrome *, .kit-chrome *::before, .kit-chrome *::after { box-sizing: border-box; }
+
+.kit-chrome {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: var(--kit-chrome-page);
+  box-shadow: var(--demo-window-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.kit-chrome-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  background: var(--kit-chrome-frame);
+  border-bottom: 1px solid var(--demo-window-edge);
+  color: var(--kit-chrome-muted);
+}
+.kit-chrome-lights { display: flex; gap: 8px; }
+.kit-chrome-lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--kit-chrome-light); }
+.kit-chrome-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--kit-chrome-address);
+  font-size: 14px;
+  color: var(--kit-chrome-muted);
+}
+.kit-chrome-address span { color: var(--kit-chrome-text); }
+.kit-chrome-tools { display: flex; gap: 4px; }
+.kit-chrome-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.kit-chrome-tool.is-hover { background: var(--kit-chrome-tool-hover); }
+.kit-chrome-tool.is-open { background: var(--kit-chrome-tool-open); }
+.kit-chrome-tool.is-pressed { background: color-mix(in srgb, var(--kit-chrome-tool-open), var(--kit-chrome-text) 8%); }
+.kit-chrome-downloads { color: color-mix(in srgb, var(--kit-chrome-blue) var(--tint, 0%), var(--kit-chrome-muted)); }
+.kit-chrome-ring { position: absolute; inset: 0; width: 32px; height: 32px; transform: rotate(-90deg); }
+.kit-chrome-ring circle { fill: none; stroke: var(--kit-chrome-blue); stroke-width: 2; stroke-linecap: round; }
+
+.kit-chrome-page { position: relative; height: calc(100% - 48px); overflow: hidden; }
+
+/* Chrome's download bubble and the rising download indicators. */
+.kit-chrome-bubble {
+  position: absolute;
+  top: 47px;
+  right: 31px;
+  width: 320px;
+  border-radius: 16px;
+  background: var(--kit-chrome-bubble);
+  color: var(--kit-chrome-text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%), 0 4px 8px 3px rgb(0 0 0 / 12%);
+}
+.kit-chrome-download { display: flex; align-items: flex-start; gap: 18px; padding: 14px 16px 14px 26px; }
+.kit-chrome-file { display: grid; place-items: center; flex: none; width: 16px; height: 20px; color: var(--kit-chrome-muted); }
+.kit-chrome-name { display: block; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+.kit-chrome-meta { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--kit-chrome-muted); }
+.kit-chrome-pulse {
+  position: absolute;
+  top: -8px;
+  right: 28px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--kit-chrome-pulse);
+  color: var(--kit-chrome-blue);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 2px 6px rgb(0 0 0 / 16%);
+}
+
+/* A window with no browser chrome, for apps that carry their own frame. */
+.kit-window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  box-shadow: var(--demo-window-shadow);
+}

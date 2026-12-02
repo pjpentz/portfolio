@@ -1,0 +1,96 @@
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  border-radius: var(--radius-12);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A press dips the card a touch, so a tap is felt before the page grows it into
+   the hero. With reduced motion it dims instead. */
+.project-card-media {
+  border: var(--stroke-default) solid var(--color-border-invisible);
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.project-card:active .project-card-media { transform: scale(0.99); }
+
+/* Under the card: the name in the text's own colour, and the info a step quieter
+   and a little apart from it, evened into two lines if it ever runs long. */
+.project-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.project-card-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+/* A year on the name's line: the name at the left, the year at the right edge, on
+   one baseline. */
+.project-card-text:has(.project-card-date) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: var(--space-16);
+}
+.project-card-text:has(.project-card-date) .project-card-info { grid-column: 1 / -1; }
+
+.project-card-date { color: var(--color-text-muted); }
+
+.project-card-info {
+  max-width: 34em;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+/* The arrow waits for hover or keyboard focus, then comes in toward where it
+   points. Touch has no hover, so it never shows there. */
+.project-card-name .icon {
+  color: var(--color-icon-secondary);
+  opacity: 0;
+  transform: translate(calc(-1 * var(--space-2)), var(--space-2));
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-exit),
+    transform var(--motion-duration-base) var(--motion-easing-exit);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-card-name .icon {
+    opacity: 1;
+    transform: none;
+    transition-timing-function: var(--motion-easing-enter);
+  }
+}
+
+.project-card:focus-visible .project-card-name .icon {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyboard focus rings the card itself, in place of the site's ring round the whole
+   link, so the ring doesn't run round the name. */
+.project-card:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: none;
+}
+.project-card:focus-visible .project-card-media { box-shadow: var(--focus-ring); }
+
+/* Reduced motion: the arrow fades in where it stands, and a press dims the card. */
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-card-name .icon { transform: none; }
+
+  .project-card:active .project-card-media {
+    opacity: 0.88;
+    transform: none;
+  }
+}

@@ -1,0 +1,276 @@
+/* GummyGrab board scene. Everything is real size: 1 world pixel = 1 UI pixel.
+   Window and panel shadows come from @portfolio/demo-engine/look.css. This file
+   styles Figma UI3 (canvas, toolbar, quick actions, selection), the plugin's
+   board, and the macOS Finder window and drag image. */
+
+.gg-board {
+  /* Figma UI3 */
+  --fig-canvas: #f5f5f5;
+  --fig-surface: #fff;
+  --fig-text: rgb(0 0 0 / 90%);
+  --fig-text-secondary: rgb(0 0 0 / 50%);
+  --fig-text-tertiary: rgb(0 0 0 / 35%);
+  --fig-icon-secondary: rgb(0 0 0 / 55%);
+  --fig-field: #f5f5f5;
+  --fig-hover: #f5f5f5;
+  --fig-pressed: #e6e6e6;
+  --fig-divider: #e6e6e6;
+  --fig-blue: #0d99ff;
+  --fig-section: #ebebeb;
+  --fig-label-border: #bfbfbf;
+  --fig-mode-shadow: 0 0 0 0.5px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 10%);
+  /* macOS Finder */
+  --finder-bg: #fff;
+  --finder-text: #262626;
+  --finder-header: #8a8a8a;
+  --finder-line: #e5e5e5;
+  --finder-selection: #0a5ad9;
+  --finder-glass: rgb(255 255 255 / 92%);
+  --finder-glass-edge: 0 0 0 0.5px rgb(0 0 0 / 8%), 0 1px 4px rgb(0 0 0 / 12%);
+  --finder-icon: #5c5c5c;
+}
+
+.gg-board[data-theme='dark'] {
+  --fig-canvas: #1e1e1e;
+  --fig-surface: #2c2c2c;
+  --fig-text: rgb(255 255 255 / 90%);
+  --fig-text-secondary: rgb(255 255 255 / 50%);
+  --fig-text-tertiary: rgb(255 255 255 / 35%);
+  --fig-icon-secondary: rgb(255 255 255 / 55%);
+  --fig-field: #383838;
+  --fig-hover: #383838;
+  --fig-pressed: #444;
+  --fig-divider: #444;
+  --fig-section: #2c2c2c;
+  --fig-label-border: #4d4d4d;
+  --fig-mode-shadow: 0 0 0 0.5px rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 40%);
+  --finder-bg: #232323;
+  --finder-text: #e8e8e8;
+  --finder-header: #8e8e8e;
+  --finder-line: #383838;
+  --finder-glass: rgb(255 255 255 / 9%);
+  --finder-glass-edge: 0 0 0 0.5px rgb(255 255 255 / 10%), 0 1px 4px rgb(0 0 0 / 30%);
+  --finder-icon: #dcdcdc;
+}
+
+.gg-board *, .gg-board *::before, .gg-board *::after { box-sizing: border-box; }
+
+/* The Figma window: its canvas fills the world. */
+.gb-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: var(--fig-canvas);
+  box-shadow: var(--demo-window-shadow);
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  color: var(--fig-text);
+}
+.gb-world img { display: block; max-width: none; }
+.gb-spot, .gb-drop { position: absolute; left: 0; top: 0; }
+.gb-spot { width: 2px; height: 2px; }
+
+/* ---------- Import grid, selection, marquee ---------- */
+
+.gb-import, .gb-board { position: absolute; inset: 0; }
+.gb-import-shot, .gb-import-svg { position: absolute; }
+.gb-import-svg { display: flex; align-items: center; justify-content: center; gap: 1.4px; }
+.gb-import-svg i { width: 1.6px; height: 1.6px; border-radius: 50%; background: var(--fig-blue); }
+.gb-import .is-outlined { outline: 1px solid var(--fig-blue); outline-offset: -0.5px; }
+
+.gb-selection { position: absolute; outline: 1px solid var(--fig-blue); outline-offset: -0.5px; }
+.gb-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border: 1px solid var(--fig-blue);
+  border-radius: 1px;
+  background: #fff;
+}
+.gb-size {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--fig-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.gb-marquee { position: absolute; border: 1px solid var(--fig-blue); background: rgb(13 153 255 / 8%); }
+
+/* ---------- The plugin's board ---------- */
+
+.gb-section-label {
+  position: absolute;
+  padding: 0 6px;
+  border: 1px solid var(--fig-label-border);
+  border-radius: 5px;
+  background: var(--fig-section);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.gb-section { position: absolute; background: var(--fig-section); }
+.gb-shot { position: absolute; }
+/* Figma's 16px link text at the board's 12.5% zoom. Scaled rather than set at 2px,
+   which some browsers would round up. */
+.gb-url {
+  position: absolute;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: underline;
+  transform: scale(0.125);
+  transform-origin: 0 0;
+  white-space: nowrap;
+}
+
+/* ---------- Toolbar ---------- */
+
+.gb-toolbar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: var(--fig-surface);
+  box-shadow: var(--demo-panel-shadow);
+}
+.gb-tool-group { display: flex; }
+.gb-tool {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  color: var(--fig-text);
+}
+.gb-tool.is-current, .gb-tool.is-open { background: var(--fig-blue); color: #fff; }
+.gb-tool.is-hover { background: var(--fig-hover); }
+.gb-tool.is-pressed:not(.is-open) { background: var(--fig-pressed); }
+/* Carets sit 1px right of their slot's center in Figma, so the slot is 18px wide. */
+.gb-caret { display: grid; place-items: center; width: 18px; height: 32px; margin-right: 7px; color: var(--fig-text); }
+.gb-divider { align-self: stretch; width: 1px; margin: 0 8px; background: var(--fig-divider); }
+.gb-modes { display: flex; gap: 2px; margin-left: 0.5px; padding: 1px; border-radius: 7px; background: var(--fig-field); }
+.gb-modes > span { display: grid; place-items: center; width: 28px; height: 30px; border-radius: 6px; color: var(--fig-icon-secondary); }
+.gb-modes > .is-current { background: var(--fig-surface); color: var(--fig-blue); box-shadow: var(--fig-mode-shadow); }
+
+/* ---------- Quick actions ---------- */
+
+.gb-panel {
+  position: absolute;
+  overflow: hidden;
+  padding: 8px;
+  border-radius: 13px;
+  background: var(--fig-surface);
+  box-shadow: var(--demo-panel-shadow);
+  font-size: 13px;
+  line-height: 16px;
+}
+.gb-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 8px 0 6px;
+  border-radius: 6px;
+  background: var(--fig-field);
+  color: var(--fig-text-tertiary);
+}
+.gb-placeholder { position: relative; flex: 1; color: var(--fig-text-tertiary); }
+.gb-text-caret { position: absolute; left: -1px; top: 0; width: 1px; height: 16px; background: var(--fig-text); }
+.gb-search-image { color: var(--fig-text); }
+.gb-tabs { display: flex; gap: 8px; margin-top: 8px; font-size: 11px; line-height: 24px; color: var(--fig-text-secondary); }
+.gb-tabs > span { padding: 0 8px; border-radius: 5px; }
+.gb-tabs > .is-current { background: var(--fig-field); color: var(--fig-text); font-weight: 500; }
+.gb-group { margin: 12px 0 4px; padding: 0 8.5px; font-size: 11px; color: var(--fig-text-secondary); }
+.gb-action { display: flex; align-items: center; gap: 10px; height: 32px; padding-left: 6px; border-radius: 6px; white-space: nowrap; }
+.gb-action.is-active { background: var(--fig-field); }
+.gb-action svg { color: var(--fig-text); }
+
+/* ---------- Finder ---------- */
+
+.gb-finder {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--finder-bg);
+  box-shadow: var(--demo-window-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  color: var(--finder-text);
+}
+.gb-finder-titlebar { display: flex; align-items: center; padding: 0 8.5px 0 19px; }
+.gb-lights { display: flex; gap: 9px; }
+.gb-lights i { width: 14px; height: 14px; border-radius: 50%; background: #ff5f57; }
+.gb-lights i:nth-child(2) { background: #febc2e; }
+.gb-lights i:nth-child(3) { background: #28c840; }
+.gb-finder-title { flex: 1; margin-left: 21px; font-size: 15px; font-weight: 600; }
+.gb-glass {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 8.5px;
+  border-radius: 50%;
+  background: var(--finder-glass);
+  box-shadow: var(--finder-glass-edge);
+  color: var(--finder-icon);
+}
+.gb-finder-header {
+  display: flex;
+  align-items: center;
+  padding-left: 57.5px;
+  border-bottom: 1px solid var(--finder-line);
+  font-size: 11px;
+  color: var(--finder-header);
+}
+.gb-finder-header > span:first-child { width: 160px; border-right: 1px solid var(--finder-line); line-height: 16px; }
+.gb-finder-header > span + span { padding-left: 8px; }
+.gb-finder-rows { position: absolute; left: 0; right: 0; }
+.gb-finder-row {
+  display: flex;
+  align-items: center;
+  padding: 0 7.5px 0 37px;
+  background: var(--finder-selection);
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.gb-file-icon { display: grid; flex: none; place-items: center; width: 14px; height: 14px; }
+.gb-file-icon img { width: 14px; height: 9px; object-fit: cover; object-position: top; outline: 1px solid #fff; }
+.gb-file-icon i { width: 13px; height: 4px; border-radius: 2px; background: #fff; }
+.gb-file-name { flex: 1; margin-left: 6.5px; overflow: hidden; }
+.gb-file-size { color: rgb(255 255 255 / 80%); }
+
+/* ---------- Drag image ---------- */
+
+.gb-drag {
+  position: absolute;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.gb-drag-row { display: flex; align-items: center; gap: 3px; height: 20px; }
+.gb-drag-name { padding: 0 4px; border-radius: 8px; background: var(--finder-selection); color: #fff; line-height: 16px; }
+.gb-drag-count {
+  position: absolute;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 9px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+}

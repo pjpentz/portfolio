@@ -1,0 +1,82 @@
+.button {
+  --button-height: 28px;
+  --button-padding: var(--space-12);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--button-height);
+  /* The 1px border sits inside the Figma padding, as Figma strokes do. */
+  padding: 0 calc(var(--button-padding) - var(--stroke-default));
+  border-radius: var(--radius-8);
+  white-space: nowrap;
+}
+
+.button.is-regular {
+  --button-height: 36px;
+  --button-padding: var(--space-16);
+}
+
+.button.is-outline {
+  --pressable-border: var(--color-border-subtle);
+  --pressable-border-hover: var(--color-border-strong);
+}
+
+.button-icon { color: var(--color-icon-secondary); }
+
+/* trailingIcon: the button stretches to take an icon after its label on hover
+   and keyboard focus (useStretch). Its surface, border and fill, is drawn on
+   ::before, so it can stretch with a transform while the new width is laid out
+   at once. The element's own border and fill stay clear. */
+.button.is-stretch {
+  isolation: isolate;
+  border-color: transparent;
+}
+
+.button.is-stretch:hover,
+.button.is-stretch:active {
+  border-color: transparent;
+  background: transparent;
+}
+
+.button.is-stretch::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--stroke-default));
+  z-index: -1;
+  border: var(--stroke-default) solid var(--pressable-border);
+  border-radius: inherit;
+  transform-origin: 0 0;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .button.is-stretch:hover::before {
+    border-color: var(--pressable-border-hover);
+    background: var(--color-surface-hover);
+  }
+}
+
+/* The stretch's open state at rest, for the design system (pressable.css). */
+.button.is-stretch[data-state='hover'] { background: transparent; }
+.button.is-stretch[data-state='hover'] .button-trail { display: inline-flex; }
+.button.is-stretch[data-state='hover']::before {
+  border-color: var(--pressable-border-hover);
+  background: var(--color-surface-hover);
+}
+
+.button.is-stretch:active::before {
+  border-color: var(--pressable-border-active);
+  background: var(--color-surface-pressed);
+}
+
+.button-body {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.button-trail { display: none; }
+.button[data-open] .button-trail { display: inline-flex; }

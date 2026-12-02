@@ -1,0 +1,13 @@
+.experience-indicator {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  color: var(--color-icon-primary);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}

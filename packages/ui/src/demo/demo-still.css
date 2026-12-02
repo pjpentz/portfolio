@@ -1,0 +1,54 @@
+/* A hero's opening frame under its stage (DemoStill.tsx). The frame is a size
+   container, so the image can be placed with the camera's framing in CSS alone:
+
+     scale  = min(cap, (card width - 2 pad) / rect width, (card height - 2 pad) / rect height)
+     left   = pad + (card width - 2 pad - rect width x scale) x align x - rect x x scale
+     top    = the same down the card
+
+   --still-u is that scale as a length: card pixels per world pixel. The image
+   holds only the crop of the world, so it starts crop x x scale further in. */
+.demo-still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.demo-still img {
+  /* The frame, set on each image by DemoStill from the hero's data; these are placeholders. */
+  --still-rx: 0;
+  --still-ry: 0;
+  --still-rw: 1;
+  --still-rh: 1;
+  --still-cap: 1;
+  --still-pad: 0;
+  --still-ax: 0.5;
+  --still-ay: 0.5;
+  --still-cx: 0;
+  --still-cy: 0;
+  --still-cw: 1;
+  --still-ch: 1;
+  --still-pad-px: calc(var(--still-pad) * 1px); /* allow-literal: converts the shot's padding, in card pixels, to a length */
+  --still-u: min(
+    calc(var(--still-cap) * 1px), /* allow-literal: the shot's zoom as card pixels per world pixel */
+    calc((100cqw - 2 * var(--still-pad-px)) / var(--still-rw)),
+    calc((100cqh - 2 * var(--still-pad-px)) / var(--still-rh))
+  );
+  position: absolute;
+  max-width: none;
+  width: calc(var(--still-u) * var(--still-cw));
+  height: calc(var(--still-u) * var(--still-ch));
+  left: calc(var(--still-pad-px) + (100cqw - 2 * var(--still-pad-px) - var(--still-rw) * var(--still-u)) * var(--still-ax) - (var(--still-rx) - var(--still-cx)) * var(--still-u));
+  top: calc(var(--still-pad-px) + (100cqh - 2 * var(--still-pad-px) - var(--still-rh) * var(--still-u)) * var(--still-ay) - (var(--still-ry) - var(--still-cy)) * var(--still-u));
+}
+
+/* The <picture> loads the system theme's file. A visitor who then picks the
+   other theme gets no still rather than the wrong one; by then the demo has
+   usually drawn over it anyway. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='light'] .demo-still { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme='dark'] .demo-still { display: none; }
+}

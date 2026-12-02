@@ -1,0 +1,114 @@
+/* Offsite team: two of the pairs' pages, recreated still. Real size: 1 world
+   pixel = 1 UI pixel. Plain pages in the same white and neutral grays as the
+   Claude window, with the pairs' own colors: blue, and the forecast's green,
+   orange and amber. */
+
+.demo-stage {
+  --otb-bg: #ffffff;
+  --otb-ink: #1a1a1a;
+  --otb-muted: #6b6b6b;
+  --otb-faint: #a3a3a3;
+  --otb-line: #ebebeb;
+  --otb-soft: #f5f5f5;
+  --otb-blue: #1d6fd6;
+  --otb-dark: #5a5a5a;
+  --otb-hot: #d64545;
+  --otb-good: #1f8a5b;
+  --otb-warn: #b7791f;
+  --otb-bad: #c2462f;
+  --otb-up: #2f9e6b;
+  --otb-down: #e07a3b;
+  --otb-amber: #e9a23b;
+  /* The workshop board's FigJam canvas (offsite-board). */
+  --otb-canvas: #f5f5f5;
+  --otb-dot: #d9d9d9;
+  --otb-frame: #ffffff;
+  --otb-frame-line: #cfcfcf;
+}
+.demo-stage[data-theme='dark'] {
+  --otb-bg: #212121;
+  --otb-ink: #f2f2f2;
+  --otb-muted: #a3a3a3;
+  --otb-faint: #737373;
+  --otb-line: #333333;
+  --otb-soft: #2a2a2a;
+  --otb-blue: #5b9ef0;
+  --otb-dark: #b8b8b8;
+  --otb-hot: #e46a6a;
+  --otb-good: #4cc38a;
+  --otb-warn: #e0b04c;
+  --otb-bad: #ef7a62;
+  --otb-up: #4cc38a;
+  --otb-down: #f0915a;
+  --otb-canvas: #1e1e1e;
+  --otb-dot: #3a3a3a;
+  --otb-frame: #2c2c2c;
+  --otb-frame-line: #4a4a4a;
+}
+.demo-stage[data-theme='dark'] .otb-frame { box-shadow: 0 2px 6px rgb(0 0 0 / 30%), 0 10px 24px -8px rgb(0 0 0 / 45%); }
+
+.otb-scene *, .otb-scene *::before, .otb-scene *::after { box-sizing: border-box; }
+.otb-world { position: relative; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: var(--otb-ink); -webkit-font-smoothing: antialiased; }
+.otb-canvas {
+  position: absolute; background-color: var(--otb-canvas);
+  /* The boards above show their canvas at 100%; this card is zoomed out to about 72%, so the grid is drawn larger to look the same on screen. */
+  background-image: radial-gradient(circle, var(--otb-dot) 1.7px, transparent 1.95px);
+  background-size: 33.5px 33.5px;
+}
+/* FigJam's frame for a dropped-in image: a white border, a stronger outline, the page inset inside. */
+.otb-frame { position: absolute; padding: 12px; border: 1px solid var(--otb-frame-line); border-radius: 18px; background: var(--otb-frame); box-shadow: 0 2px 6px rgb(0 0 0 / 6%), 0 10px 24px -8px rgb(0 0 0 / 12%); }
+.otb-window { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 8px; background: var(--otb-bg); box-shadow: 0 0 0 1px var(--otb-line); }
+.otb-bar { flex: none; display: flex; align-items: center; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--otb-line); font-size: 13px; font-weight: 500; color: var(--otb-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.otb-body { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+/* The explainer's legend and note sit at the card's foot, so both cards share one height. */
+.otb-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+.otb-body p, .otb-body h3 { margin: 0; }
+
+/* The temperature check */
+.otb-steps { display: flex; gap: 4px; margin-bottom: 12px; }
+.otb-steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--otb-line); overflow: hidden; }
+.otb-steps b { display: block; height: 100%; background: var(--otb-ink); }
+.otb-kicker { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--otb-muted); }
+.otb-hot { padding: 1px 6px; border-radius: 4px; background: var(--otb-hot); color: #fff; }
+.otb-headline { font-size: 20px; line-height: 26px; font-weight: 600; }
+.otb-sub { font-size: 13px; line-height: 19px; color: var(--otb-muted); }
+.otb-dumbbell { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+.otb-who { font-size: 12px; fill: var(--otb-muted); }
+.otb-you { fill: var(--otb-ink); font-weight: 600; }
+.otb-link { stroke: var(--otb-line); stroke-width: 3; stroke-linecap: round; }
+.otb-before { fill: var(--otb-faint); }
+.otb-after { fill: var(--otb-dark); }
+.otb-blue { fill: var(--otb-blue); }
+.otb-val { font-size: 11px; fill: var(--otb-ink); font-variant-numeric: tabular-nums; }
+.otb-val-before { fill: var(--otb-faint); }
+.otb-legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--otb-muted); }
+.otb-legend i { display: block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; }
+.otb-legend i:first-child { margin-left: 0; }
+.otb-dot-before { background: var(--otb-faint); }
+.otb-dot-after { background: var(--otb-blue); }
+.otb-note { font-size: 11px; line-height: 16px; color: var(--otb-faint); }
+
+/* The forecast */
+.otb-title { font-size: 18px; line-height: 24px; font-weight: 600; }
+.otb-answer { margin-top: 4px !important; padding: 8px 12px; border-left: 3px solid var(--otb-amber); border-radius: 4px; background: var(--otb-soft); font-size: 12px; line-height: 18px; }
+.otb-input { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--otb-muted); }
+.otb-input span { padding: 4px 10px; border: 1px solid var(--otb-line); border-radius: 6px; color: var(--otb-ink); font-variant-numeric: tabular-nums; }
+.otb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.otb-stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--otb-line); border-radius: 8px; font-size: 11px; line-height: 15px; color: var(--otb-muted); }
+.otb-stat b { font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.otb-good { color: var(--otb-good); }
+.otb-warn { color: var(--otb-warn); }
+.otb-bad { color: var(--otb-bad); }
+.otb-chart-title { margin-top: 8px !important; font-size: 13px; font-weight: 600; }
+.otb-legend-left i { border-radius: 2px; }
+.otb-sw-base { background: var(--otb-blue); }
+.otb-sw-down { background: var(--otb-down); }
+.otb-sw-up { background: var(--otb-up); }
+.otb-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.otb-grid { stroke: var(--otb-line); stroke-width: 1; }
+.otb-zero { stroke: var(--otb-faint); stroke-width: 1; }
+.otb-axis { font-size: 10px; fill: var(--otb-muted); font-variant-numeric: tabular-nums; }
+.otb-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.otb-base { stroke: var(--otb-blue); }
+.otb-up { stroke: var(--otb-up); }
+.otb-down { stroke: var(--otb-down); }

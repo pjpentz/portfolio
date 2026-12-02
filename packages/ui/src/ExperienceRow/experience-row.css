@@ -1,0 +1,134 @@
+.experience-row {
+  /* Figma's 12px padding includes the 1px dashed divider. */
+  padding-top: var(--space-12);
+  padding-bottom: calc(var(--space-12) - var(--stroke-default));
+  border-bottom: var(--stroke-default) dashed var(--color-border-strong);
+}
+
+/* No divider under the last row; keep its height by giving the stroke back as padding. */
+.experience-row:last-child {
+  padding-bottom: var(--space-12);
+  border-bottom: 0;
+}
+
+.experience-row-heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* Phones: role on top, then company • dates, chevron at the end. */
+.experience-row-trigger {
+  display: grid;
+  grid-template-areas:
+    'role role role indicator'
+    'company separator dates indicator';
+  /* The company keeps its full width and breaks only between words; the
+     dates take what's left and never shrink under the chevron. */
+  grid-template-columns: auto auto minmax(max-content, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-12);
+  row-gap: var(--space-4);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.experience-row-company { grid-area: company; color: var(--color-text-muted); overflow-wrap: break-word; }
+.experience-row-role { grid-area: role; min-width: 0; color: var(--color-text-primary); }
+.experience-row-separator { grid-area: separator; color: var(--color-text-muted); }
+.experience-row-dates { grid-area: dates; color: var(--color-text-muted); white-space: nowrap; }
+.experience-row-trigger .experience-indicator { grid-area: indicator; align-self: center; margin-left: var(--space-4); }
+
+.experience-row-trigger:focus-visible {
+  outline: 2px solid transparent;
+  background: var(--color-surface-page);
+  box-shadow: var(--focus-ring);
+}
+
+@media (hover: hover) {
+  .experience-row-trigger:hover .experience-indicator { background: var(--color-surface-pressed); }
+}
+
+.experience-row-details {
+  display: grid;
+  gap: 0;
+  /* 12 like the row's own padding: the bullets sit a step apart from the role
+     line above them, and the role line itself doesn't move. */
+  padding: var(--space-12) 0 var(--space-16);
+  color: var(--color-text-secondary);
+  animation: experience-row-enter var(--motion-duration-slow) var(--motion-easing-enter);
+}
+
+.experience-row-details[hidden] { display: none; }
+
+/* Bullets, one idea each, under the role: each dot lines up with the role's
+   first letter and the text indents after it (Patrick, October 10, 2026),
+   16 after the dot since October 13. */
+.experience-row-list {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-row-list li {
+  --experience-dot-x: var(--space-2);
+  --experience-dot: var(--space-4);
+  position: relative;
+  padding-left: calc(var(--experience-dot-x) + var(--experience-dot) + var(--space-16));
+}
+
+.experience-row-list li::before {
+  content: '';
+  position: absolute;
+  left: var(--experience-dot-x);
+  top: calc(0.5lh - var(--experience-dot) / 2);
+  width: var(--experience-dot);
+  height: var(--experience-dot);
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+/* Tablet and desktop: company column, role, dates, chevron on one line. */
+@media (min-width: 640px) {
+  .experience-row-trigger {
+    grid-template-areas: 'company role dates indicator';
+    grid-template-columns: var(--layout-experience-label-width) minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-24);
+    row-gap: 0;
+  }
+
+  .experience-row-company { text-align: right; }
+  .experience-row-separator { display: none; }
+  .experience-row-trigger .experience-indicator { margin-left: 0; }
+
+  .experience-row-details {
+    padding-right: var(--space-48);
+    padding-left: calc(var(--layout-experience-label-width) + var(--space-24));
+  }
+
+}
+
+@keyframes experience-row-enter {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--space-4))); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes experience-row-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-row-details { animation-name: experience-row-fade; }
+}

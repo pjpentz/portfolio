@@ -1,0 +1,114 @@
+/* The Measures tab, from Patrick's Figma (Scores over time). Card coordinates:
+   each card is 860 wide at x 252, its plot from x 220 to 664 inside it. */
+
+.sp-measures { position: absolute; inset: 0; pointer-events: none; }
+.sp-measures [data-target] { pointer-events: auto; }
+
+.sp-ranges {
+  position: absolute;
+  left: 252px;
+  display: flex;
+  height: 32px;
+  padding: 2px 3px;
+  border-radius: 4px;
+  background: var(--sp-chip-track);
+}
+.sp-range { display: grid; place-items: center; height: 28px; padding: 0 11px; border-radius: 4px; color: var(--sp-text-secondary); font-weight: 500; }
+.sp-range.is-active { background: var(--sp-surface-default); color: var(--sp-text-link); }
+
+.sp-chart-card {
+  position: absolute;
+  left: 252px;
+  width: 860px;
+  border: 1px solid var(--sp-border-default);
+  border-radius: 4px;
+  background: var(--sp-surface-default);
+}
+/* Children are placed from the card's outer edge, as Figma measures them. */
+.sp-chart-card > * { position: absolute; margin: -1px 0 0 -1px; }
+.sp-chart-title { left: 24px; top: 24px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.sp-chart-stats { left: 24px; top: 64px; display: flex; flex-direction: column; gap: 4px; }
+.sp-chart-stats-for { margin: -4px 0 0; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--sp-smoke-600); }
+.sp-change { white-space: pre; }
+.sp-change svg { margin-right: 1px; vertical-align: -1px; }
+.sp-change b { font-weight: 600; }
+.sp-better { color: var(--sp-mint-700); }
+.sp-worse { color: var(--sp-wine-700); }
+
+.sp-chart-tick { left: 196px; width: 16px; text-align: right; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-chart-grid { left: 220px; width: 444px; height: 1px; background: var(--sp-border-default); }
+.sp-chart-month { width: 40px; margin-left: -20px; text-align: center; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-chart-guide { width: 0; border-left: 1px dashed var(--sp-steel-300); }
+
+.sp-chart-lines { left: 0; top: 0; overflow: visible; }
+.sp-series { --line: var(--sp-steel-700); --fill: var(--sp-surface-default); }
+.sp-series.is-partA { --line: var(--sp-amber-500); --fill: var(--sp-amber-100); }
+.sp-series.is-partB { --line: var(--sp-ocean-500); --fill: var(--sp-ocean-100); }
+/* A series the legend didn't focus mixes toward grey by --mute (0..1). */
+.sp-series { --ink: color-mix(in srgb, var(--sp-smoke-300) calc(var(--mute, 0) * 100%), var(--line)); }
+.sp-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* A hovered marker (--active, 0..1) fills with its line's color. */
+.sp-marker-fill { fill: color-mix(in srgb, var(--ink) calc(var(--active, 0) * 100%), color-mix(in srgb, var(--sp-smoke-100) calc(var(--mute, 0) * 100%), var(--fill))); }
+.sp-marker-ring { fill: var(--ink); }
+
+.sp-latest {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--sp-surface-default);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 6%);
+  color: var(--tone-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.sp-band { left: 714px; width: 3px; background: var(--tone); }
+.sp-band-label { left: 728px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); white-space: nowrap; }
+
+.is-sky { --tone: var(--sp-sky-400); --tone-ink: var(--sp-sky-900); }
+.is-mint { --tone: var(--sp-mint-500); --tone-ink: var(--sp-mint-900); }
+.is-lemon { --tone: var(--sp-lemon-500); --tone-ink: var(--sp-lemon-900); }
+.is-amber { --tone: var(--sp-amber-500); --tone-ink: var(--sp-amber-900); }
+.is-wine { --tone: var(--sp-wine-500); --tone-ink: var(--sp-wine-900); }
+
+.sp-legend { left: 717px; display: flex; flex-direction: column; gap: 8px; }
+.sp-legend-item { display: flex; align-items: center; gap: 8px; height: 16px; font-size: 12px; line-height: 16px; }
+.sp-legend-item svg { overflow: visible; }
+
+.sp-chart-column { z-index: 1; }
+
+.sp-tooltip {
+  z-index: 2;
+  padding: 8px;
+  border: 1px solid var(--sp-border-default);
+  border-radius: 8px;
+  background: var(--sp-surface-default);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 6%);
+  transform: translate(-50%, calc(-100% - 8px));
+  white-space: nowrap;
+}
+.sp-tooltip.is-single { width: 96px; }
+.sp-tooltip.is-multi { width: 151px; box-shadow: 0 8px 12px rgb(0 0 0 / 6%); }
+.sp-tooltip-date { display: flex; align-items: center; gap: 4px; font-size: 10px; line-height: 16px; font-weight: 600; color: var(--sp-text-link); }
+.sp-tooltip-score { margin-top: 2px; }
+.sp-tooltip-score b { font-size: 14px; line-height: 20px; }
+.sp-tooltip-score span, .sp-tooltip-max { margin-left: 2px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); letter-spacing: 0.06em; }
+.sp-tooltip-band { margin-top: 2px; font-size: 10px; line-height: 14px; color: var(--sp-text-secondary); }
+.sp-tooltip-row { display: flex; align-items: center; height: 16px; margin-top: 4px; font-size: 12px; line-height: 16px; }
+.sp-tooltip-row:nth-child(2) { margin-top: 8px; }
+.sp-tooltip-row svg { margin-right: 4px; overflow: visible; }
+.sp-tooltip-row span:not(.sp-tooltip-max) { flex: 1; }
+.sp-tooltip-row .sp-tooltip-max { font-size: 10px; }
+.sp-tooltip-arrow { position: absolute; left: 50%; bottom: -10px; margin-left: -14.5px; overflow: visible; }
+.sp-tooltip-arrow path { fill: var(--sp-surface-default); stroke: var(--sp-border-default); stroke-width: 1; }
+.sp-tooltip-arrow rect { fill: var(--sp-surface-default); }
+
+/* A chart card inside a frame the caller draws, such as a score card turning into a chart. */
+.sp-chart-card.is-bare { border-color: transparent; background: none; }
+/* Gridlines draw from the left and bands grow up the scale as a card builds itself. */
+.sp-chart-grid { transform-origin: 0 0; }
+.sp-band { transform-origin: 50% 100%; }

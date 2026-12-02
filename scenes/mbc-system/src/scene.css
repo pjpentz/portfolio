@@ -1,0 +1,35 @@
+/* MBC system scene. Everything is real size: 1 world pixel = 1 UI pixel. The
+   cards are SimplePractice's own (@portfolio/ui-simplepractice); this file
+   floats them on the demo card and styles what the scene adds: the one card's
+   moving title, the seed dot and the gauge in flight. */
+
+.mbc-system *, .mbc-system *::before, .mbc-system *::after { box-sizing: border-box; }
+.mbc-world { position: relative; width: 100%; height: 100%; }
+/* The spot off the card the cursor leaves to; nothing to see. */
+.mbc-offstage { position: absolute; width: 1px; height: 1px; }
+
+/* Cards float on the demo card, with the shadow from score.css (.sp-float). */
+.mbc-world .sp-scorecard { overflow: hidden; }
+/* Library cards shrink and grow from their top-left corner; World places them by their center. */
+.mbc-world .sp-scorecard { transform-origin: 0 0; }
+/* The one card sits above the library it came from. */
+.mbc-hub { z-index: 1; }
+
+/* C-SSRS's current-level dot on its way to the PHQ-9 gauge. */
+.mbc-seed { z-index: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+
+.mbc-title { top: 24px; font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+
+/* The gauge flying to the chart's badge. */
+.mbc-flight { position: absolute; z-index: 2; overflow: visible; }
+.mbc-flight path { fill: none; stroke-linecap: round; }
+.mbc-flight-track { stroke: var(--sp-steel-100); }
+.mbc-flight-cut { stroke: var(--sp-surface-default); }
+.mbc-flight-fill { fill: var(--sp-surface-default); }
+.mbc-flight-number {
+  position: absolute;
+  z-index: 2;
+  font: 500 32px/40px var(--sp-font);
+  letter-spacing: 0.32px;
+  white-space: nowrap;
+}

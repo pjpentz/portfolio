@@ -1,0 +1,7 @@
+{
+  "width": 2880,
+  "crf": 30,
+  "images": [
+    { "from": "../../docs/context/projects/simplepractice-redesign/screenshots/old-calendar-2026-04.png", "to": "src/assets/old-calendar.avif" }
+  ]
+}

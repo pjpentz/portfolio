@@ -1,0 +1,14 @@
+/* GummyGrab hero. Real size: 1 world pixel = 1 UI pixel. The popup, its colors
+   and styles come from @portfolio/ui-gummygrab. The card is the background. */
+
+.ggh-scene *,
+.ggh-scene *::before,
+.ggh-scene *::after { box-sizing: border-box; }
+
+.ggh-world { position: relative; }
+.ggh-toolbar { position: absolute; }
+
+/* On the card the popup floats by itself, so it takes the demo look's float
+   shadow, like the other heroes, instead of the panel shadow it has over a
+   browser window. */
+.ggh-scene .gg-popup { box-shadow: var(--demo-float-shadow); }

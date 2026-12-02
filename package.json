@@ -1,0 +1,31 @@
+{
+  "name": "my-design-portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "site": "pnpm --filter @portfolio/site dev",
+    "studio": "pnpm --filter @portfolio/studio dev",
+    "build": "pnpm --filter @portfolio/site --filter @portfolio/studio build",
+    "serve": "node tools/serve-static.ts",
+    "test": "node --test tools/*.test.ts packages/*/test/*.test.ts apps/site/test/*.test.ts && pnpm --filter @portfolio/ui-saywave test",
+    "typecheck": "node tools/tokens.ts --check && node tools/check-css.ts && pnpm -r typecheck && tsc -p tools/tsconfig.json",
+    "tokens": "node tools/tokens.ts",
+    "check:css": "node tools/check-css.ts",
+    "ref:import": "node tools/focusee-import.ts",
+    "ref:frames": "node tools/frames.ts",
+    "review": "node tools/review.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

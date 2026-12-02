@@ -1,0 +1,76 @@
+/* Hidden at rest; the states below show it. Hidden, it lets a tap through to
+   the demo, which is what shows it on a phone. */
+.player-controls {
+  position: absolute;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* A scene can move the pill to a corner its content stays clear of. */
+.player-controls[data-corner^='top'] { top: var(--space-16); bottom: auto; }
+.player-controls[data-corner$='left'] { right: auto; left: var(--space-16); }
+
+@media (hover: hover) {
+  [data-player-host]:hover .player-controls { opacity: 1; pointer-events: auto; }
+}
+
+[data-player-host][data-state] .player-controls,
+.player-controls:has(:focus-visible),
+.player-controls[data-paused],
+.player-controls[data-revealed] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The pill is the button: the play or pause icon, then the time left. Its
+   surface is drawn on ::before, under the backdrop blur. */
+.player-controls-toggle {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 32px;
+  margin: 0;
+  padding: 0 var(--space-16) 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player-controls-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface-page);
+  /* Outline Button's hairline, drawn inside the edge so the pill keeps its size.
+     It keeps the pill from reading as part of white product UI. */
+  outline: var(--stroke-default) solid var(--color-border-subtle);
+  outline-offset: calc(var(--stroke-default) * -1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.player-controls-toggle:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+.player-controls-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}

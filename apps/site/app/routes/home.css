@@ -1,0 +1,49 @@
+/* The Home template: one centered column, sections spaced by layout tokens. */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--layout-section-gap);
+  padding: var(--layout-page-top) var(--layout-gutter) var(--layout-section-gap);
+}
+
+.home > * {
+  width: 100%;
+  max-width: var(--layout-width-column);
+}
+
+.home-work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-card-gap);
+  padding-top: var(--layout-section-inset-top);
+}
+
+/* The names sit under the cards, so the cards sit twice as far apart, 32 on a
+   phone and 48 on a wide page, and each name stays with its own card. */
+.home-work > .project-card + .project-card { margin-top: var(--layout-card-gap); }
+
+/* The entrance, on the first page of a visit only. The headline rises in a line
+   at a time, the controls settle under it, and the work follows, about a second
+   in all. Only opacity and a small rise move, so nothing reflows. */
+.home.is-entering .home-hero-title,
+.home.is-entering .home-hero-subtitle,
+.home.is-entering .display-controls,
+.home.is-entering .home-work {
+  animation: home-enter var(--motion-duration-load) var(--motion-easing-enter) both;
+}
+
+.home.is-entering .home-hero-subtitle { animation-delay: var(--motion-duration-fast); }
+.home.is-entering .display-controls { animation-delay: calc(var(--motion-duration-fast) * 2); }
+.home.is-entering .home-work { animation-delay: calc(var(--motion-duration-fast) * 3); }
+
+@keyframes home-enter {
+  from { opacity: 0; transform: translateY(var(--space-12)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home.is-entering .home-hero-title,
+  .home.is-entering .home-hero-subtitle,
+  .home.is-entering .display-controls,
+  .home.is-entering .home-work { animation: none; }
+}

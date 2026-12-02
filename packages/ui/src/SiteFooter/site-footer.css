@@ -1,0 +1,28 @@
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--layout-footer-top) var(--layout-gutter) var(--layout-page-bottom);
+}
+
+.site-footer-credit {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.site-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Touch targets grow to 44px around the 28px buttons; 16px apart, neighbors don't overlap. */
+@media (pointer: coarse) {
+  .site-footer-links { gap: var(--space-16); }
+}

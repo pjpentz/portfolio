@@ -1,0 +1,99 @@
+/* Saywave review scene. Real size: 1 world pixel = 1 UI pixel.
+   The pill, menu and Review window come from @portfolio/ui-saywave, scoped under
+   .sw. Everything here is portfolio UI drawn around the product: the plain
+   desktop (the card) and the Mail compose window, so it uses the portfolio's
+   tokens and type classes. */
+
+.sr-scene *,
+.sr-scene *::before,
+.sr-scene *::after { box-sizing: border-box; }
+
+.sr-world { position: relative; }
+
+/* The Mail compose window: the portfolio's window look, in neutral colors. */
+.sr-mail {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: var(--color-surface-page);
+  box-shadow: var(--demo-window-shadow);
+  color: var(--color-text-primary);
+}
+
+.sr-mail-bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.sr-mail-title { color: var(--color-text-secondary); }
+
+.sr-mail-lights {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  display: flex;
+  gap: 8px;
+}
+
+.sr-mail-lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.sr-mail-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-16);
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.sr-mail-label {
+  color: var(--color-text-muted);
+}
+
+.sr-mail-chip {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-pressed);
+}
+
+.sr-mail-send {
+  position: absolute;
+  right: var(--space-16);
+  top: 10px;
+  color: var(--color-icon-muted);
+}
+
+.sr-mail-send[data-ready] { color: var(--color-icon-primary); }
+
+.sr-mail-body {
+  position: relative;
+  flex: 1;
+  padding: var(--space-16);
+}
+
+/* The loop's clear: the text fades in place while the caret sits at the start. */
+.sr-mail-clearing {
+  position: absolute;
+  inset: var(--space-16);
+}
+
+.sr-caret {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  vertical-align: -4px;
+  background: var(--color-text-primary);
+}

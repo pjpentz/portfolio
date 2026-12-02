@@ -1,0 +1,58 @@
+/* Visitor player controls. The stage itself needs no stylesheet.
+   At rest the pill shows only the time left; on hover, focus or pause it grows
+   to the left to reveal the play/pause button. */
+.demo-player { position: relative; }
+.demo-player-controls {
+  --demo-control-bg: rgb(255 255 255 / 72%);
+  --demo-control-fg: #1f2023;
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--demo-control-bg);
+  color: var(--demo-control-fg);
+  font: 500 12px/1 ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: padding 160ms ease, gap 160ms ease;
+}
+.demo-player-controls[data-corner^='top'] { top: 16px; bottom: auto; }
+.demo-player-controls[data-corner$='left'] { right: auto; left: 16px; }
+.demo-player-controls[data-theme='dark'] { --demo-control-bg: rgb(24 25 28 / 72%); --demo-control-fg: #eff0f3; }
+.demo-player .demo-player-controls button {
+  /* Reset host page button styles so the control looks the same on any site. */
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 0;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: width 160ms ease, opacity 160ms ease;
+}
+.demo-player-controls svg { flex: none; fill: currentColor; }
+.demo-player:hover .demo-player-controls,
+.demo-player:focus-within .demo-player-controls,
+.demo-player[data-paused] .demo-player-controls { gap: 4px; padding-left: 4px; }
+.demo-player:hover .demo-player-controls button,
+.demo-player:focus-within .demo-player-controls button,
+.demo-player[data-paused] .demo-player-controls button { width: 24px; opacity: 1; }
+.demo-player .demo-player-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: none) {
+  .demo-player-controls { gap: 4px; padding-left: 4px; }
+  .demo-player .demo-player-controls button { width: 24px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-player-controls, .demo-player .demo-player-controls button { transition: none; }
+}

@@ -1,0 +1,66 @@
+/* Offsite build figure: a small FigJam board, still. Real size: FigJam at
+   100%. The canvas, ink and type follow the workshop board's scene
+   (offsite-board), so both read as the same file; each shape takes a FigJam
+   fill by who did the step. */
+
+.obd-scene *, .obd-scene *::before, .obd-scene *::after { box-sizing: border-box; }
+
+.demo-stage.obd-scene {
+  --obd-canvas: #f5f5f5;
+  --obd-dot: #d9d9d9;
+  --obd-ink: #1e1e1e;
+  --obd-muted: #5e5e5e;
+  --obd-connector: #757575;
+  --obd-label: #ffffff;
+  --obd-me: #fff1b8;
+  --obd-claude: #ffe0c7;
+  --obd-codex: #e3e3e3;
+  --obd-tester: #d4f3da;
+  --obd-result: #e4ddff;
+  --obd-font: 'Inter Variable', 'Inter', system-ui, sans-serif;
+}
+.demo-stage.obd-scene[data-theme='dark'] {
+  --obd-canvas: #1e1e1e;
+  --obd-dot: #3a3a3a;
+  --obd-ink: #f5f5f5;
+  --obd-muted: #b3b3b3;
+  --obd-connector: #9a9a9a;
+  --obd-label: #2c2c2c;
+  --obd-me: #4a4120;
+  --obd-claude: #4d3626;
+  --obd-codex: #3a3a3a;
+  --obd-tester: #24402b;
+  --obd-result: #352f52;
+}
+
+.obd-world { position: relative; font-family: var(--obd-font); color: var(--obd-ink); -webkit-font-smoothing: antialiased; }
+.obd-canvas {
+  position: absolute; background-color: var(--obd-canvas);
+  background-image: radial-gradient(circle, var(--obd-dot) 1.2px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+.obd-shape { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 16px; border-radius: 12px; }
+.obd-shape b { font-size: 15px; line-height: 20px; font-weight: 700; }
+.obd-shape span { font-size: 14px; line-height: 20px; color: var(--obd-ink); opacity: 0.8; }
+.obd-me { background: var(--obd-me); }
+.obd-claude { background: var(--obd-claude); }
+.obd-codex { background: var(--obd-codex); }
+.obd-tester { background: var(--obd-tester); }
+.obd-result { background: var(--obd-result); align-items: center; text-align: center; }
+
+/* Connectors: FigJam's gray lines with a filled arrowhead at the end. */
+.obd-arrow { position: absolute; }
+.obd-arrow.obd-down { width: 2px !important; background: var(--obd-connector); }
+.obd-arrow.obd-right { height: 2px !important; background: var(--obd-connector); }
+.obd-arrow::after, .obd-both::before { content: ''; position: absolute; border: 6px solid transparent; }
+.obd-down::after { left: -5px; bottom: -2px; border-top: 8px solid var(--obd-connector); border-bottom: 0; }
+.obd-right::after { right: -2px; top: -5px; border-left: 8px solid var(--obd-connector); border-right: 0; }
+.obd-right.obd-both::before { left: -2px; top: -5px; border-right: 8px solid var(--obd-connector); border-left: 0; }
+
+.obd-loop { position: absolute; border: 2px dashed var(--obd-connector); border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+.obd-loop::after { content: ''; position: absolute; right: -2px; top: -7px; border: 6px solid transparent; border-left: 8px solid var(--obd-connector); border-right: 0; }
+.obd-loop-stub { position: absolute; border-top: 2px dashed var(--obd-connector); }
+
+.obd-label { position: absolute; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; background: var(--obd-label); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--obd-muted); white-space: nowrap; }
+.obd-label-side { transform: translate(-50%, -50%) rotate(-90deg); }

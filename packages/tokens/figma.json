@@ -1,0 +1,1422 @@
+{
+  "file": "iipnETDrCJcyuCbHCO3yN9",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "gray/0",
+          "type": "color",
+          "code": "var(--gray-0)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#ffffff"
+          ]
+        },
+        {
+          "name": "gray/50",
+          "type": "color",
+          "code": "var(--gray-50)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#f1f2f3"
+          ]
+        },
+        {
+          "name": "gray/100",
+          "type": "color",
+          "code": "var(--gray-100)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#eff0f1"
+          ]
+        },
+        {
+          "name": "gray/150",
+          "type": "color",
+          "code": "var(--gray-150)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#e5e6e7"
+          ]
+        },
+        {
+          "name": "gray/200",
+          "type": "color",
+          "code": "var(--gray-200)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#d4d7da"
+          ]
+        },
+        {
+          "name": "gray/300",
+          "type": "color",
+          "code": "var(--gray-300)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#c4c7ca"
+          ]
+        },
+        {
+          "name": "gray/400",
+          "type": "color",
+          "code": "var(--gray-400)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#a6aaae"
+          ]
+        },
+        {
+          "name": "gray/500",
+          "type": "color",
+          "code": "var(--gray-500)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#85898d"
+          ]
+        },
+        {
+          "name": "gray/600",
+          "type": "color",
+          "code": "var(--gray-600)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#696e72"
+          ]
+        },
+        {
+          "name": "gray/700",
+          "type": "color",
+          "code": "var(--gray-700)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#3b3d3f"
+          ]
+        },
+        {
+          "name": "gray/800",
+          "type": "color",
+          "code": "var(--gray-800)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#28292a"
+          ]
+        },
+        {
+          "name": "gray/900",
+          "type": "color",
+          "code": "var(--gray-900)",
+          "description": "Primitive. Use a Color token instead.",
+          "values": [
+            "#131415"
+          ]
+        },
+        {
+          "name": "space/0",
+          "type": "float",
+          "code": "var(--space-0)",
+          "description": "0px",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "space/2",
+          "type": "float",
+          "code": "var(--space-2)",
+          "description": "2px",
+          "values": [
+            2
+          ]
+        },
+        {
+          "name": "space/4",
+          "type": "float",
+          "code": "var(--space-4)",
+          "description": "4px",
+          "values": [
+            4
+          ]
+        },
+        {
+          "name": "space/8",
+          "type": "float",
+          "code": "var(--space-8)",
+          "description": "8px",
+          "values": [
+            8
+          ]
+        },
+        {
+          "name": "space/12",
+          "type": "float",
+          "code": "var(--space-12)",
+          "description": "12px",
+          "values": [
+            12
+          ]
+        },
+        {
+          "name": "space/16",
+          "type": "float",
+          "code": "var(--space-16)",
+          "description": "16px",
+          "values": [
+            16
+          ]
+        },
+        {
+          "name": "space/24",
+          "type": "float",
+          "code": "var(--space-24)",
+          "description": "24px",
+          "values": [
+            24
+          ]
+        },
+        {
+          "name": "space/32",
+          "type": "float",
+          "code": "var(--space-32)",
+          "description": "32px",
+          "values": [
+            32
+          ]
+        },
+        {
+          "name": "space/48",
+          "type": "float",
+          "code": "var(--space-48)",
+          "description": "48px",
+          "values": [
+            48
+          ]
+        },
+        {
+          "name": "space/64",
+          "type": "float",
+          "code": "var(--space-64)",
+          "description": "64px",
+          "values": [
+            64
+          ]
+        },
+        {
+          "name": "space/96",
+          "type": "float",
+          "code": "var(--space-96)",
+          "description": "96px",
+          "values": [
+            96
+          ]
+        },
+        {
+          "name": "space/128",
+          "type": "float",
+          "code": "var(--space-128)",
+          "description": "128px",
+          "values": [
+            128
+          ]
+        },
+        {
+          "name": "radius/8",
+          "type": "float",
+          "code": "var(--radius-8)",
+          "description": "8px",
+          "values": [
+            8
+          ]
+        },
+        {
+          "name": "radius/12",
+          "type": "float",
+          "code": "var(--radius-12)",
+          "description": "12px",
+          "values": [
+            12
+          ]
+        },
+        {
+          "name": "radius/16",
+          "type": "float",
+          "code": "var(--radius-16)",
+          "description": "16px",
+          "values": [
+            16
+          ]
+        },
+        {
+          "name": "radius/full",
+          "type": "float",
+          "code": "var(--radius-full)",
+          "description": "Pills and circles",
+          "values": [
+            999
+          ]
+        },
+        {
+          "name": "stroke/default",
+          "type": "float",
+          "code": "var(--stroke-default)",
+          "description": "Borders and dividers",
+          "values": [
+            1
+          ]
+        },
+        {
+          "name": "stroke/icon",
+          "type": "float",
+          "code": "var(--stroke-icon)",
+          "description": "Icon stroke at 16px",
+          "values": [
+            1.25
+          ]
+        },
+        {
+          "name": "size/icon",
+          "type": "float",
+          "code": "var(--size-icon)",
+          "description": "Icon box",
+          "values": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Color",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": [
+        {
+          "name": "color/surface/page",
+          "type": "color",
+          "code": "var(--color-surface-page)",
+          "description": "Page background",
+          "values": [
+            "{gray/0}",
+            "{gray/900}"
+          ]
+        },
+        {
+          "name": "color/surface/card",
+          "type": "color",
+          "code": "var(--color-surface-card)",
+          "description": "Media cards, thumbnails and the demo stage. In the demos this is --demo-card.",
+          "values": [
+            "{gray/100}",
+            "{gray/800}"
+          ]
+        },
+        {
+          "name": "color/surface/hover",
+          "type": "color",
+          "code": "var(--color-surface-hover)",
+          "description": "Hover background for buttons and controls",
+          "values": [
+            "{gray/100}",
+            "{gray/800}"
+          ]
+        },
+        {
+          "name": "color/surface/pressed",
+          "type": "color",
+          "code": "var(--color-surface-pressed)",
+          "description": "Pressed background for buttons and controls",
+          "values": [
+            "{gray/150}",
+            "{gray/700}"
+          ]
+        },
+        {
+          "name": "color/text/primary",
+          "type": "color",
+          "code": "var(--color-text-primary)",
+          "description": "Headings, titles, primary labels",
+          "values": [
+            "{gray/900}",
+            "{gray/100}"
+          ]
+        },
+        {
+          "name": "color/text/secondary",
+          "type": "color",
+          "code": "var(--color-text-secondary)",
+          "description": "Prose and summaries",
+          "values": [
+            "{gray/700}",
+            "{gray/300}"
+          ]
+        },
+        {
+          "name": "color/text/muted",
+          "type": "color",
+          "code": "var(--color-text-muted)",
+          "description": "Metadata labels, companies, dates and the pentz half of the wordmark",
+          "values": [
+            "{gray/600}",
+            "{gray/400}"
+          ]
+        },
+        {
+          "name": "color/text/subtle",
+          "type": "color",
+          "code": "var(--color-text-subtle)",
+          "description": "Separators and decorative text only. Not for reading.",
+          "values": [
+            "{gray/400}",
+            "{gray/600}"
+          ]
+        },
+        {
+          "name": "color/border/subtle",
+          "type": "color",
+          "code": "var(--color-border-subtle)",
+          "description": "Dividers, card and control borders",
+          "values": [
+            "{gray/150}",
+            "{gray/700}"
+          ]
+        },
+        {
+          "name": "color/border/strong",
+          "type": "color",
+          "code": "var(--color-border-strong)",
+          "description": "Hovered card borders and dashed row dividers",
+          "values": [
+            "{gray/200}",
+            "{gray/600}"
+          ]
+        },
+        {
+          "name": "color/icon/primary",
+          "type": "color",
+          "code": "var(--color-icon-primary)",
+          "description": "Icons beside primary labels",
+          "values": [
+            "{gray/900}",
+            "{gray/200}"
+          ]
+        },
+        {
+          "name": "color/border/invisible",
+          "type": "color",
+          "code": "var(--color-border-invisible)",
+          "description": "Card border that matches the card surface at rest. Hover and focus swap it for a visible border.",
+          "values": [
+            "{gray/100}",
+            "{gray/800}"
+          ]
+        },
+        {
+          "name": "color/icon/secondary",
+          "type": "color",
+          "code": "var(--color-icon-secondary)",
+          "description": "Icons beside secondary labels",
+          "values": [
+            "{gray/700}",
+            "{gray/300}"
+          ]
+        },
+        {
+          "name": "color/icon/muted",
+          "type": "color",
+          "code": "var(--color-icon-muted)",
+          "description": "Decorative or trailing icons",
+          "values": [
+            "{gray/500}",
+            "{gray/500}"
+          ]
+        },
+        {
+          "name": "color/focus/ring",
+          "type": "color",
+          "code": "var(--color-focus-ring)",
+          "description": "Keyboard focus ring",
+          "values": [
+            "{gray/900}",
+            "{gray/100}"
+          ]
+        },
+        {
+          "name": "color/shadow/window-soft",
+          "type": "color",
+          "code": "var(--color-shadow-window-soft)",
+          "description": "Mockup window far layer",
+          "values": [
+            "#07294914",
+            "#0000006b"
+          ]
+        },
+        {
+          "name": "color/shadow/window-strong",
+          "type": "color",
+          "code": "var(--color-shadow-window-strong)",
+          "description": "Mockup window key layer",
+          "values": [
+            "#07294933",
+            "#000000"
+          ]
+        },
+        {
+          "name": "color/shadow/panel-edge",
+          "type": "color",
+          "code": "var(--color-shadow-panel-edge)",
+          "description": "Floating panel 1px edge",
+          "values": [
+            "#00000014",
+            "#ffffff14"
+          ]
+        },
+        {
+          "name": "color/shadow/panel-deep",
+          "type": "color",
+          "code": "var(--color-shadow-panel-deep)",
+          "description": "Floating panel far layer",
+          "values": [
+            "#0729493d",
+            "#0000007a"
+          ]
+        },
+        {
+          "name": "color/shadow/panel-soft",
+          "type": "color",
+          "code": "var(--color-shadow-panel-soft)",
+          "description": "Floating panel near layer",
+          "values": [
+            "#07294929",
+            "#00000052"
+          ]
+        },
+        {
+          "name": "color/inspect/measure",
+          "type": "color",
+          "code": "var(--color-inspect-measure)",
+          "description": "Inspect mode: distances and labels",
+          "values": [
+            "#f24822",
+            "#ff6a4d"
+          ]
+        },
+        {
+          "name": "color/inspect/area",
+          "type": "color",
+          "code": "var(--color-inspect-area)",
+          "description": "Inspect mode: padding and gap areas",
+          "values": [
+            "#f248221f",
+            "#ff6a4d29"
+          ]
+        },
+        {
+          "name": "color/shadow/window-ambient",
+          "type": "color",
+          "code": "var(--color-shadow-window-ambient)",
+          "description": "Mockup window 4px ambient layer. Fades out in Dark.",
+          "values": [
+            "#07294914",
+            "#00000000"
+          ]
+        },
+        {
+          "name": "color/shadow/window-highlight",
+          "type": "color",
+          "code": "var(--color-shadow-window-highlight)",
+          "description": "Mockup window 1px inner top highlight. Only visible in Dark.",
+          "values": [
+            "#ffffff00",
+            "#ffffff1f"
+          ]
+        },
+        {
+          "name": "shadow/window/soft-offset-y",
+          "type": "float",
+          "code": "var(--shadow-window-soft-offset-y)",
+          "description": "Vertical offset of the mockup window far shadow layer. 28 in Light, 24 in Dark.",
+          "values": [
+            28,
+            24
+          ]
+        },
+        {
+          "name": "color/surface/inverse",
+          "type": "color",
+          "code": "var(--color-surface-inverse)",
+          "description": "Tooltip background. The opposite of the page surface in both themes. Pair it with color/text/inverse.",
+          "values": [
+            "{gray/900}",
+            "{gray/100}"
+          ]
+        },
+        {
+          "name": "color/text/inverse",
+          "type": "color",
+          "code": "var(--color-text-inverse)",
+          "description": "Text on color/surface/inverse, such as a tooltip label.",
+          "values": [
+            "{gray/0}",
+            "{gray/900}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Typeface",
+      "modes": [
+        "Functional",
+        "Technical",
+        "Editorial"
+      ],
+      "variables": [
+        {
+          "name": "font/display/family",
+          "type": "string",
+          "code": "var(--font-display-family)",
+          "description": "Display and headings",
+          "values": [
+            "Inter Display",
+            "JetBrains Mono",
+            "Geist Serif"
+          ]
+        },
+        {
+          "name": "font/display/style",
+          "type": "string",
+          "code": "var(--font-display-style)",
+          "description": "Display and headings",
+          "values": [
+            "Regular",
+            "Regular",
+            "Regular"
+          ]
+        },
+        {
+          "name": "font/body/family",
+          "type": "string",
+          "code": "var(--font-body-family)",
+          "description": "Body copy",
+          "values": [
+            "Inter",
+            "Inter",
+            "Geist"
+          ]
+        },
+        {
+          "name": "font/body/style",
+          "type": "string",
+          "code": "var(--font-body-style)",
+          "description": "Body copy",
+          "values": [
+            "Regular",
+            "Regular",
+            "Regular"
+          ]
+        },
+        {
+          "name": "font/label/family",
+          "type": "string",
+          "code": "var(--font-label-family)",
+          "description": "Buttons, links, breadcrumbs, metadata labels",
+          "values": [
+            "Inter",
+            "Inter",
+            "Geist"
+          ]
+        },
+        {
+          "name": "font/label/style",
+          "type": "string",
+          "code": "var(--font-label-style)",
+          "description": "Buttons, links, breadcrumbs, metadata labels",
+          "values": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ]
+        },
+        {
+          "name": "font/mono/family",
+          "type": "string",
+          "code": "var(--font-mono-family)",
+          "description": "Dates, metadata values and the footer credit",
+          "values": [
+            "JetBrains Mono",
+            "JetBrains Mono",
+            "Geist Mono"
+          ]
+        },
+        {
+          "name": "font/mono/style",
+          "type": "string",
+          "code": "var(--font-mono-style)",
+          "description": "Dates, metadata values and the footer credit",
+          "values": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ]
+        },
+        {
+          "name": "type/display/size",
+          "type": "float",
+          "code": "var(--type-display-size)",
+          "description": "display font size in px",
+          "values": [
+            36,
+            32,
+            36
+          ]
+        },
+        {
+          "name": "type/display/line-height",
+          "type": "float",
+          "code": "var(--type-display-line-height)",
+          "description": "display line height in px",
+          "values": [
+            36,
+            36,
+            38
+          ]
+        },
+        {
+          "name": "type/display/tracking",
+          "type": "float",
+          "code": "var(--type-display-tracking)",
+          "description": "display letter spacing in px. Code uses em, which is px divided by size.",
+          "values": [
+            0,
+            -0.64,
+            -0.36
+          ]
+        },
+        {
+          "name": "type/heading-1/size",
+          "type": "float",
+          "code": "var(--type-heading-1-size)",
+          "description": "heading-1 font size in px",
+          "values": [
+            32,
+            28,
+            32
+          ]
+        },
+        {
+          "name": "type/heading-1/line-height",
+          "type": "float",
+          "code": "var(--type-heading-1-line-height)",
+          "description": "heading-1 line height in px",
+          "values": [
+            40,
+            36,
+            40
+          ]
+        },
+        {
+          "name": "type/heading-1/tracking",
+          "type": "float",
+          "code": "var(--type-heading-1-tracking)",
+          "description": "heading-1 letter spacing in px. Code uses em, which is px divided by size.",
+          "values": [
+            0,
+            -0.56,
+            -0.32
+          ]
+        },
+        {
+          "name": "type/heading-2/size",
+          "type": "float",
+          "code": "var(--type-heading-2-size)",
+          "description": "heading-2 font size in px",
+          "values": [
+            24,
+            22,
+            24
+          ]
+        },
+        {
+          "name": "type/heading-2/line-height",
+          "type": "float",
+          "code": "var(--type-heading-2-line-height)",
+          "description": "heading-2 line height in px",
+          "values": [
+            32,
+            28,
+            32
+          ]
+        },
+        {
+          "name": "type/heading-2/tracking",
+          "type": "float",
+          "code": "var(--type-heading-2-tracking)",
+          "description": "heading-2 letter spacing in px. Code uses em, which is px divided by size.",
+          "values": [
+            0,
+            -0.4,
+            -0.24
+          ]
+        },
+        {
+          "name": "layout/experience/label-width",
+          "type": "float",
+          "code": "var(--layout-experience-label-width)",
+          "description": "Width of the Experience heading, which is also the company column in the experience list. Companies right-align to it.",
+          "values": [
+            117,
+            117,
+            120
+          ]
+        },
+        {
+          "name": "font/logo/family",
+          "type": "string",
+          "code": "var(--font-logo-family)",
+          "description": "The pj.pentz wordmark, in mono",
+          "values": [
+            "JetBrains Mono",
+            "Inter",
+            "Geist"
+          ]
+        },
+        {
+          "name": "font/logo/style",
+          "type": "string",
+          "code": "var(--font-logo-style)",
+          "description": "The pj.pentz wordmark weight.",
+          "values": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ]
+        },
+        {
+          "name": "type/body-xl/size",
+          "type": "float",
+          "code": "var(--type-body-xl-size)",
+          "description": "body-xl font size in px",
+          "values": [
+            20,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "type/body-xl/tracking",
+          "type": "float",
+          "code": "var(--type-body-xl-tracking)",
+          "description": "body-xl letter spacing in px. Code uses em, which is px divided by the size. Inter takes its own spacing for the size; Geist runs untracked.",
+          "values": [
+            -0.34,
+            -0.34,
+            0
+          ]
+        },
+        {
+          "name": "type/body-lg/size",
+          "type": "float",
+          "code": "var(--type-body-lg-size)",
+          "description": "body-lg font size in px",
+          "values": [
+            18,
+            18,
+            18
+          ]
+        },
+        {
+          "name": "type/body-lg/tracking",
+          "type": "float",
+          "code": "var(--type-body-lg-tracking)",
+          "description": "body-lg letter spacing in px. Code uses em, which is px divided by the size. Inter takes its own spacing for the size; Geist runs untracked.",
+          "values": [
+            -0.252,
+            -0.252,
+            0
+          ]
+        },
+        {
+          "name": "type/lead/size",
+          "type": "float",
+          "code": "var(--type-lead-size)",
+          "description": "lead font size in px",
+          "values": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "type/lead/tracking",
+          "type": "float",
+          "code": "var(--type-lead-tracking)",
+          "description": "lead letter spacing in px. Code uses em, which is px divided by the size. Inter takes its own spacing for the size; Geist runs untracked.",
+          "values": [
+            -0.176,
+            -0.176,
+            0
+          ]
+        },
+        {
+          "name": "type/body-prose/size",
+          "type": "float",
+          "code": "var(--type-body-prose-size)",
+          "description": "body-prose font size in px",
+          "values": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "type/body-prose/tracking",
+          "type": "float",
+          "code": "var(--type-body-prose-tracking)",
+          "description": "body-prose letter spacing in px. Code uses em, which is px divided by the size. Inter takes its own spacing for the size; Geist runs untracked.",
+          "values": [
+            -0.176,
+            -0.176,
+            0
+          ]
+        },
+        {
+          "name": "type/label-md/size",
+          "type": "float",
+          "code": "var(--type-label-md-size)",
+          "description": "label-md font size in px",
+          "values": [
+            14,
+            14,
+            14
+          ]
+        },
+        {
+          "name": "type/label-md/tracking",
+          "type": "float",
+          "code": "var(--type-label-md-tracking)",
+          "description": "label-md letter spacing in px. Code uses em, which is px divided by the size. Inter takes its own spacing for the size; Geist runs untracked.",
+          "values": [
+            -0.084,
+            -0.084,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "modes": [
+        "Desktop",
+        "Tablet",
+        "Mobile"
+      ],
+      "variables": [
+        {
+          "name": "layout/gutter",
+          "type": "float",
+          "code": "var(--layout-gutter)",
+          "description": "Page side margin",
+          "values": [
+            "{space/24}",
+            "{space/24}",
+            "{space/16}"
+          ]
+        },
+        {
+          "name": "layout/header/height",
+          "type": "float",
+          "code": "var(--layout-header-height)",
+          "description": "Site header height",
+          "values": [
+            "{space/64}",
+            "{space/64}",
+            "{space/64}"
+          ]
+        },
+        {
+          "name": "layout/header/padding-start",
+          "type": "float",
+          "code": "var(--layout-header-padding-start)",
+          "description": "Header left padding",
+          "values": [
+            "{space/24}",
+            "{space/24}",
+            "{space/16}"
+          ]
+        },
+        {
+          "name": "layout/header/padding-end",
+          "type": "float",
+          "code": "var(--layout-header-padding-end)",
+          "description": "Header right padding. The buttons own padding completes the margin.",
+          "values": [
+            "{space/12}",
+            "{space/12}",
+            "{space/4}"
+          ]
+        },
+        {
+          "name": "layout/page/top",
+          "type": "float",
+          "code": "var(--layout-page-top)",
+          "description": "Header to first content",
+          "values": [
+            "{space/64}",
+            "{space/64}",
+            "{space/32}"
+          ]
+        },
+        {
+          "name": "layout/page/bottom",
+          "type": "float",
+          "code": "var(--layout-page-bottom)",
+          "description": "Space below the footer",
+          "values": [
+            "{space/128}",
+            "{space/128}",
+            "{space/64}"
+          ]
+        },
+        {
+          "name": "layout/section/gap",
+          "type": "float",
+          "code": "var(--layout-section-gap)",
+          "description": "Between page sections",
+          "values": [
+            "{space/64}",
+            "{space/64}",
+            "{space/48}"
+          ]
+        },
+        {
+          "name": "layout/section/inset-top",
+          "type": "float",
+          "code": "var(--layout-section-inset-top)",
+          "description": "Extra space above the home hero and Select work",
+          "values": [
+            "{space/48}",
+            "{space/48}",
+            "{space/16}"
+          ]
+        },
+        {
+          "name": "layout/hero/gap",
+          "type": "float",
+          "code": "var(--layout-hero-gap)",
+          "description": "Home headline to display controls",
+          "values": [
+            "{space/64}",
+            "{space/64}",
+            "{space/48}"
+          ]
+        },
+        {
+          "name": "layout/card/gap",
+          "type": "float",
+          "code": "var(--layout-card-gap)",
+          "description": "Between project cards",
+          "values": [
+            "{space/24}",
+            "{space/24}",
+            "{space/16}"
+          ]
+        },
+        {
+          "name": "layout/footer/top",
+          "type": "float",
+          "code": "var(--layout-footer-top)",
+          "description": "Above the footer credit",
+          "values": [
+            "{space/64}",
+            "{space/64}",
+            "{space/32}"
+          ]
+        },
+        {
+          "name": "layout/project-hero/gap",
+          "type": "float",
+          "code": "var(--layout-project-hero-gap)",
+          "description": "Project intro to hero media",
+          "values": [
+            "{space/48}",
+            "{space/48}",
+            "{space/32}"
+          ]
+        },
+        {
+          "name": "layout/width/prose",
+          "type": "float",
+          "code": "var(--layout-width-prose)",
+          "description": "Story column max width",
+          "values": [
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "layout/width/title",
+          "type": "float",
+          "code": "var(--layout-width-title)",
+          "description": "Project title max width",
+          "values": [
+            536,
+            536,
+            536
+          ]
+        },
+        {
+          "name": "layout/width/column",
+          "type": "float",
+          "code": "var(--layout-width-column)",
+          "description": "Home column max width",
+          "values": [
+            640,
+            640,
+            640
+          ]
+        },
+        {
+          "name": "layout/width/wide",
+          "type": "float",
+          "code": "var(--layout-width-wide)",
+          "description": "Project intro and highlights max width",
+          "values": [
+            896,
+            896,
+            896
+          ]
+        },
+        {
+          "name": "layout/width/hero",
+          "type": "float",
+          "code": "var(--layout-width-hero)",
+          "description": "Project hero media max width",
+          "values": [
+            1024,
+            1024,
+            1024
+          ]
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "display",
+      "description": "Home headline. CSS .type-display",
+      "family": "Inter Display",
+      "style": "Regular",
+      "size": 36,
+      "lineHeight": 36,
+      "tracking": 0,
+      "bound": {
+        "letterSpacing": "type/display/tracking",
+        "fontSize": "type/display/size",
+        "fontStyle": "font/display/style",
+        "fontFamily": "font/display/family",
+        "lineHeight": "type/display/line-height"
+      }
+    },
+    {
+      "name": "heading/1",
+      "description": "Project title. CSS .type-heading-1",
+      "family": "Inter Display",
+      "style": "Regular",
+      "size": 32,
+      "lineHeight": 40,
+      "tracking": 0,
+      "bound": {
+        "letterSpacing": "type/heading-1/tracking",
+        "fontSize": "type/heading-1/size",
+        "fontStyle": "font/display/style",
+        "fontFamily": "font/display/family",
+        "lineHeight": "type/heading-1/line-height"
+      }
+    },
+    {
+      "name": "heading/2",
+      "description": "Section titles. CSS .type-heading-2",
+      "family": "Inter Display",
+      "style": "Regular",
+      "size": 24,
+      "lineHeight": 32,
+      "tracking": 0,
+      "bound": {
+        "letterSpacing": "type/heading-2/tracking",
+        "fontSize": "type/heading-2/size",
+        "fontStyle": "font/display/style",
+        "fontFamily": "font/display/family",
+        "lineHeight": "type/heading-2/line-height"
+      }
+    },
+    {
+      "name": "body/xl",
+      "description": "Highlight titles, story subheadings. CSS .type-body-xl",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 28,
+      "tracking": -0.34,
+      "bound": {
+        "letterSpacing": "type/body-xl/tracking",
+        "fontSize": "type/body-xl/size",
+        "fontStyle": "font/body/style",
+        "fontFamily": "font/body/family"
+      }
+    },
+    {
+      "name": "body/lg",
+      "description": "Bio lines, role titles, previous/next project names. CSS .type-body-lg",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "tracking": -0.252,
+      "bound": {
+        "letterSpacing": "type/body-lg/tracking",
+        "fontSize": "type/body-lg/size",
+        "fontStyle": "font/body/style",
+        "fontFamily": "font/body/family"
+      }
+    },
+    {
+      "name": "lead",
+      "description": "The paragraph under a title, such as the project summary. Also company names and expanded experience text. CSS .type-lead, with text-wrap: balance. Figma cannot preview balanced wrapping.",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "tracking": -0.176,
+      "bound": {
+        "letterSpacing": "type/lead/tracking",
+        "fontSize": "type/lead/size",
+        "fontStyle": "font/body/style",
+        "fontFamily": "font/body/family"
+      }
+    },
+    {
+      "name": "body/prose",
+      "description": "Story paragraphs. CSS .type-body-prose",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 28,
+      "tracking": -0.176,
+      "bound": {
+        "letterSpacing": "type/body-prose/tracking",
+        "fontSize": "type/body-prose/size",
+        "fontStyle": "font/body/style",
+        "fontFamily": "font/body/family"
+      }
+    },
+    {
+      "name": "label/md",
+      "description": "Previous/next labels. CSS .type-label-md",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": -0.084,
+      "bound": {
+        "letterSpacing": "type/label-md/tracking",
+        "fontSize": "type/label-md/size",
+        "fontStyle": "font/label/style",
+        "fontFamily": "font/label/family"
+      }
+    },
+    {
+      "name": "label/sm",
+      "description": "Buttons, links, breadcrumbs, metadata labels. CSS .type-label-sm",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 12,
+      "lineHeight": 20,
+      "tracking": 0,
+      "bound": {
+        "fontStyle": "font/label/style",
+        "fontFamily": "font/label/family"
+      }
+    },
+    {
+      "name": "mono/md",
+      "description": "Metadata values and the footer credit. CSS .type-mono-md",
+      "family": "JetBrains Mono",
+      "style": "Medium",
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": 0,
+      "bound": {
+        "fontStyle": "font/mono/style",
+        "fontFamily": "font/mono/family"
+      }
+    },
+    {
+      "name": "mono/sm",
+      "description": "Dates and counts. CSS .type-mono-sm",
+      "family": "JetBrains Mono",
+      "style": "Medium",
+      "size": 12,
+      "lineHeight": 20,
+      "tracking": 0,
+      "bound": {
+        "fontStyle": "font/mono/style",
+        "fontFamily": "font/mono/family"
+      }
+    },
+    {
+      "name": "logo",
+      "description": "The pj.pentz wordmark in the site header. CSS .type-logo",
+      "family": "JetBrains Mono",
+      "style": "Medium",
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": 0,
+      "bound": {
+        "fontStyle": "font/logo/style",
+        "fontFamily": "font/logo/family"
+      }
+    },
+    {
+      "name": "heading/3",
+      "description": "Company, project and skill row titles on the resume. CSS .type-heading-3",
+      "family": "Inter Display",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 28,
+      "tracking": 0,
+      "bound": {
+        "fontSize": "type/body-xl/size",
+        "fontStyle": "font/display/style",
+        "fontFamily": "font/display/family"
+      }
+    },
+    {
+      "name": "heading/4",
+      "description": "Role titles on the resume. CSS .type-heading-4",
+      "family": "Inter Display",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "tracking": 0,
+      "bound": {
+        "fontSize": "type/body-lg/size",
+        "fontStyle": "font/display/style",
+        "fontFamily": "font/display/family"
+      }
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "shadow/window",
+      "description": "Product mockup windows. Four variable-driven layers. Dark adds a 1px inner top highlight and fades out layer 1, and layer 3 sits 24px down instead of 28px. Dark matches the Saywave window. Light has no edge and matches the soft shadows in the demo look.css.",
+      "effects": [
+        {
+          "inset": false,
+          "x": 0,
+          "y": 4,
+          "blur": 4,
+          "spread": -4,
+          "color": "#07294914",
+          "bound": {
+            "color": "color/shadow/window-ambient"
+          }
+        },
+        {
+          "inset": false,
+          "x": 0,
+          "y": 12,
+          "blur": 22,
+          "spread": -16,
+          "color": "#07294933",
+          "bound": {
+            "color": "color/shadow/window-strong"
+          }
+        },
+        {
+          "inset": false,
+          "x": 0,
+          "y": 28,
+          "blur": 32,
+          "spread": -16,
+          "color": "#07294914",
+          "bound": {
+            "color": "color/shadow/window-soft",
+            "offsetY": "shadow/window/soft-offset-y"
+          }
+        },
+        {
+          "inset": true,
+          "x": 0,
+          "y": 1,
+          "blur": 0,
+          "spread": 0,
+          "color": "#ffffff00",
+          "bound": {
+            "color": "color/shadow/window-highlight"
+          }
+        }
+      ]
+    },
+    {
+      "name": "shadow/panel",
+      "description": "Popovers and extension popups inside mockups. Matches --demo-panel-shadow in the demo look.css.",
+      "effects": [
+        {
+          "inset": false,
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "spread": -2,
+          "color": "#07294929",
+          "bound": {
+            "color": "color/shadow/panel-soft"
+          }
+        },
+        {
+          "inset": false,
+          "x": 0,
+          "y": 16,
+          "blur": 32,
+          "spread": -8,
+          "color": "#0729493d",
+          "bound": {
+            "color": "color/shadow/panel-deep"
+          }
+        }
+      ]
+    },
+    {
+      "name": "focus/ring",
+      "description": "Keyboard focus: a 2px ring with a 2px gap. In CSS, outline: 2px solid; outline-offset: 2px.",
+      "effects": [
+        {
+          "inset": false,
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "spread": 4,
+          "color": "#131415",
+          "bound": {
+            "color": "color/focus/ring"
+          }
+        },
+        {
+          "inset": false,
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "spread": 2,
+          "color": "#ffffff",
+          "bound": {
+            "color": "color/surface/page"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/* The display controls take the shared pressable hover, like every outline button:
+   the border firms up and the box takes the hover surface, with no movement. The
+   3D lift came from the Mood lab and left with it (Patrick, October 9, 2026). */
+.display-control {
+  --pressable-border: var(--color-border-subtle);
+  --pressable-border-hover: var(--color-border-strong);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-12);
+  color: var(--color-icon-primary);
+}
+
+.display-control .type-mono-sm { color: var(--color-text-primary); }

@@ -1,0 +1,86 @@
+/* The itinerary's cover (offsite-itinerary.html, .hero). Real size: the
+   itinerary's own spacing, type and colors. */
+
+.os-cover {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--os-ground) var(--os-ground-h), var(--os-hero-bg) 0);
+  color: var(--os-hero-fg);
+  font-family: var(--os-font);
+  font-feature-settings: var(--os-ss);
+  -webkit-font-smoothing: antialiased;
+}
+.os-cover *, .os-cover *::before, .os-cover *::after { box-sizing: border-box; }
+
+.os-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 16px 0;
+}
+.os-compact .os-wrap { padding-top: 32px; }
+.os-eyebrow, .os-d {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-feature-settings: var(--os-ss), 'case';
+}
+.os-eyebrow { color: var(--os-hero-dim); }
+.os-title { margin: -8px 0 0; font-size: 64px; line-height: 64px; font-weight: 400; letter-spacing: -0.03em; }
+.os-compact .os-title { font-size: 48px; line-height: 48px; }
+.os-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 14px; line-height: 20px; color: var(--os-hero-dim); }
+.os-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px 4px 10px; border-radius: 999px;
+  background: var(--os-sun); color: var(--os-on-pastel); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.os-pill .os-ic { width: 14px; height: 14px; stroke-width: 2.29; }
+.os-place { display: inline-flex; align-items: center; gap: 6px; color: var(--os-hero-fg); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 40%); text-underline-offset: 4px; }
+.os-place .os-ic { width: 16px; height: 16px; opacity: 0.8; }
+.os-ic { flex: none; }
+
+.os-week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.os-compact .os-week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.os-day {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 12px;
+  border-radius: 16px; background: var(--os-c); color: var(--os-on-pastel);
+}
+.os-day.os-pressed { transform: scale(0.98); }
+.os-c-sky { --os-c: var(--os-sky); } .os-c-mint { --os-c: var(--os-mint); } .os-c-sun { --os-c: var(--os-sun); } .os-c-coral { --os-c: var(--os-coral); }
+.os-d { opacity: 0.72; }
+.os-t { margin-top: 4px; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.os-s { font-size: 14px; line-height: 20px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-today::after {
+  content: 'Today'; position: absolute; top: 12px; right: 12px; padding: 0 6px; border-radius: 6px;
+  background: var(--os-hero-bg); color: var(--os-hero-fg); font-size: 12px; line-height: 16px; font-weight: 600;
+}
+
+.os-art-box { position: relative; z-index: 1; margin: 48px auto 0; line-height: 0; }
+.os-compact .os-art-box { margin-top: 32px; }
+.os-art { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* How each moving layer turns: about its own box, as the itinerary sets them. */
+.os-l, .os-bldg, .os-eyes { transform-box: fill-box; }
+.os-balloon { transform-origin: 50% 0; }
+.os-balloon-flame { transform-origin: 50% 100%; }
+.os-bear-head { transform-origin: 50% 92%; }
+.os-butterfly { transform-origin: 50% 85%; }
+.os-butterfly-wings { transform-origin: 62% 92%; }
+.os-bldg { transform-origin: 50% 100%; }
+.os-bear-paw-right { transform-origin: 50% 100%; }
+.os-forearm { transform-box: fill-box; transform-origin: 50% 100%; }
+.os-mouth { transform-box: fill-box; transform-origin: center; }
+.os-eyes { transform-origin: center; }
+.os-win { stroke-width: 5px; stroke-linejoin: round; }
+
+/* The night sky: stars behind the words and the art. */
+.os-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.os-sky i { position: absolute; display: block; border-radius: 50%; background: #fff; }
+.os-sky i.os-sparkle { border-radius: 0; background: #fff6d9; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }

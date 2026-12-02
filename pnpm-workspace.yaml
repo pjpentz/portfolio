@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+  - products/*
+  - scenes/*
+  - apps/*
+  - content
+
+# Refuse to install on a Node older than package.json engines, instead of failing later.
+engineStrict: true

@@ -1,0 +1,60 @@
+@import './touch-target.css';
+
+/* Pressable: the shared hover, press, focus and touch treatment for Button,
+   IconButton and DisplayControl. A component opts in with the .pressable class
+   and sets --pressable-border-* when it has a visible border.
+
+   Hover only exists on hover-capable pointers; touch gets the pressed state on
+   tap instead. Focus adds the focus/ring on top of whatever state shows.
+   The base rule has no specificity, so a component's own rules always win.
+   Small pressables extend to a 44px touch target (touch-target.css). */
+
+:where(.pressable) {
+  --pressable-border: transparent;
+  --pressable-border-hover: var(--pressable-border);
+  --pressable-border-active: var(--pressable-border);
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--stroke-default) solid var(--pressable-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .pressable:hover {
+    border-color: var(--pressable-border-hover);
+    background: var(--color-surface-hover);
+  }
+}
+
+.pressable:active {
+  border-color: var(--pressable-border-active);
+  background: var(--color-surface-pressed);
+}
+
+.pressable:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+/* data-state draws one state at rest, so the design system can show every state
+   side by side: hover, pressed or focus. Pages never set it. */
+.pressable[data-state='hover'] {
+  border-color: var(--pressable-border-hover);
+  background: var(--color-surface-hover);
+}
+.pressable[data-state='pressed'] {
+  border-color: var(--pressable-border-active);
+  background: var(--color-surface-pressed);
+}
+.pressable[data-state='focus'] {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}

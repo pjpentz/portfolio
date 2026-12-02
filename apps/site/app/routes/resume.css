@@ -1,0 +1,415 @@
+/* The resume: one markup, two designs from Patrick's Figma file.
+
+   Screen: the Page frame (368:4300). One 800px column in the site's own type,
+   with a 200px column at the left for company and section names. Tablets narrow
+   that column; phones stack each name above its content.
+
+   Print: the PDF frame (328:1126), one Letter page in two columns. It's what
+   tools/resume-pdf.ts prints to the PDF the Download PDF button gives. */
+
+/* Both ------------------------------------------------------------------ */
+
+.resume p,
+.resume h1,
+.resume h3,
+.resume h4,
+.resume ul { margin: 0; }
+.resume h3,
+.resume h4 { font-weight: inherit; }
+.resume-roles,
+.resume-items,
+.resume-skills { padding: 0; list-style: none; }
+
+.resume-name,
+.resume-company-title,
+.resume-item-title,
+.resume-role-title { color: var(--color-text-primary); }
+.resume-headline,
+.resume-about,
+.resume-dates { color: var(--color-text-muted); }
+.resume-contact { display: flex; padding: 0; color: var(--color-text-primary); }
+.resume-bullets,
+.resume-text,
+.resume-skills { color: var(--color-text-secondary); text-wrap: pretty; }
+
+/* Links underline in the subtle text color, so they read lighter than the words. */
+.resume-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-subtle);
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+/* Only the PDF shows the Portfolio link. */
+.resume-portfolio { display: none; }
+
+/* A name with its dates or years at the right, on one baseline. */
+.resume-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.resume-dates { flex: none; white-space: nowrap; }
+
+.resume-companies,
+.resume-company,
+.resume-roles,
+.resume-role,
+.resume-bullets,
+.resume-items,
+.resume-item,
+.resume-skill-rows,
+.resume-skill { display: flex; flex-direction: column; }
+.resume-bullets { list-style: disc; }
+.resume-skills { display: flex; flex-wrap: wrap; }
+.resume-skills li { white-space: nowrap; }
+
+/* Each role has a ring before its title. */
+.resume-role-title::before {
+  content: '';
+  box-sizing: border-box;
+  border: solid var(--color-text-secondary);
+  border-radius: 50%;
+}
+
+/* Screen ---------------------------------------------------------------- */
+
+@media screen {
+  .resume {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    width: 100%;
+    max-width: calc(800px + 2 * var(--layout-gutter)); /* allow-literal: the Page frame's 800px column; no layout token has it (Patrick, Nov 30) */
+    margin: 0 auto;
+    padding: var(--layout-page-top) var(--layout-gutter) var(--layout-section-gap);
+  }
+
+  .resume-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-24);
+  }
+  .resume-id { display: flex; flex-direction: column; gap: var(--space-4); }
+  .resume-contact { flex-wrap: wrap; gap: var(--space-4) var(--space-24); }
+  .resume-corner { grid-column: 2; grid-row: 1 / span 2; }
+  .resume-summary {
+    grid-column: 1 / -1;
+    max-width: var(--layout-width-prose);
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .resume-body,
+  .resume-side { display: flex; flex-direction: column; gap: var(--space-48); }
+  .resume-section { display: flex; flex-direction: column; gap: var(--space-16); }
+
+  /* Rows put their name in a 200px column. Every column of a row shares its
+     first line's baseline: a company with its first role and dates, a project
+     with its line and years. */
+  .resume-company,
+  .resume-skill,
+  .resume-item {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr); /* the Page frame's name column */
+    column-gap: var(--space-48);
+    align-items: baseline;
+  }
+  .resume-item { grid-template-columns: 200px minmax(0, 1fr) 96px; } /* the frame's name, line and years columns */
+  .resume-item > .resume-row { display: contents; }
+  .resume-item .resume-item-title { grid-column: 1; grid-row: 1; }
+  .resume-item .resume-text { grid-column: 2; grid-row: 1; }
+  .resume-item .resume-dates { grid-column: 3; grid-row: 1; text-align: right; }
+
+  .resume-company-name { display: flex; flex-direction: column; }
+  .resume-about { text-wrap: pretty; }
+
+  /* Spacing steps up by level (Patrick, Nov 30): 8px from a role's title to
+     its bullets, 16px between roles at one company (the roles' 12px gap and the
+     bullets' 4px below), 24px between companies. */
+  .resume-companies { gap: var(--space-24); }
+  .resume-roles { gap: var(--space-12); padding-left: var(--space-2); }
+  .resume-role { position: relative; gap: var(--space-8); }
+  .resume-role:not(:last-child) .resume-bullets { padding-bottom: var(--space-4); }
+
+  /* Dates stay at the right until title and dates no longer fit on one line;
+     then they wrap under the title, in line with its words. Their 16px start
+     padding is the ring and its gap, so side by side it's the gap between them. */
+  .resume-role > .resume-row { flex-wrap: wrap; }
+  .resume-role .resume-dates { padding-left: var(--space-16); }
+
+  /* The ring sits outside the title's flow, so the title's baseline is its
+     words' and lines up with the company and the dates. 16px is the ring's 6px
+     and the frame's 10px gap; the ring is centered on the title's first 24px
+     line (half of it is --space-12). */
+  .resume-role-title { position: relative; padding-left: var(--space-16); }
+  .resume-role-title::before {
+    position: absolute;
+    top: calc(var(--space-12) - 3.75px); /* allow-literal: half the ring */
+    left: -0.75px; /* allow-literal: keeps the ring's footprint at 0 to 6px */
+    width: 7.5px; /* a 6px ring with its 1.5px stroke centered on the edge */
+    height: 7.5px;
+    border-width: 1.5px; /* allow-literal: the ring's stroke (Patrick, Nov 30) */
+  }
+
+  /* The dashed line between two roles at one company runs on the rings'
+     center, from 8px under one ring to 8px over the next, however tall the
+     dates and bullets between them grow. The next ring's top is past the roles'
+     12px gap and 12px less its 3.75px radius into the next title. */
+  .resume-role:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-12) + 3.75px + var(--space-8)); /* allow-literal: the ring's radius */
+    bottom: calc(3.75px - var(--space-16)); /* allow-literal: the next ring's radius; 12 + 12 - 8 is --space-16 */
+    left: calc(3px - 0.625px); /* allow-literal: the ring's center, less half the line */
+    border-left: 1.25px dashed var(--color-border-strong); /* allow-literal: the frame's dashed line */
+  }
+
+  /* Lead's 24px lines with 4px between bullets, so each bullet holds together.
+     The text starts 41px in, as on the frame: 3px to the ring's center, then
+     12px and the disc's 24px. */
+  .resume-bullets {
+    gap: var(--space-4);
+    padding-left: calc(3px + var(--space-12) + var(--space-24)); /* allow-literal: the ring's center */
+  }
+
+  /* Projects, skill rows and Earlier: 16px apart (Patrick, Nov 30). */
+  .resume-items,
+  .resume-skill-rows { gap: var(--space-16); }
+  .resume-skills { column-gap: var(--space-16); }
+}
+
+/* Tablet: the names' column narrows so lines keep a readable length. */
+@media screen and (max-width: 959px) {
+  .resume-company,
+  .resume-skill { grid-template-columns: 160px minmax(0, 1fr); column-gap: var(--space-32); }
+  .resume-item { grid-template-columns: 160px minmax(0, 1fr) auto; column-gap: var(--space-32); }
+}
+
+/* Phone: one column. Each name sits above its content; a project's years stay
+   at the right of its name. */
+@media screen and (max-width: 639px) {
+  .resume-header { grid-template-columns: minmax(0, 1fr); }
+  .resume-corner { grid-column: 1; grid-row: auto; }
+  .resume-company,
+  .resume-skill { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); }
+  .resume-item { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-16); row-gap: var(--space-4); }
+  .resume-item .resume-dates { grid-column: 2; }
+  .resume-item .resume-text { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Print ----------------------------------------------------------------- */
+
+@page { size: letter; margin: 0; }
+
+/* The type below is the PDF frame's, written as literal sizes: Patrick's call
+   on November 26, 2026 was to keep the resume's print type out of the Figma
+   text styles and tokens for now. Colors are the color tokens. Lengths are CSS
+   pixels, which print at 96 to the inch, so the 816 × 1056 frame is the Letter
+   page exactly. Names are Inter Medium: the site ships Inter Display in Regular
+   only, and Inter's display optical size broke the PDF's text into stray
+   letters ("SimplePrac t ice") for anything that reads it. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .resume-download { display: none !important; }
+  body { background: transparent; }
+  /* "(opens in a new tab)" is for screen readers; on paper it would join the text. */
+  .resume .visually-hidden { display: none; }
+
+  .resume {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    width: 816px; /* allow-literal: the frame's width, a Letter page */
+    padding: 56px var(--space-64) var(--space-64); /* allow-literal: the frame's top padding */
+  }
+
+  .resume .resume-header {
+    display: grid;
+    grid-template-columns: 400px 224px; /* the frame's two columns */
+    column-gap: var(--space-64);
+    row-gap: var(--space-16);
+  }
+  .resume .resume-id { display: flex; flex-direction: column; gap: var(--space-2); }
+  .resume .resume-name {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-style);
+    font-size: 24px; /* allow-literal: paper type */
+    line-height: 32px; /* allow-literal: paper type */
+    letter-spacing: -0.04em; /* allow-literal: paper type */
+  }
+  .resume .resume-headline {
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-style);
+    font-size: 10px; /* allow-literal: paper type */
+    line-height: 16px; /* allow-literal: paper type */
+    letter-spacing: 0;
+  }
+  .resume .resume-contact {
+    gap: 11.2px; /* allow-literal: the frame's gap between contact items */
+    font-family: var(--font-label-family);
+    font-weight: var(--font-label-style);
+    font-size: 10px; /* allow-literal: paper type */
+    line-height: 14px; /* allow-literal: paper type */
+    letter-spacing: -0.006em; /* allow-literal: paper type */
+    white-space: nowrap;
+  }
+
+  /* The Portfolio link, on the name's baseline, once the data has an address. */
+  .resume .resume-corner {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 7px; /* allow-literal: the frame's offset for the Portfolio link */
+  }
+  .resume .resume-portfolio {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: var(--space-4);
+    color: var(--color-text-primary);
+    font-family: var(--font-label-family);
+    font-weight: var(--font-label-style);
+    font-size: 12px; /* allow-literal: paper type */
+    line-height: 16px; /* allow-literal: paper type */
+    letter-spacing: -0.006em; /* allow-literal: paper type */
+    text-decoration: none;
+  }
+  /* As in the frame: the arrow's foot on the word's baseline, a space after the word. */
+  .resume .resume-arrow {
+    flex: none;
+    margin-left: 3px; /* allow-literal: the frame's space before the arrow */
+    margin-bottom: 3.5px; /* allow-literal: from the line's foot up to the baseline */
+    color: var(--color-text-muted);
+  }
+
+  .resume .resume-summary {
+    grid-column: 1 / -1;
+    max-width: 369px; /* the frame's summary width */
+    color: var(--color-text-secondary);
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-style);
+    font-size: 14px; /* allow-literal: paper type */
+    line-height: 20px; /* allow-literal: paper type */
+    letter-spacing: -0.014em; /* allow-literal: paper type */
+    text-wrap: pretty;
+  }
+
+  .resume .resume-body {
+    display: grid;
+    grid-template-columns: 400px 224px; /* the frame's two columns */
+    gap: var(--space-64);
+    align-items: start;
+  }
+  .resume .resume-section { display: flex; flex-direction: column; gap: var(--space-12); }
+  .resume .resume-side { display: flex; flex-direction: column; gap: var(--space-24); }
+
+  /* Figma draws the rule inside the heading's 4px bottom padding. */
+  .resume .resume-heading {
+    padding-bottom: calc(var(--space-4) - var(--stroke-default));
+  }
+  .resume .resume-heading .section-heading-title {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-style);
+    font-size: 18.5px; /* allow-literal: paper type */
+    line-height: 24px; /* allow-literal: paper type */
+    letter-spacing: -0.03em; /* allow-literal: paper type */
+  }
+
+  .resume .resume-companies { gap: var(--space-16); }
+  .resume .resume-company { gap: var(--space-8); }
+  /* Name and descriptor on one baseline; the space between them is set at the
+     descriptor's size. */
+  .resume .resume-company-name {
+    font-family: var(--font-label-family);
+    font-size: 9px; /* allow-literal: paper type */
+    line-height: 12px; /* allow-literal: paper type */
+    white-space: nowrap;
+  }
+  .resume .resume-company-name > * { display: inline; }
+  .resume .resume-company-title,
+  .resume .resume-item-title {
+    font-family: var(--font-label-family);
+    font-weight: var(--font-label-style);
+    font-size: 14px; /* allow-literal: paper type */
+    line-height: 20px; /* allow-literal: paper type */
+    letter-spacing: -0.02em; /* allow-literal: paper type */
+  }
+  /* -2% pulls the T of "Tools" into its o, and PDF readers then see "T ools". */
+  .resume .resume-item-title { letter-spacing: -0.01em; } /* allow-literal: paper type */
+  .resume .resume-about {
+    margin-left: 3.5px; /* allow-literal: with the space, the frame's 6px gap */
+    font-family: var(--font-label-family);
+    font-weight: var(--font-label-style);
+    font-size: 9px; /* allow-literal: paper type */
+    line-height: 12px; /* allow-literal: paper type */
+    letter-spacing: 0;
+  }
+
+  /* Roles: 2px in, the ring at 66 and the title at 80 on the frame. */
+  .resume .resume-roles { gap: var(--space-4); padding-left: var(--space-2); }
+  .resume .resume-role { gap: var(--space-4); }
+  .resume .resume-role-title {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* allow-literal: the frame's ring-to-title gap */
+    font-family: var(--font-label-family);
+    font-weight: var(--font-label-style);
+    font-size: 13px; /* allow-literal: paper type */
+    line-height: 20px; /* allow-literal: paper type */
+    letter-spacing: -0.01em; /* allow-literal: paper type */
+  }
+  .resume .resume-role-title::before {
+    flex: none;
+    width: 5.25px; /* the frame's 4px ring with its stroke centered on the edge */
+    height: 5.25px;
+    margin: 0 -0.625px; /* allow-literal: keeps the ring's footprint at 4px */
+    border-width: 1.25px; /* allow-literal: the frame's ring stroke */
+  }
+  .resume .resume-dates {
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-style);
+    font-size: 9px; /* allow-literal: paper type */
+    line-height: 12px; /* allow-literal: paper type */
+    letter-spacing: 0;
+  }
+
+  /* The dashed line between two roles at one company is the bullets' left
+     border, 2px in under the ring; the text starts 12px past it, the disc 18px
+     before the text. */
+  .resume .resume-bullets {
+    gap: var(--space-2);
+    margin-left: var(--space-2);
+    padding-left: calc(var(--space-12) + 18px - 1.25px); /* allow-literal: the frame's bullet indent, inside its line */
+    border-left: 1.25px solid transparent; /* allow-literal: the frame's dashed line */
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-style);
+    font-size: 12px; /* allow-literal: paper type */
+    line-height: 16px; /* allow-literal: paper type */
+    letter-spacing: -0.01em; /* allow-literal: paper type */
+  }
+  .resume .resume-role:not(:last-child) .resume-bullets {
+    padding-bottom: var(--space-4);
+    border-left-style: dashed;
+    border-left-color: var(--color-border-strong);
+  }
+
+  .resume .resume-items,
+  .resume .resume-skill-rows { gap: var(--space-12); }
+  .resume .resume-item,
+  .resume .resume-skill { gap: var(--space-4); }
+  .resume .resume-row { gap: var(--space-16); }
+  .resume .resume-text,
+  .resume .resume-skills {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-style);
+    font-size: 12px; /* allow-literal: paper type */
+    line-height: 16px; /* allow-literal: paper type */
+    letter-spacing: -0.01em; /* allow-literal: paper type */
+  }
+  .resume .resume-skills { gap: 0 var(--space-12); }
+}

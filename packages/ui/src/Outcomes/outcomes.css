@@ -1,0 +1,80 @@
+/* The outcomes highlight: a small bento of cards on the card color the demo
+   frames above it use. The headline result leads, wide, with its chart; the
+   other two sit under it; the quote fills the column beside them. Phones stack
+   the headline, the two results side by side, then the quote. */
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'adoption adoption'
+    'reach satisfaction'
+    'quote quote';
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 640px) {
+  .outcomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+    grid-template-areas:
+      'adoption adoption quote'
+      'reach satisfaction quote';
+  }
+}
+
+.outcomes-card {
+  margin: 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-card);
+}
+
+@media (max-width: 639px) {
+  .outcomes-card { padding: var(--space-24); }
+}
+
+.outcomes-card.is-adoption { grid-area: adoption; }
+.outcomes-card.is-reach { grid-area: reach; }
+.outcomes-card.is-satisfaction { grid-area: satisfaction; }
+.outcomes-quote { grid-area: quote; }
+
+/* A number over what it counts. */
+.outcomes-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.outcomes-label {
+  max-width: 24ch;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+
+/* Two bars on one scale, each after its name: the goal in a muted ink, and
+   adoption in the text's ink, four times as long. */
+.outcomes-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.outcomes-chart-label { color: var(--color-text-muted); }
+
+.outcomes-bar {
+  position: relative;
+  height: var(--space-4);
+}
+
+.outcomes-bar > i {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-text-primary);
+}
+
+.outcomes-bar.is-goal > i { background: var(--color-text-muted); }

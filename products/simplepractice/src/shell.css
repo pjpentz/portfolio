@@ -1,0 +1,196 @@
+/* SimplePractice's app frame at real size, measured from Patrick's MBC Figma
+   frames (1440 × 900). Positions are the frames' own page coordinates, so the
+   chart pieces place themselves absolutely; the product's 4/8/12/16px spacing is
+   kept as drawn rather than moved onto the portfolio grid. */
+
+.sp-app, .sp-app *, .sp-app *::before, .sp-app *::after { box-sizing: border-box; }
+
+.sp-app {
+  position: relative;
+  width: 1440px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sp-surface-default);
+  color: var(--sp-text-primary);
+  font: 400 14px/20px var(--sp-font);
+}
+.sp-app b { font-weight: 600; }
+
+.sp-link { color: var(--sp-text-link); }
+.sp-app .sp-link-strong { color: var(--sp-text-link); font-weight: 500; }
+.sp-quiet-icon { color: var(--sp-text-secondary); }
+.sp-wine { color: var(--sp-wine-500); }
+.sp-mint { color: var(--sp-mint-500); }
+
+/* ---------- Top bar ---------- */
+
+.sp-topnav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 56px;
+  background: var(--sp-nav-background);
+  border-bottom: 1px solid var(--sp-nav-border);
+  color: var(--sp-nav-foreground);
+}
+.sp-logo { position: absolute; left: 24px; top: 16px; width: 160px; height: 24px; }
+.sp-search {
+  position: absolute;
+  left: 204px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--sp-nav-search);
+  color: var(--sp-nav-placeholder);
+}
+.sp-search svg { color: var(--sp-nav-foreground); }
+.sp-income { position: absolute; left: 404px; top: 14px; display: flex; gap: 8px; }
+.sp-income-icon { margin-top: 2px; color: var(--sp-mint-400); }
+.sp-income-label { display: block; font-size: 10px; line-height: 12px; }
+.sp-income-value { display: block; font-size: 12px; line-height: 16px; font-weight: 600; }
+.sp-nav-actions { position: absolute; right: 24px; top: 12px; display: flex; align-items: center; height: 32px; }
+.sp-nav-action { display: flex; align-items: center; gap: 8px; margin-right: 32px; font-weight: 600; }
+.sp-referral {
+  display: grid;
+  place-items: center;
+  width: 156px;
+  height: 32px;
+  border: 1.5px solid rgb(255 255 255 / 90%);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(113 170 222 / 40%);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sp-nav-divider { width: 2px; height: 32px; margin: 0 16px 0 24px; background: var(--sp-nav-foreground); opacity: 0.24; }
+.sp-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sp-nav-avatar);
+  color: var(--sp-nav-avatar-text);
+  font-weight: 600;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sp-sidebar {
+  position: absolute;
+  left: 0;
+  top: 56px;
+  bottom: 0;
+  z-index: 1;
+  width: 204px;
+  padding: 12px 12px 0;
+  background: var(--sp-surface-default);
+  border-right: 1px solid var(--sp-border-default);
+}
+.sp-side-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  margin-bottom: 2px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--sp-text-secondary);
+}
+.sp-side-item.is-active { background: var(--sp-smoke-200); color: var(--sp-text-link); font-weight: 600; }
+.sp-side-rule { display: block; height: 1px; margin: 8px 8px 9px; background: var(--sp-border-default); }
+.sp-side-chevron { position: absolute; right: 5px; color: var(--sp-steel-700); }
+
+.sp-main { position: absolute; inset: 0; }
+.sp-page-layer { position: absolute; inset: 0; }
+
+/* ---------- Client header and tabs ---------- */
+
+.sp-client-header { position: absolute; left: 252px; top: 80px; width: 1140px; display: flex; justify-content: space-between; }
+.sp-client-header.is-record { left: 272px; width: 1107px; }
+.sp-client-name { display: flex; align-items: center; gap: 4px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.sp-back { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; color: var(--sp-text-secondary); }
+.sp-back.is-hover { background: var(--sp-smoke-200); }
+.sp-client-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-client-header.is-record .sp-client-meta { margin-left: 28px; }
+.sp-client-header.is-record .sp-client-actions { z-index: 1; }
+.sp-client-meta i { width: 1px; height: 8px; background: var(--sp-smoke-500); }
+.sp-badge { padding: 0 8px; border-radius: 32px; background: var(--sp-smoke-200); color: var(--sp-text-primary); font-size: 11px; font-weight: 500; }
+.sp-client-actions { display: flex; gap: 12px; }
+
+.sp-button {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 4px;
+  background: var(--sp-smoke-200);
+  color: var(--sp-text-primary);
+  font-weight: 600;
+  line-height: 24px;
+}
+.sp-button.is-hover { background: var(--sp-smoke-300); }
+.sp-button.is-pressed { box-shadow: 0 0 0 3px var(--sp-ocean-200); }
+.sp-button.is-primary { background: var(--sp-ocean-500); color: var(--sp-fixed-white); }
+.sp-button.has-icon { display: flex; align-items: center; gap: 4px; padding: 0 12px 0 10px; }
+.sp-button.is-primary.is-hover, .sp-button.is-primary.is-pressed { background: var(--sp-primary-hover); }
+
+.sp-tabs {
+  position: absolute;
+  left: 252px;
+  top: 152px;
+  display: flex;
+  gap: 32px;
+  width: 860px;
+  height: 36px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--sp-border-default);
+  color: var(--sp-text-secondary);
+  font-weight: 500;
+}
+.sp-tab { position: relative; height: 28px; }
+.sp-tab.is-active { color: var(--sp-text-link); }
+.sp-tab.is-hover { color: var(--sp-text-primary); }
+.sp-tab-line { position: absolute; left: 0; right: 0; top: 26px; height: 2px; background: var(--sp-ocean-500); }
+/* While sliding, the line belongs to the row: 8px padding above the 26px label. */
+.sp-tab-line.is-sliding { top: 34px; right: auto; }
+.sp-admin-note { display: flex; align-items: center; gap: 4px; margin-left: auto; height: 24px; margin-top: -2px; font-weight: 600; line-height: 24px; }
+
+/* ---------- Right rail ---------- */
+
+.sp-rail { position: absolute; left: 1143px; top: 186px; display: flex; flex-direction: column; gap: 8px; width: 250px; }
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--sp-border-default);
+  border-radius: 4px;
+  background: var(--sp-surface-default);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 6%);
+}
+.sp-card header { position: relative; display: flex; align-items: baseline; gap: 8px; color: var(--sp-text-secondary); font-weight: 500; }
+.sp-card-edit { color: var(--sp-text-link); font-size: 10px; line-height: 16px; font-weight: 400; }
+.sp-card-toggle { position: absolute; right: 0; top: 4px; color: var(--sp-smoke-300); }
+.sp-rail-row { display: flex; justify-content: space-between; }
+.sp-rail-row > span:first-child { display: flex; align-items: center; gap: 2px; }
+.sp-amount { display: flex; align-items: center; gap: 4px; }
+.sp-caret-space { width: 10px; }
+.sp-rail-small { font-size: 12px; line-height: 16px; }
+.sp-split-button { display: flex; height: 32px; border-radius: 4px; overflow: hidden; background: var(--sp-mint-500); color: var(--sp-text-on-inverted); font-weight: 600; line-height: 24px; }
+.sp-split-button span { display: grid; place-items: center; }
+.sp-split-button span:first-child { flex: 1; }
+.sp-split-button i { width: 1px; margin: 4px 0; background: var(--sp-surface-default); }
+.sp-split-button span:last-child { width: 34px; }
+.sp-info { display: flex; font-size: 12px; line-height: 16px; }
+.sp-info > span:first-child { flex: none; width: 56px; color: var(--sp-steel-500); }
+.sp-info > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.sp-info-note { display: flex; align-items: center; gap: 8px; }
+.sp-info-note svg:first-of-type { margin-left: 0; }
+
+.sp-shared-actions { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--sp-border-default); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--sp-text-link); }

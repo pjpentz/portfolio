@@ -1,0 +1,106 @@
+/* Score cards and the score gauge, from Patrick's Figma (Score mockups and View
+   results). Children are placed from the card's outer edge, as Figma measures
+   them, so their offsets read the same as the frames'. */
+
+/* ---------- The gauge: a 174 × 96 box, shared with the results page ---------- */
+
+.sp-gauge { position: absolute; width: 174px; height: 96px; }
+.sp-gauge svg { position: absolute; inset: 0; overflow: visible; }
+.sp-gauge path { fill: none; stroke-linecap: round; }
+.sp-gauge-track { stroke: var(--sp-steel-100); stroke-width: 12; }
+/* A 4px gap in the card's own color where the score's end meets the track. */
+.sp-gauge-cut { stroke: var(--sp-surface-default); stroke-width: 20; }
+.sp-gauge-value { stroke: var(--tone); stroke-width: 12; }
+.sp-gauge > span { position: absolute; }
+.sp-gauge-score { left: 0; top: 32px; width: 174px; text-align: center; font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: 0.32px; }
+.sp-gauge-min, .sp-gauge-max { top: 78px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-gauge-min { left: 0; }
+.sp-gauge-max { left: 161px; }
+.sp-gauge-severity { left: 0; top: 76px; width: 174px; text-align: center; font-weight: 600; white-space: nowrap; }
+
+/* ---------- Score cards ---------- */
+
+.sp-scorecard {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--sp-border-default);
+  border-radius: 8px;
+  background: var(--sp-surface-default);
+  color: var(--sp-text-primary);
+  font: 400 14px/20px var(--sp-font);
+}
+.sp-scorecard *, .sp-scorecard *::before, .sp-scorecard *::after { box-sizing: border-box; }
+/* Cards floating on a demo card, as in the case study's "Modular charts" image;
+   in the product they sit flat on a page. A scene opts in with .sp-float on a
+   container. The demo look's card outline stands in for the card's own border, so
+   it has one edge, never two. */
+.sp-float .sp-scorecard { border-color: transparent; box-shadow: var(--demo-float-shadow); }
+.sp-scorecard b { font-weight: 600; }
+/* The contents sit on the card's outer edge, as Figma measures them, not inside its border. */
+.sp-scorecard-body { position: absolute; left: 0; top: 0; margin: -1px 0 0 -1px; }
+.sp-scorecard-body > * { position: absolute; }
+.sp-scorecard-title { left: 0; top: 24px; width: 100%; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+
+/* A categorical result: the level over a dot per level. */
+.sp-risk { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.sp-risk-label { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: 0.32px; white-space: nowrap; }
+.sp-risk-dots { display: flex; gap: 12px; height: 16px; }
+.sp-risk-dots i { position: relative; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--dot); }
+.sp-risk-dots i.is-lemon { --dot: var(--sp-lemon-400); }
+.sp-risk-dots i.is-amber { --dot: var(--sp-amber-500); }
+.sp-risk-dots i.is-wine { --dot: var(--sp-wine-500); }
+/* The current level fills from its ring out. */
+.sp-risk-dots i[data-current]::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--dot); transform: scale(var(--fill, 1)); }
+/* Each dot's hover area, a 28px cell; the cells touch, so the pointer never falls between them. */
+.sp-risk-dots { position: relative; }
+.sp-risk-hit { position: absolute; width: 28px; height: 28px; }
+
+/* A dot's tooltip: the level's name, centered below the dot with its arrow
+   pointing up at it. It takes the chart tooltip's shape in inverse colors,
+   Patrick's call: the text color fills it and the surface color writes on it,
+   so it's dark on the light theme and light on the dark one. */
+.sp-tooltip.is-risk {
+  position: absolute;
+  top: 30px;
+  transform: translateX(-50%);
+  border-color: var(--sp-text-primary);
+  background: var(--sp-text-primary);
+  color: var(--sp-surface-default);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.sp-tooltip.is-risk .sp-tooltip-arrow { bottom: auto; top: -10px; transform: scaleY(-1); }
+.sp-tooltip.is-risk .sp-tooltip-arrow path { fill: var(--sp-text-primary); stroke: var(--sp-text-primary); }
+.sp-tooltip.is-risk .sp-tooltip-arrow rect { fill: var(--sp-text-primary); }
+
+/* Subscale bars, 316 wide. */
+.sp-subscales { display: flex; flex-direction: column; gap: 16px; }
+.sp-subscale { height: 36px; }
+.sp-subscale-line { display: flex; align-items: baseline; gap: 16px; height: 20px; }
+.sp-subscale-line > span { flex: 1; overflow: hidden; letter-spacing: -0.0574px; white-space: nowrap; }
+.sp-subscale-line b { font-size: 12px; line-height: 16px; white-space: nowrap; }
+.sp-subscale-line b span { font-weight: 400; color: var(--sp-text-secondary); }
+.sp-subscale-bar { position: relative; height: 12px; margin-top: 4px; }
+.sp-subscale-bar::before { content: ''; position: absolute; left: 2px; right: 0; top: 2px; height: 8px; border-radius: 16px; background: var(--sp-steel-100); }
+/* The fill's 2px ring, in the card's color, cuts its end from the track. */
+.sp-subscale-bar i { position: absolute; left: 0; top: 2px; height: 8px; border-radius: 16px; background: var(--tone); box-shadow: 0 0 0 2px var(--sp-surface-default); }
+
+/* A criteria table, 510 wide: a 2px rule under the header and 1px between rows. */
+.sp-criteria { display: flex; flex-direction: column; }
+.sp-criteria-row { position: relative; display: grid; grid-template-columns: 1fr 56px 99px; height: 36px; }
+.sp-criteria-row > span { padding: 8px; }
+.sp-criteria-row > span:first-child { padding: 8px 16px 8px 8px; letter-spacing: -0.0574px; white-space: nowrap; }
+.sp-criteria-row > span:nth-child(2) { padding-top: 10px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); white-space: nowrap; }
+.sp-criteria-row > span:nth-child(2) b { font-weight: 400; color: var(--sp-text-primary); margin-right: 1px; }
+.sp-criteria-row > span:nth-child(3) { padding-top: 10px; text-align: right; font-size: 12px; line-height: 16px; font-weight: 600; }
+.sp-criteria-row > i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sp-border-default); transform-origin: 0 0; }
+.sp-criteria-row.is-head { height: 32px; }
+.sp-criteria-row.is-head > span { padding-top: 8px; font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; color: var(--sp-text-secondary); }
+.sp-criteria-row.is-head > i { height: 2px; }
+
+/* Text changing in place (Swap): both copies share one cell. */
+.sp-swap { display: inline-grid; }
+.sp-swap > span { grid-area: 1 / 1; }
+.sp-swap[data-column] { display: grid; }
+.sp-swap[data-column] > span { display: flex; flex-direction: column; gap: 4px; }

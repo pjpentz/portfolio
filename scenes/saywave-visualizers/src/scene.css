@@ -1,0 +1,40 @@
+/* Saywave visualizers scene. Real size: 1 world pixel = 1 UI pixel.
+   The pill, menus and canvases come from @portfolio/ui-saywave, scoped under
+   .sw. Everything here is portfolio UI drawn around the product: the plain
+   desktop (the card) and the text field, so it uses the portfolio's tokens and
+   type classes. */
+
+.sv-scene *,
+.sv-scene *::before,
+.sv-scene *::after { box-sizing: border-box; }
+
+.sv-world { position: relative; }
+
+/* The bare text box, focused, waiting for the dictation. */
+.sv-textbox {
+  position: absolute;
+  white-space: nowrap;
+  padding: var(--space-16) var(--space-24);
+  border: var(--stroke-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+}
+
+.sv-caret {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  margin-left: 1px;
+  vertical-align: -4px;
+  background: var(--color-text-primary);
+}
+
+
+/* The loop's clear: the text fades in place while the caret sits at the start. */
+.sv-clearing {
+  position: absolute;
+  inset: var(--space-16) var(--space-24);
+}
+
+.sv-spot { position: absolute; width: 2px; height: 2px; }

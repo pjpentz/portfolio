@@ -1,0 +1,9 @@
+/* MBC hero. Real size: 1 world pixel = 1 UI pixel. The score card is
+   SimplePractice's own (@portfolio/ui-simplepractice), floating on the demo
+   card with score.css's shadow (.sp-float). */
+
+.mh-scene *,
+.mh-scene *::before,
+.mh-scene *::after { box-sizing: border-box; }
+
+.mh-world { position: relative; }

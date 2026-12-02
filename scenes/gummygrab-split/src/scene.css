@@ -1,0 +1,222 @@
+/* GummyGrab split-shots scene. Everything is real size: 1 world pixel = 1 UI pixel.
+   The card, window and panel shadows come from @portfolio/demo-engine/look.css.
+   Chrome and the v0 page come from @portfolio/demo-kit, the extension popup from
+   @portfolio/ui-gummygrab. This file styles the capture window, Finder and Figma.
+   Captured pages keep their own colors in both themes. */
+
+.gg-split {
+  /* macOS window chrome */
+  --ggs-titlebar: #f6f6f6;
+  --ggs-title: #262626;
+  --ggs-light-idle: #dadce0;
+  /* Finder */
+  --ggs-finder: #fff;
+  --ggs-finder-stripe: #f4f5f5;
+  --ggs-finder-text: #262626;
+  --ggs-finder-muted: #7f7f7f;
+  --ggs-finder-rule: #e3e3e3;
+  --ggs-select: #0a5ad6;
+  --ggs-select-join: rgb(255 255 255 / 18%);
+  --ggs-select-idle: #dcdcdc;
+  --ggs-select-idle-text: #262626;
+  /* Figma */
+  /* Figma's tab bar and canvas, sampled from Patrick's screenshot. */
+  --ggs-figma-bar: #f9f9f9;
+  --ggs-figma-tab: #fdfdfd;
+  --ggs-figma-rule: #e5e5e5;
+  --ggs-figma-bar-edge: #dfdfdf;
+  --ggs-figma-bar-text: #333;
+  --ggs-figma-bar-icon: #8b8b8b;
+  --ggs-figma-canvas: #f4f4f4;
+  --ggs-figma-text: #1e1e1e;
+  --ggs-figma-label: #1e1e1e;
+  --ggs-figma-camera: #6f6f6f;
+  --ggs-figma-blue: #0d99ff;
+  --ggs-figma-menu: #fff;
+  --ggs-figma-menu-muted: #757575;
+  --ggs-figma-menu-field: #f5f5f5;
+  --ggs-figma-menu-hover: #f0f0f0;
+  --ggs-figma-toast: #2c2c2c;
+}
+
+.gg-split[data-theme='dark'] {
+  --ggs-titlebar: #2c2d30;
+  --ggs-title: #e6e6e6;
+  --ggs-light-idle: #4a4d55;
+  --ggs-finder: #1e1e1e;
+  --ggs-finder-stripe: #262626;
+  --ggs-finder-text: #e6e6e6;
+  --ggs-finder-muted: #9a9a9a;
+  --ggs-finder-rule: #393939;
+  --ggs-select: #0a5ad6;
+  --ggs-select-idle: #464646;
+  --ggs-select-idle-text: #e6e6e6;
+  --ggs-figma-bar: #2c2c2c;
+  --ggs-figma-tab: #383838;
+  --ggs-figma-rule: #444;
+  --ggs-figma-bar-edge: #1e1e1e;
+  --ggs-figma-bar-text: #e6e6e6;
+  --ggs-figma-bar-icon: #a0a0a0;
+  --ggs-figma-canvas: #1e1e1e;
+  --ggs-figma-text: #f0f0f0;
+  --ggs-figma-label: #f0f0f0;
+  --ggs-figma-camera: #a0a0a0;
+  --ggs-figma-menu: #2c2c2c;
+  --ggs-figma-menu-muted: #a0a0a0;
+  --ggs-figma-menu-field: #383838;
+  --ggs-figma-menu-hover: #383838;
+  --ggs-figma-toast: #383838;
+}
+
+.gg-split *, .gg-split *::before, .gg-split *::after { box-sizing: border-box; }
+.ggs-world { position: relative; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+
+/* macOS traffic lights: colored in the active window, gray otherwise. */
+.ggs-lights { display: flex; flex: none; gap: 8px; }
+.ggs-lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--ggs-light-idle); }
+.ggs-lights.is-active i:nth-child(1) { background: #ff5f57; }
+.ggs-lights.is-active i:nth-child(2) { background: #febc2e; }
+.ggs-lights.is-active i:nth-child(3) { background: #28c840; }
+/* Figma's are the larger lights of a full-height title bar. */
+.ggs-lights.is-large { gap: 12px; }
+.ggs-lights.is-large i { width: 14px; height: 14px; }
+
+/* ---------- Capture window ---------- */
+
+.ggs-capture-window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: #fafafa;
+  box-shadow: var(--demo-window-shadow);
+}
+.ggs-capture-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--ggs-titlebar);
+  border-bottom: 1px solid var(--demo-window-edge);
+  color: var(--ggs-title);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ggs-capture-page { position: relative; overflow: hidden; }
+
+/* ---------- Finder ---------- */
+
+.ggs-finder {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ggs-finder);
+  box-shadow: var(--demo-window-shadow);
+  color: var(--ggs-finder-text);
+  font-size: 13px;
+}
+.ggs-finder-bar { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px 0 20px; color: var(--ggs-finder-muted); }
+.ggs-finder-title { flex: 1; margin-left: 8px; color: var(--ggs-finder-text); font-size: 15px; font-weight: 700; }
+.ggs-finder-head { display: flex; justify-content: space-between; height: 28px; padding: 6px 12px 0 46px; border-top: 1px solid var(--ggs-finder-rule); border-bottom: 1px solid var(--ggs-finder-rule); color: var(--ggs-finder-muted); font-size: 12px; }
+.ggs-finder-head span:last-child { padding-left: 8px; border-left: 1px solid var(--ggs-finder-rule); }
+.ggs-finder-rows { flex: 1; padding-top: 6px; overflow: hidden; }
+.ggs-finder-row { position: relative; display: flex; align-items: center; height: 20px; padding: 0 12px 0 0; white-space: nowrap; }
+.ggs-finder-row:nth-child(even) { background: var(--ggs-finder-stripe); }
+.ggs-finder-row.is-selected { background: var(--ggs-select-idle); color: var(--ggs-select-idle-text); }
+.ggs-finder.is-active .ggs-finder-row.is-selected { background: var(--ggs-select); color: #fff; }
+.ggs-finder.is-active .ggs-finder-row.is-joined::after { content: ''; position: absolute; left: 46px; right: 0; bottom: 0; height: 1px; background: var(--ggs-select-join); }
+.ggs-finder-thumb { display: grid; place-items: center; flex: none; width: 46px; height: 20px; }
+.ggs-finder-thumb img { max-width: 16px; max-height: 16px; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 30%); }
+.ggs-finder-name { flex: 1; }
+.ggs-finder-size { width: 52px; padding-left: 8px; text-align: right; overflow: hidden; }
+.ggs-finder-scroll { flex: none; height: 14px; padding: 3px 4px; }
+.ggs-finder-scroll i { display: block; width: 46%; height: 7px; border-radius: 4px; background: rgb(128 128 128 / 45%); }
+
+/* The files following the pointer during a drag. */
+.ggs-drag { position: absolute; left: 0; top: 0; z-index: 3; opacity: 0.75; pointer-events: none; }
+.ggs-drag-row { display: flex; align-items: center; height: 20px; font-size: 13px; white-space: nowrap; }
+.ggs-drag-row .ggs-finder-thumb { width: 28px; }
+.ggs-drag-name { padding: 0 4px; border-radius: 3px; background: var(--ggs-select); color: #fff; line-height: 17px; }
+
+/* ---------- Figma ---------- */
+
+.ggs-figma {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  background: var(--ggs-figma-canvas);
+  box-shadow: var(--demo-window-shadow);
+  color: var(--ggs-figma-text);
+}
+/* Measured from Patrick's screenshot: 42px including its bottom rule, dividers
+   either side of home and the tab, and the panel button on the right. */
+.ggs-figma-tabs { display: flex; flex: none; height: 42px; background: var(--ggs-figma-bar); border-bottom: 1px solid var(--ggs-figma-bar-edge); color: var(--ggs-figma-bar-icon); }
+.ggs-figma-cell { display: flex; align-items: center; height: 100%; border-right: 1px solid var(--ggs-figma-rule); }
+.ggs-figma-lights { width: 91px; padding-left: 14px; }
+.ggs-figma-home { justify-content: center; width: 45px; }
+.ggs-figma-tab { gap: 10px; padding: 0 14px 0 15px; background: var(--ggs-figma-tab); color: var(--ggs-figma-bar-text); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.ggs-figma-file { display: grid; color: var(--ggs-figma-blue); }
+.ggs-figma-title { margin-right: 4px; }
+.ggs-figma-new { display: flex; align-items: center; padding-left: 14px; }
+.ggs-figma-panel { justify-content: center; width: 46px; margin-left: auto; border-right: 0; border-left: 1px solid var(--ggs-figma-rule); }
+.ggs-figma-canvas { position: relative; flex: 1; overflow: hidden; }
+.ggs-figma-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ggs-figma-image { position: absolute; display: block; max-width: none; }
+.ggs-figma-image.is-cover { object-fit: cover; }
+/* Figma keeps at most 4096px of an image and, zoomed in, draws its pixels as
+   blocks, as the recording shows. */
+.ggs-figma-image.is-figma-scaled { image-rendering: pixelated; }
+.ggs-figma-label { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ggs-figma-label); font-size: 16px; line-height: 20px; font-weight: 500; }
+.ggs-figma-camera { display: grid; color: var(--ggs-figma-camera); }
+.ggs-figma-outline, .ggs-figma-bounds { position: absolute; border: 1px solid var(--ggs-figma-blue); }
+.ggs-figma-handle { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1px solid var(--ggs-figma-blue); background: #fff; }
+.ggs-spot { position: absolute; width: 4px; height: 4px; }
+.ggs-figma-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ggs-figma-toast);
+  color: #fff;
+  font-size: 14px;
+  line-height: 40px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+/* Quick actions (⌘K). */
+.ggs-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  width: 530px;
+  margin-left: -265px;
+  padding: 8px 8px 4px;
+  border-radius: 13px;
+  background: var(--ggs-figma-menu);
+  box-shadow: var(--demo-panel-shadow);
+  color: var(--ggs-figma-text);
+  font-size: 13px;
+}
+.ggs-actions-search { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 8px; border-radius: 6px; background: var(--ggs-figma-menu-field); color: var(--ggs-figma-menu-muted); font-size: 14px; }
+.ggs-actions-input { position: relative; flex: 1; }
+.ggs-caret { position: absolute; left: -1px; top: 1px; width: 1px; height: 17px; background: var(--ggs-figma-text); }
+.ggs-actions-tabs { display: flex; gap: 4px; margin: 8px 0 6px; color: var(--ggs-figma-menu-muted); }
+.ggs-actions-tabs span { padding: 4px 8px; border-radius: 6px; line-height: 16px; }
+.ggs-actions-tabs .is-selected { background: var(--ggs-figma-menu-field); color: var(--ggs-figma-text); font-weight: 500; }
+.ggs-actions-heading { padding: 8px 8px 4px; color: var(--ggs-figma-menu-muted); font-size: 12px; line-height: 16px; }
+.ggs-action { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 8px; border-radius: 6px; }
+.ggs-action.is-highlighted { background: var(--ggs-figma-menu-hover); }
+.ggs-action-icon { display: grid; place-items: center; width: 20px; height: 20px; }
+.ggs-action-quick { position: relative; display: grid; }
+.ggs-action-quick svg:last-child { position: absolute; right: -2px; bottom: -2px; color: #f24822; }
+.ggs-action-tile { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; background: #1e1e1e; color: #fff; font: 600 12px/1 Georgia, serif; }
+.ggs-action-sep { margin: 0 4px; color: var(--ggs-figma-menu-muted); }

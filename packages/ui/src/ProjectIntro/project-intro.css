@@ -1,0 +1,129 @@
+/* Phones: everything stacked. */
+.project-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: var(--layout-width-wide);
+  padding-top: var(--space-16);
+}
+
+.project-intro-copy,
+.project-intro-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.project-intro-title-group { max-width: var(--layout-width-title); }
+
+.project-intro-title {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.project-intro-summary {
+  margin: 0;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+
+.project-intro-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.project-intro-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.project-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+}
+
+/* Tablet: copy above, then the facts and links on one row. */
+@media (min-width: 640px) {
+  .project-intro {
+    gap: var(--space-32);
+    padding-top: var(--space-24);
+  }
+
+  .project-intro-copy,
+  .project-intro-title-group { gap: var(--space-8); }
+
+  .project-intro-details {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .project-intro-meta {
+    flex-direction: row;
+    gap: var(--space-48);
+  }
+}
+
+/* Desktop: copy and facts side by side. */
+@media (min-width: 1024px) {
+  .project-intro {
+    flex-direction: row;
+    gap: var(--space-64);
+  }
+
+  .project-intro-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .project-intro-details {
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 296px;
+  }
+
+  .project-intro-meta {
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .project-intro-links { gap: var(--space-8) var(--space-12); }
+
+}
+
+/* Stacked: copy above, then the facts and links under it, at every width. */
+.project-intro.project-intro--stacked {
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.project-intro--stacked .project-intro-title-group { gap: var(--space-24); }
+
+.project-intro--stacked .project-intro-meta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-48);
+}
+
+/* From tablet up, the links sit at the far right of the facts' row. */
+@media (min-width: 640px) {
+  .project-intro--stacked .project-intro-details {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-16);
+    width: auto;
+  }
+}

@@ -1,0 +1,78 @@
+/* Arriving on a page or section. Swap.tsx sets --enter (0..1 over
+   ENTER_SECONDS, 0.5 s) on the arriving page or sidebar. The surface is there
+   at once, as when a real app routes; its blocks rise 8 px and fade in, 35 ms
+   apart, each over 0.25 s. --i is a block's place in that order. Everything
+   derives from --enter, so a scene can scrub it. Blocks never nest. The
+   numbers live in arrival.ts.
+
+   A week's appointments rise the same way, inside a calendar that's already
+   there. Each tile sets out on its own, when the scene says, so Calendar
+   gives every tile its own --enter and an --i of 0, which also keeps it from
+   inheriting the grid's place when the whole page arrives around it. */
+
+.spr-entering { display: contents; }
+.spr-side-layer.spr-entering { display: flex; }
+
+.spr-cal-arriving .spr-event,
+.spr-entering :is(
+  .spr-side-title,
+  .spr-side-menu > .spr-side-rows > .spr-side-row,
+  .spr-side-group, .spr-month, .spr-side-filters, .spr-recent,
+  .spr-cal-toolbar, .spr-cal-heads, .spr-cal-allday, .spr-cal-body,
+  .spr-inbox-head, .spr-inbox-group,
+  .spr-clients-title, .spr-clients-count, .spr-clients-toolbar, .spr-table-head, .spr-table-row,
+  .spr-crumbs, .spr-profile-head, .spr-profile-tabs, .spr-profile-heading, .spr-measures-card, .spr-measures,
+  .spr-history-controls, .spr-history, .spr-summary-section
+) {
+  --x: clamp(0, (var(--enter) - var(--i, 0) * 0.07) / 0.5, 1);
+  /* Ease out: 1 - (1 - x)^3. */
+  --k: calc(1 - (1 - var(--x)) * (1 - var(--x)) * (1 - var(--x)));
+  opacity: var(--k);
+  translate: 0 calc((1 - var(--k)) * var(--rise, 8px));
+}
+
+/* Sidebar: title, then rows, then what follows them. Rows rise less. */
+.spr-entering :is(.spr-side-row, .spr-side-group, .spr-month, .spr-side-filters, .spr-recent) { --rise: 4px; }
+.spr-entering .spr-side-row:nth-child(1) { --i: 1; }
+.spr-entering .spr-side-row:nth-child(2) { --i: 1.6; }
+.spr-entering .spr-side-row:nth-child(3) { --i: 2.2; }
+.spr-entering .spr-side-row:nth-child(4) { --i: 2.8; }
+.spr-entering .spr-side-row:nth-child(5) { --i: 3.4; }
+.spr-entering :is(.spr-month, .spr-recent) { --i: 4; }
+.spr-entering .spr-side-filters { --i: 4.6; }
+.spr-entering .spr-side-group:nth-child(2) { --i: 1.8; }
+.spr-entering .spr-side-group:nth-child(3) { --i: 2.6; }
+.spr-entering .spr-side-group:nth-child(4) { --i: 3.4; }
+
+/* Calendar. */
+.spr-entering .spr-cal-heads { --i: 1; }
+.spr-entering .spr-cal-allday { --i: 1.5; }
+.spr-entering .spr-cal-body { --i: 2; }
+
+/* Inbox: the header, then each group. */
+.spr-entering .spr-inbox-group:nth-child(1) { --i: 1; }
+.spr-entering .spr-inbox-group:nth-child(2) { --i: 2; }
+.spr-entering .spr-inbox-group:nth-child(3) { --i: 3; }
+.spr-entering .spr-inbox-group:nth-child(n + 4) { --i: 4; }
+
+/* Client list: title, toolbar, then the table row by row. */
+.spr-entering .spr-clients-toolbar { --i: 1; }
+.spr-entering .spr-table-head { --i: 2; }
+.spr-entering .spr-table-row:nth-child(2) { --i: 2.6; }
+.spr-entering .spr-table-row:nth-child(3) { --i: 3.2; }
+.spr-entering .spr-table-row:nth-child(4) { --i: 3.8; }
+.spr-entering .spr-table-row:nth-child(5) { --i: 4.4; }
+.spr-entering .spr-table-row:nth-child(6) { --i: 5; }
+.spr-entering .spr-table-row:nth-child(7) { --i: 5.6; }
+.spr-entering .spr-table-row:nth-child(n + 8) { --i: 6.2; }
+
+/* Profile: the header, then the cards down the left column while the
+   summary's sections come in down the right. */
+.spr-entering .spr-profile-tabs { --i: 1; }
+.spr-entering :is(.spr-profile-heading:nth-of-type(1), .spr-measures-card, .spr-measures) { --i: 2; }
+.spr-entering :is(.spr-profile-heading:nth-of-type(2), .spr-history-controls) { --i: 3.5; }
+.spr-entering .spr-history { --i: 4.5; }
+.spr-entering .spr-summary-section:nth-child(1) { --i: 1.5; }
+.spr-entering .spr-summary-section:nth-child(2) { --i: 2.5; }
+.spr-entering .spr-summary-section:nth-child(3) { --i: 3.5; }
+.spr-entering .spr-summary-section:nth-child(n + 4) { --i: 4.5; }

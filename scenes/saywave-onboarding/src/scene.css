@@ -1,0 +1,14 @@
+/* Saywave onboarding scene. Real size: 1 world pixel = 1 UI pixel.
+   The window, pill and canvases come from @portfolio/ui-saywave, scoped under
+   .sw. Everything here is portfolio UI drawn around the product: the plain
+   desktop (the card) and the cursor's resting spot, so it uses the
+   portfolio's tokens and type classes. */
+
+.so-scene *,
+.so-scene *::before,
+.so-scene *::after { box-sizing: border-box; }
+
+.so-world { position: relative; }
+
+/* An empty patch of desktop for the cursor to rest on. It draws nothing. */
+.so-desk { position: absolute; }

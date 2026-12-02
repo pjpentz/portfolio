@@ -1,0 +1,75 @@
+/* Notifications, measured from the Figma "Inbox Content Area" (1144 × 900):
+   a 568px column centered with 288px either side. */
+
+.spr-inbox-head { position: absolute; left: 288px; top: 16px; width: 568px; }
+.spr-inbox-title { margin: 0; font: var(--spr-type-heading-xl); color: var(--spr-text); }
+.spr-inbox-filters {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 16px;
+}
+.spr-inbox-filters::after { content: ''; position: absolute; left: -288px; right: -288px; bottom: 0; height: 1px; background: var(--spr-line-soft); }
+.spr-inbox-filters .spr-caret { color: var(--spr-text-muted); }
+.spr-inbox-mark { margin-left: auto; padding: 6px 12px; font: var(--spr-type-heading-m); color: var(--spr-text-muted); }
+
+.spr-inbox-list { position: absolute; left: 288px; top: 108px; width: 568px; display: flex; flex-direction: column; gap: 2px; }
+/* Each group is a box, so it can rise in as one block (motion.css). Its own
+   2px gap matches the list's, so rows sit where they would without it. */
+.spr-inbox-group { display: flex; flex-direction: column; gap: 2px; }
+.spr-inbox-section { margin: 0; padding: 24px 0 8px; font: var(--spr-type-heading-m); color: var(--spr-text-muted); }
+
+.spr-note {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 4px;
+}
+.spr-note.is-unread { border-radius: 8px; background: var(--spr-unread); }
+.spr-note.is-hover { background: var(--spr-row-hover); }
+.spr-note.is-unread.is-hover { background: color-mix(in oklab, var(--spr-unread), var(--spr-text) 4%); }
+
+.spr-note-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  border-radius: 50%;
+  color: var(--spr-tint-ink);
+}
+.spr-note-icon.is-blue { background: var(--spr-tint-blue); }
+.spr-note-icon.is-green { background: var(--spr-tint-green); }
+.spr-note-icon.is-yellow { background: var(--spr-tint-yellow); }
+.spr-note-icon.is-pink { background: var(--spr-tint-pink); }
+.spr-note-icon img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.spr-note-badge { position: absolute; left: 20.8px; top: 20px; overflow: visible; filter: drop-shadow(0 0.8px 0.4px rgb(0 0 0 / 16%)); }
+.spr-note-badge.is-alert .spr-note-badge-disc { fill: var(--spr-badge-alert); }
+.spr-note-badge.is-alert .spr-note-badge-glyph { fill: var(--spr-tint-ink); }
+.spr-note-badge.is-automation .spr-note-badge-disc { fill: var(--spr-tint-ink); stroke: var(--spr-surface); stroke-width: 1.6px; paint-order: stroke; }
+.spr-note-badge.is-automation .spr-note-badge-glyph { fill: var(--spr-surface); }
+
+.spr-note-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.spr-note-title { font: var(--spr-type-heading-m); color: var(--spr-text); }
+.spr-note-detail { font: var(--spr-type-body-base); color: var(--spr-text-body); }
+.spr-note-detail { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+.spr-note-more { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: 4px 0 0 12px; border-radius: 4px; color: var(--spr-text-muted); }
+.spr-chip {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin-left: 12px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--spr-chip);
+  color: var(--spr-text);
+  font: var(--spr-type-body-s);
+}

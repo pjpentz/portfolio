@@ -1,0 +1,23 @@
+.project-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--layout-project-hero-gap);
+  width: 100%;
+  max-width: var(--layout-width-hero);
+}
+
+.project-hero-media { width: 100%; }
+
+/* The home card the visitor opened grows into this frame as the page changes
+   (ProjectCard names its own frame the same on click and flags the root), and
+   going back home shrinks it into the card again (receiveHero). The frame takes
+   the name only then: on any other page change the hero comes and goes with its
+   page. Between two projects the old hero sits far above the screen, so a shared
+   name made the new one streak down from off screen. An arrow's step at the end
+   of the page wins over closing. */
+:root[data-card-opening] .project-hero-media > .media-frame,
+:root[data-card-closing]:not([data-page-turn]) .project-hero-media > .media-frame { view-transition-name: project-hero; }
+
+/* Wide: the media shares the page column's edges with the intro and highlights. */
+.project-hero--wide { max-width: var(--layout-width-wide); }

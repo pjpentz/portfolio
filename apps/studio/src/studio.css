@@ -1,0 +1,58 @@
+/* Authoring tool only. Never shipped to visitors. */
+:root { color-scheme: light dark; }
+body { margin: 0; font: 13px/1.4 var(--font-body-family, ui-sans-serif, system-ui, sans-serif); }
+/* Neutrals come from the portfolio tokens, so the studio follows the shell's theme. The accent is the studio's own. */
+.studio { --bg: var(--color-surface-page); --fg: var(--color-text-primary); --muted: var(--color-text-muted); --line: var(--color-border-subtle); --accent: #476deb; min-height: 100vh; box-sizing: border-box; padding: 16px 24px 48px; background: var(--bg); color: var(--fg); }
+.studio button, .studio select { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.studio button:focus-visible, .studio select:focus-visible, .studio input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.studio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.studio-bar strong, .studio-bar h1 { margin: 0 8px 0 0; font-size: 14px; font-weight: 600; }
+.studio-toggles { display: flex; gap: 16px; margin-left: 8px; }
+.studio-toggles label { display: flex; align-items: center; gap: 4px; }
+.studio-views { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.studio-views figure { margin: 0; }
+.studio-views figcaption { margin-top: 8px; color: var(--muted); }
+.studio-stage { border-radius: 16px; }
+.studio-views video { display: block; border-radius: 16px; background: #000; }
+.studio-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.studio-transport output { min-width: 136px; font-variant-numeric: tabular-nums; }
+.studio-active { color: var(--muted); }
+.studio-scrubber { position: relative; margin-top: 8px; }
+.studio-scrubber input { display: block; width: 100%; margin: 0; accent-color: var(--accent); }
+/* Clip sideways: reference clicks after the scene ends would widen the page. */
+.studio-lanes { position: relative; overflow-x: clip; height: 24px; margin-bottom: 4px; border-radius: 4px; background: color-mix(in srgb, var(--line), transparent 50%); }
+.studio-mark { position: absolute; top: 4px; height: 16px; border-radius: 2px; opacity: 0.8; }
+.studio-mark.is-move { top: 16px; height: 4px; background: #8b8f99; }
+.studio-mark.is-click { background: #e0564a; }
+.studio-mark.is-type, .studio-mark.is-key { background: #3a9d6b; }
+.studio-mark.is-camera { top: 2px; height: 4px; background: #9b6ae0; }
+.studio-mark.is-span { top: 8px; height: 6px; background: #d49b2e; }
+.studio-mark.is-reference { top: 0; width: 2px; height: 24px; background: var(--accent); opacity: 0.6; }
+.studio-playhead { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--fg); }
+.studio-steps { width: 100%; max-width: 896px; margin-top: 24px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.studio-steps th, .studio-steps td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.studio-steps th { color: var(--muted); font-weight: 500; }
+.studio-steps tr { cursor: pointer; }
+.studio-steps tr.is-active { background: color-mix(in srgb, var(--accent), transparent 85%); }
+.studio-overlay { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: visible; }
+.studio-overlay rect { fill: none; stroke: rgb(71 109 235 / 35%); stroke-width: 1; }
+.studio-overlay .is-hot rect { stroke: #476deb; stroke-width: 2; }
+.studio-overlay text { fill: #476deb; font: 600 11px ui-sans-serif, system-ui; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.studio-path { fill: none; stroke: #e0564a; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.studio-ref-click { fill: none; stroke: #d49b2e; stroke-width: 2; }
+.studio-ref-click.is-near { fill: rgb(212 155 46 / 25%); }
+.studio-ghost { fill: rgb(155 106 224 / 18%); stroke: #9b6ae0; stroke-width: 2; }
+.studio-hotspot { stroke: #e0564a; stroke-width: 1.5; }
+.studio-good { color: #3a9d6b; }
+.studio-bad { color: #e0564a; font-weight: 600; }
+.studio a { color: var(--accent); }
+.studio-link { margin-left: auto; }
+.studio .studio-icon-button { display: inline-grid; place-items: center; width: 32px; padding: 0; }
+.studio-note { color: var(--muted); }
+.studio-checks { display: grid; gap: 4px; max-width: 896px; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.studio-checks > div { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.studio-checks strong { min-width: 160px; color: var(--fg); font-weight: 600; }
+.studio-checks .studio-good, .studio-checks .studio-bad { font-weight: 400; }
+.studio-warn { color: #b7791f; }
+.studio .studio-time { height: auto; padding: 0; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.studio-hint { color: var(--muted); }

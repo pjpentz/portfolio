@@ -1,0 +1,251 @@
+/* Page foundations. Component styles live with each component in @portfolio/ui. */
+
+:root { color-scheme: light dark; }
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* The sticky header never covers a skip-link or in-page target. */
+  scroll-padding-top: var(--layout-header-height);
+}
+
+/* The design system page has no site header; its sections set their own margin. */
+html:has(.system) { scroll-padding-top: 0; }
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+/* Not inside demos: their product replicas are drawn with the browser's own
+   defaults, as the studio shows them, and inline icons sit in lines of text. */
+:where(img, svg, video, canvas):not(:where(.demo-stage *)) { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+
+/* No word alone on a paragraph's last line, as Figma's text wrapping does, and
+   headings broken into even lines. Not inside demos, which wrap like the products. */
+:where(p, li, dd, blockquote, figcaption):not(:where(.demo-stage *)) { text-wrap: pretty; }
+:where(h2, h3, h4):not(:where(.demo-stage *)) { text-wrap: balance; }
+a { color: inherit; }
+
+/* Keyboard focus, from the focus/ring effect style. The transparent outline
+   keeps focus visible in forced-colors mode, which drops box shadows. */
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+/* A page heading focused after a route change isn't a control, so it shows no ring. */
+main h1[tabindex='-1']:focus,
+main[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.site-error {
+  display: grid;
+  gap: var(--space-16);
+  max-width: var(--layout-width-column);
+  margin: 0 auto;
+  padding: var(--layout-page-top) var(--layout-gutter);
+}
+
+/* Skip to content: off screen until keyboard focus brings it in over the header. */
+.skip-link {
+  position: fixed;
+  top: var(--space-12);
+  left: var(--space-12);
+  z-index: 20;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-24)));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  transition: transform var(--motion-duration-base) var(--motion-easing-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link:focus-visible { transition: none; }
+}
+
+/* Page changes. The router runs each one as a view transition: the old page
+   fades out quickly, the new one fades in as it rises a few pixels, and the
+   header holds still. A home card that was opened grows into its project's
+   hero (ProjectCard and ProjectHero share the project-hero name), and going
+   back shrinks the hero into the card. The links at the end of a project step
+   the way their arrows point instead (below). Reduced motion swaps pages at
+   once. */
+.site-header { view-transition-name: site-header; }
+
+::view-transition-old(root) {
+  animation: page-out var(--motion-duration-base) var(--motion-easing-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--motion-duration-settle) var(--motion-easing-enter) both;
+  animation-delay: var(--motion-duration-fast);
+}
+
+@keyframes page-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(var(--space-8)); }
+}
+
+::view-transition-group(project-hero) {
+  animation-duration: var(--motion-duration-settle);
+  animation-timing-function: var(--motion-easing-enter);
+}
+
+/* Opening a card: the card and the hero show the same frame, so they swap
+   without a cross-fade. Going back, the hero has played on, so it cross-fades
+   into the card's held frame as it shrinks. */
+:root[data-card-opening]::view-transition-old(project-hero) { animation: none; opacity: 0; }
+:root[data-card-opening]::view-transition-new(project-hero) { animation: none; }
+
+/* Going back home with the card out of view: the hero has nowhere to shrink
+   to, so it leaves with its page. */
+::view-transition-old(project-hero):only-child {
+  animation: page-out var(--motion-duration-base) var(--motion-easing-exit) both;
+}
+
+/* The links at the end of a project: the page steps the way the arrow points
+   (ProjectNavigationLink flags the root as one is clicked). Next moves the end
+   of this story off to the left and brings the start of the next one in from
+   the right, hero and all; previous mirrors it. Up to all work, the home page
+   comes down from above. Back and forward replay the step, back in reverse
+   (root.tsx). Same timing as any page change, so only the direction is new.
+   The rail holds still with the header. */
+:root[data-page-turn="next"] { --page-turn-x: 1; --page-turn-y: 0; }
+:root[data-page-turn="previous"] { --page-turn-x: -1; --page-turn-y: 0; }
+:root[data-page-turn="up"] { --page-turn-x: 0; --page-turn-y: -1; }
+:root[data-page-turn="down"] { --page-turn-x: 0; --page-turn-y: 1; }
+:root[data-page-turn] .display-rail { view-transition-name: display-rail; }
+:root[data-page-turn]::view-transition-old(root) { animation-name: page-turn-out; }
+:root[data-page-turn]::view-transition-new(root) { animation-name: page-turn-in; }
+
+@keyframes page-turn-out {
+  to {
+    opacity: 0;
+    transform: translate(calc(-1 * var(--page-turn-x) * var(--space-48)), calc(-1 * var(--page-turn-y) * var(--space-48)));
+  }
+}
+
+@keyframes page-turn-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--page-turn-x) * var(--space-48)), calc(var(--page-turn-y) * var(--space-48)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Content rises into place as it scrolls into view: each home card, About,
+   Experience, each highlight and each story section. It's tied to the scroll
+   itself (a scroll-driven animation), so it needs no script, never hides what
+   the page loads with in view, and browsers without it show everything as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-work > .project-card,
+    .home > .about,
+    .home > .home-experience,
+    .project-highlights > .highlight,
+    .project-story > .story-section {
+      animation: scroll-reveal var(--motion-easing-decelerate) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes scroll-reveal {
+  from { opacity: 0; transform: translateY(var(--space-24)); }
+}
+
+/* The page as a sheet over After hours. Where the room waits below, the sheet's
+   bottom corners round off and it casts a shadow, and the room sticks to the
+   bottom of the window behind it, so reaching the end lifts the page away to
+   show the room underneath. Only where the whole room fits in the window;
+   otherwise it simply follows the page. */
+.site-sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface-page);
+}
+
+.site-sheet[data-room-below] {
+  border-radius: 0 0 var(--radius-16) var(--radius-16);
+  box-shadow: 0 var(--space-16) var(--space-48) rgb(0 0 0 / 35%); /* allow-literal: the page's shadow on the dark room below */
+}
+
+/* At night the page is as dark as the room, so the sheet's edge catches a
+   hairline of light and the room sits deeper, as the space under a sheet does. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .site-sheet[data-room-below] {
+    box-shadow: 0 var(--stroke-default) 0 var(--gray-800), 0 var(--space-16) var(--space-48) rgb(0 0 0 / 60%); /* allow-literal: the page's shadow on the room, at night */
+  }
+
+  :root:not([data-theme='light']) .site-sheet[data-room-below] ~ .after-hours {
+    --room-page: color-mix(in srgb, var(--gray-900) 45%, #000); /* allow-literal: the room's depth under the page at night */
+    --room-light: 35%;
+  }
+}
+
+[data-theme='dark'] .site-sheet[data-room-below] {
+  box-shadow: 0 var(--stroke-default) 0 var(--gray-800), 0 var(--space-16) var(--space-48) rgb(0 0 0 / 60%); /* allow-literal: the page's shadow on the room, at night */
+}
+
+[data-theme='dark'] .site-sheet[data-room-below] ~ .after-hours {
+  --room-page: color-mix(in srgb, var(--gray-900) 45%, #000); /* allow-literal: the room's depth under the page at night */
+  --room-light: 35%;
+}
+
+/* The room tucks under the sheet's rounded corners. */
+.site-sheet[data-room-below] ~ .after-hours {
+  margin-top: calc(-1 * var(--radius-16));
+  padding-top: calc(var(--space-96) + var(--radius-16));
+}
+
+/* On a phone the rooms stack and the room is taller than the screen, so its top
+   would never come into view; there it simply follows the page. */
+@media (min-height: 640px) and (min-width: 640px) {
+  .site-sheet[data-room-below] ~ .after-hours {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+@media print {
+  .after-hours { display: none; }
+}
+
+/* While the site menu's side sheet is open (SidePanel), the page under it holds
+   still. Padding takes the place of a scrollbar that took room (SidePanel measures
+   it), so nothing under the sheet moves. */
+:root[data-side-panel] {
+  --side-panel-scrollbar: 0;
+  overflow: hidden;
+  padding-inline-end: var(--side-panel-scrollbar);
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "changes": [
+    {
+      "kind": "text",
+      "name": "heading/3",
+      "change": "added",
+      "detail": "new"
+    },
+    {
+      "kind": "text",
+      "name": "heading/4",
+      "change": "added",
+      "detail": "new"
+    }
+  ]
+}

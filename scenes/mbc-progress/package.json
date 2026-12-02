@@ -1,0 +1,26 @@
+{
+  "name": "@portfolio/scene-mbc-progress",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./reference": "./reference/reference.ts",
+    "./reference/*": "./reference/*"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@portfolio/demo-engine": "workspace:*",
+    "@portfolio/demo-kit": "workspace:*",
+    "@portfolio/ui-simplepractice": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  }
+}

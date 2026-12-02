@@ -1,0 +1,38 @@
+{
+  "source": {
+    "project": "Hand-read from the frames of docs/context/projects/gummygrab/video-recordings/create-board.mp4. No FocuSee project exists for this take; times are within about 0.05s, points within a few pixels.",
+    "rawDuration": 9,
+    "recordingScale": 2,
+    "recordedArea": { "width": 1280, "height": 960 }
+  },
+  "duration": 9,
+  "segments": [{ "rawStart": 0, "rawEnd": 9, "editStart": 0, "speed": 1 }],
+  "springs": {
+    "camera": { "damping": 50, "mass": 3, "stiffness": 170 },
+    "cursor": { "damping": 70, "mass": 3, "stiffness": 470 }
+  },
+  "zooms": [],
+  "clicks": [
+    { "t": 0.55, "up": 1.55, "cursor": "arrow", "x": 1102, "y": 815, "to": { "x": 522, "y": 318 } },
+    { "t": 6.3, "up": 6.38, "cursor": "arrow", "x": 480, "y": 667 }
+  ],
+  "keys": [
+    { "t": 3.5, "key": "Cmd+A (inferred: the selection appears without a click)" },
+    { "t": 5.1, "key": "Quick actions shortcut (inferred: the panel opens without a click)" }
+  ],
+  "cursorShapes": [],
+  "moves": [
+    [0.33, 1226, 795],
+    [0.45, 1102, 815],
+    [0.55, 1102, 815],
+    [0.9, 625, 370],
+    [1.0, 597, 353],
+    [1.2, 539, 315],
+    [1.55, 522, 318],
+    [5.85, 520, 320],
+    [5.95, 495, 430],
+    [6.05, 480, 560],
+    [6.15, 480, 650],
+    [6.3, 480, 667]
+  ]
+}

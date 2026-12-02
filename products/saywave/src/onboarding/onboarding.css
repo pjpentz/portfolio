@@ -1,0 +1,642 @@
+/* Saywave's onboarding window, from src/renderer/views/GettingStarted/GettingStartedPage.css
+   at d6715d7. Every rule is scoped under the .sw wrapper (OnboardingWindow), so
+   none of it reaches the page around a demo, and the stage's data-theme picks the
+   colors, as in colors.css.
+
+   Same classes, values and copy as the app's file. What differs:
+   - Buttons are spans, so [data-disabled] stands in for :disabled and the
+     primary button's hover, which the app styles with :hover, is computed in
+     GettingStartedPage from a time prop.
+   - The app's CSS animations and transitions (the screen's 150 ms entrance, the
+     caret's blink, the permission flash, the target's border, the progress fill
+     and the button fades) are inline styles derived from time instead.
+   - The root fills its window rather than 100vw by 100vh, and takes the package's
+     font. The app names Inter first but doesn't ship it, so it renders the system
+     font: the same one `.sw` already sets.
+   - Rules for screens and states no demo shows are left out (Connect OpenAI, the
+     hotkey conflict banner, errors, the Review mode's Copy button, spinners). */
+
+/* Onboarding's Figma cards use primitives; index.css exposes them as one semantic surface. */
+.sw {
+  --color-onboarding-card-surface: var(--color-light-300);
+  --color-onboarding-window-surface: var(--color-light-100);
+  --color-onboarding-accent: 240 95 69;
+  --color-onboarding-try-target-surface: var(--color-light-100);
+  --color-onboarding-try-header-surface: var(--color-light-300);
+  --color-onboarding-success-surface: 220 252 231;
+  --color-onboarding-success-text: 21 128 61;
+}
+
+.demo-stage[data-theme='dark'] .sw {
+  --color-onboarding-card-surface: var(--color-dark-200);
+  --color-onboarding-window-surface: var(--color-dark-400);
+  --color-onboarding-accent: 248 113 113;
+  --color-onboarding-try-target-surface: var(--color-dark-400);
+  --color-onboarding-try-header-surface: var(--color-dark-300);
+  --color-onboarding-success-surface: 20 83 45;
+  --color-onboarding-success-text: 74 222 128;
+}
+
+/* Tailwind's preflight resets, for the elements this markup uses. */
+.sw .onboarding-root h1,
+.sw .onboarding-root p {
+  margin: 0;
+}
+
+.sw .onboarding-root {
+  --onboarding-accent: rgb(var(--color-onboarding-accent));
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgb(var(--color-onboarding-window-surface));
+  color: rgb(var(--color-text-icon-5));
+  -webkit-font-smoothing: antialiased;
+}
+
+.sw .onboarding-root *,
+.sw .onboarding-root *::before,
+.sw .onboarding-root *::after {
+  box-sizing: border-box;
+}
+
+.sw .onboarding-window {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgb(var(--color-onboarding-window-surface));
+}
+
+.sw .onboarding-drag-region {
+  height: 44px;
+  flex: 0 0 44px;
+  border-bottom: 1px solid rgb(var(--color-border-1));
+}
+
+.sw .onboarding-intro .onboarding-drag-region {
+  border-bottom: 0;
+}
+
+.sw .onboarding-screen {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.sw .onboarding-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.sw .onboarding-intro-content {
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 10px 24px 0;
+}
+
+.sw .onboarding-header {
+  min-width: 0;
+}
+
+.sw .onboarding-title {
+  margin: 0;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw .onboarding-subtitle {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw .onboarding-wordmark {
+  margin: 0;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+.sw .onboarding-tagline {
+  margin: 0;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Full-bleed slot for the real Classic dictation tape; the canvas paints its
+   own palette, so this only reserves and clips the band. */
+.sw .onboarding-visualizer {
+  height: 128px;
+  flex: 0 0 128px;
+  /* Sit the band 16px higher, tucked under the (borderless) intro drag
+     region; drag regions are element-bound, so the overlap stays draggable. */
+  margin-top: -16px;
+  overflow: hidden;
+}
+
+.sw .onboarding-visualizer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sw .onboarding-footer {
+  display: flex;
+  min-height: 68px;
+  flex: 0 0 68px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 24px 20px;
+}
+
+.sw .onboarding-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* In the app these are buttons, which center their label; spans need the flex. */
+.sw .onboarding-primary,
+.sw .onboarding-ghost {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sw .onboarding-primary {
+  min-width: 68px;
+  height: 32px;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--color-primary-1));
+  color: rgb(var(--color-text-icon-1));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 8px 16px;
+}
+
+.sw .onboarding-primary[data-disabled] {
+  cursor: default;
+}
+
+/* Navigation ghost (Back): plain text one shade lighter than the
+   default, with no underline, border, background, or accent. */
+.sw .onboarding-ghost {
+  border: 0;
+  background: transparent;
+  color: rgb(var(--color-text-icon-4));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  height: 32px;
+  padding: 8px 0;
+  text-align: left;
+  text-decoration: none;
+}
+
+.sw .onboarding-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sw .onboarding-option,
+.sw .onboarding-model-card,
+.sw .onboarding-action-card {
+  width: 100%;
+  border-radius: 8px;
+  background: rgb(var(--color-onboarding-card-surface));
+}
+
+.sw .onboarding-option {
+  display: flex;
+  min-height: 56px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1.5px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px 16px;
+  text-align: left;
+}
+
+.sw .onboarding-option-selected {
+  border-color: rgb(var(--color-border-5));
+}
+
+.sw .onboarding-option-label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.sw .onboarding-option-title,
+.sw .onboarding-model-name {
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw .onboarding-option-detail,
+.sw .onboarding-card-copy,
+.sw .onboarding-caption,
+.sw .onboarding-model-detail,
+.sw .onboarding-status-detail {
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.sw .onboarding-option-detail,
+.sw .onboarding-card-copy,
+.sw .onboarding-status-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sw .onboarding-radio {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 5px 0 0 12px;
+  border: 1px solid rgb(var(--color-border-5));
+  border-radius: 50%;
+}
+
+.sw .onboarding-option-selected .onboarding-radio::after {
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-icon-5));
+  content: '';
+}
+
+.sw .onboarding-caption {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.sw .onboarding-caption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw .onboarding-model-card {
+  position: relative;
+  display: flex;
+  min-height: 57px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.sw .onboarding-model-row {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw .onboarding-model-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sw .onboarding-model-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sw .onboarding-model-size {
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sw .onboarding-model-detail {
+  display: flex;
+  gap: 16px;
+}
+
+.sw .onboarding-meter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sw .onboarding-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sw .onboarding-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--color-secondary-3));
+}
+
+.sw .onboarding-dot-on {
+  background: rgb(var(--color-text-icon-5));
+}
+
+.sw .onboarding-install,
+.sw .onboarding-inline-action {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgb(var(--color-secondary-3));
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-icon-5));
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.sw .onboarding-install {
+  min-width: 72px;
+}
+
+.sw .onboarding-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--color-secondary-3));
+}
+
+.sw .onboarding-install-progress {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw .onboarding-install-progress .onboarding-progress {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sw .onboarding-progress-label {
+  width: 31px;
+  flex: 0 0 31px;
+  color: rgb(var(--color-text-icon-3));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+}
+
+.sw .onboarding-progress-fill {
+  /* The fill is a <span>. Left inline it took neither the percentage width nor the full height,
+     so the bar drew an empty track at every percentage - the fill was not merely thin, it was
+     never painted. Blockifying it is what makes the download legible as progress. */
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--color-text-icon-5));
+}
+
+.sw .onboarding-action-card {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.sw .onboarding-card-copy {
+  width: 100%;
+  white-space: normal;
+}
+
+.sw .onboarding-status-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.sw .onboarding-level {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  align-items: center;
+  gap: 3px;
+}
+
+.sw .onboarding-level-bar {
+  min-width: 3px;
+  flex: 1 1 0;
+  border-radius: 999px;
+  /* One neutral weight for every bar. The scrolling history supplies the
+     motion, so a per-bar height transition would only smear it. */
+  background: rgb(var(--color-text-icon-3));
+}
+
+.sw .onboarding-try-content {
+  gap: 20px;
+}
+
+.sw .onboarding-instruction {
+  display: flex;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sw .onboarding-instruction-success {
+  width: 100%;
+  gap: 6px;
+}
+
+.sw .onboarding-success-copy {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sw .onboarding-success-mark {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(var(--color-onboarding-success-surface));
+  color: rgb(var(--color-onboarding-success-text));
+}
+
+.sw .onboarding-success-label {
+  color: rgb(var(--color-onboarding-success-text));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sw .onboarding-keycap {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  border: 1.5px solid rgb(var(--color-border-3));
+  border-radius: 4px;
+  padding: 0 8px;
+  color: rgb(var(--color-text-icon-4));
+  font-size: 12px;
+  line-height: 10px;
+}
+
+.sw .onboarding-target {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid rgb(var(--color-border-3));
+  border-radius: 8px;
+  background: rgb(var(--color-onboarding-try-target-surface));
+}
+
+.sw .onboarding-target-header {
+  display: flex;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid rgb(var(--color-border-1));
+  background: rgb(var(--color-onboarding-try-header-surface));
+  padding: 0 10px;
+}
+
+.sw .onboarding-target-header i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-icon-2));
+}
+
+.sw .onboarding-target-body {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 15px;
+  color: rgb(var(--color-text-icon-5));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sw .onboarding-target-placeholder {
+  color: rgb(var(--color-text-icon-2));
+}
+
+.sw .onboarding-caret {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin-left: 1px;
+  transform: translateY(3px);
+  background: rgb(var(--color-text-icon-5));
+}
+
+/* The window macOS draws: rounded, shadowed, with the traffic lights over the
+   page's top left. The corner radius and shadow are the demos' shared window
+   look (look.css), and the lights are the system's, not the app's. */
+.sw .onboarding-os-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  box-shadow: var(--demo-window-shadow);
+}
+
+.sw .onboarding-traffic-lights {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Minimize and zoom are disabled for this window, so they draw as the system's grey dots. */
+.sw .onboarding-traffic-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cecece;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12);
+}
+
+.sw .onboarding-traffic-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px #e2463f;
+}
+
+.demo-stage[data-theme='dark'] .sw .onboarding-traffic-light {
+  background: #565656;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+}
+
+.demo-stage[data-theme='dark'] .sw .onboarding-traffic-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px #e2463f;
+}

@@ -1,0 +1,139 @@
+/* Calendar week view, measured from the Figma "Calendar Content Area"
+   (1144 × 900). Coordinates are the frame's own; colors are the semantic
+   variables in colors.css so every theme and nav style draws it. */
+
+.spr-cal-toolbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+}
+.spr-cal-left { position: absolute; left: 16px; top: 12px; display: flex; align-items: center; gap: 8px; height: 32px; }
+.spr-cal-arrows { display: flex; gap: 8px; color: var(--spr-icon-muted); }
+.spr-cal-title { margin-top: -2px; font: var(--spr-type-heading-xl); color: var(--spr-text); }
+.spr-cal-views { position: absolute; left: 422px; top: 12px; }
+.spr-cal-status { position: absolute; left: 618px; top: 12px; gap: 4px; }
+.spr-cal-status .spr-color-wheel { margin: 0 4px 0 2px; }
+.spr-cal-status .spr-caret { margin-left: 4px; color: var(--spr-text-muted); }
+.spr-cal-right { position: absolute; right: 16px; top: 12px; display: flex; gap: 8px; }
+
+.spr-color-wheel {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: conic-gradient(#67beea, #769de5, #9984dc, #cb8ad3, #dc82ba, #e3708a, #fb6c65, #fca326, #decb23, #a5d562, #78d8a3, #6bd1ce, #67beea);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 16%));
+}
+
+/* ---------- Grid ---------- */
+
+.spr-cal-grid { position: absolute; left: 16px; top: 72px; width: 1112px; height: 812px; }
+
+.spr-cal-heads { position: absolute; inset: 0 0 auto; height: 32px; }
+.spr-cal-head {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  font: var(--spr-type-heading-l);
+  color: var(--spr-text-muted);
+}
+.spr-cal-date { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 2px; border-radius: 12px; color: var(--spr-text-faint); }
+.spr-cal-head.is-today { color: var(--spr-text); }
+.spr-cal-head.is-today .spr-cal-date { background: var(--spr-today); color: var(--spr-on-today); }
+
+.spr-cal-allday {
+  position: absolute;
+  left: 0;
+  top: 32px;
+  width: 72px;
+  height: 24px;
+  padding: 4px 12px 0 0;
+  text-align: right;
+  font: var(--spr-type-body-s);
+  color: var(--spr-text-muted);
+}
+
+.spr-cal-body { position: absolute; left: 0; top: 32px; width: 1112px; height: 780px; }
+.spr-cal-hour {
+  position: absolute;
+  left: 0;
+  width: 72px;
+  padding-right: 12px;
+  text-align: right;
+  font: var(--spr-type-body-s);
+  color: var(--spr-text-muted);
+}
+
+/* The day columns: one outer box, vertical dividers and hour lines. */
+.spr-cal-cells {
+  position: absolute;
+  left: 71px;
+  top: 0;
+  width: 1042px;
+  height: 781px;
+  border: 1px solid var(--spr-line);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--spr-surface);
+}
+.spr-cal-cells::before {
+  content: '';
+  position: absolute;
+  left: -72px;
+  right: -1px;
+  top: 22px;
+  height: 2px;
+  background: var(--spr-line);
+}
+.spr-cal-column { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--spr-line); }
+.spr-cal-column:last-child { border-right: 0; }
+.spr-cal-row { position: absolute; left: 0; right: 0; height: 1px; margin-top: -1px; background: var(--spr-line); }
+.spr-cal-row:last-child { display: none; }
+
+/* ---------- Events ---------- */
+
+/* The week's tiles share a layer so they can arrive together (motion.css). */
+.spr-cal-events { display: contents; }
+
+.spr-event {
+  position: absolute;
+  width: 140px;
+  height: 49px;
+  padding: 0 26px 0 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--fill);
+  color: var(--ink);
+}
+.spr-event::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--bar); }
+.spr-event.is-blue { --fill: var(--spr-event-blue-fill); --bar: var(--spr-event-blue-bar); --ink: var(--spr-event-blue-text); }
+.spr-event.is-green { --fill: var(--spr-event-green-fill); --bar: var(--spr-event-green-bar); --ink: var(--spr-event-green-text); }
+.spr-event.is-gray { --fill: var(--spr-event-gray-fill); --bar: var(--spr-event-gray-bar); --ink: var(--spr-event-gray-text); }
+.spr-event.is-hover { background: color-mix(in oklab, var(--fill), var(--ink) 8%); }
+.spr-event-time { display: block; margin-top: 1px; font: var(--spr-type-body-xs-strong); }
+.spr-event-label { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--spr-type-body-s-strong); }
+.spr-event-icons { position: absolute; top: 3px; right: 4px; display: flex; align-items: center; gap: 4px; }
+
+/* Now: a ring on Monday's left edge and a line across the day. */
+.spr-cal-now {
+  position: absolute;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 0 1px 1px 0;
+  background: var(--spr-now);
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 24%));
+}
+.spr-cal-now::before {
+  content: '';
+  position: absolute;
+  left: -8.5px;
+  top: -7.5px;
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid var(--spr-now);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--spr-now-dot) 3px, var(--spr-now-fill) 3.5px);
+}

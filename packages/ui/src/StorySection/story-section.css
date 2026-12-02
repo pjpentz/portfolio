@@ -1,0 +1,9 @@
+.story-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.story-section > * { margin: 0; }
+.story-section > :first-child { color: var(--color-text-primary); }
+.story-section > p { color: var(--color-text-secondary); }

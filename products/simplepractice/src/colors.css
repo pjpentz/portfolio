@@ -1,0 +1,256 @@
+/* SimplePractice colors from Patrick's MBC Figma file (variable collection
+ "SimplePractice / Colors", modes Light and Dark). The stage's data-theme picks
+ the set. Primitive ramps first, then the semantic names the frames bind to. */
+
+.demo-stage {
+  /* SimplePractice's UI font, as Patrick's Figma names it (SF Pro Text). */
+  --sp-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+
+  --sp-ocean-100: #e7f1f9;
+  --sp-ocean-200: #accdec;
+  --sp-ocean-300: #71aade;
+  --sp-ocean-400: #428dd3;
+  --sp-ocean-500: #1371c8;
+  --sp-ocean-600: #1166b4;
+  --sp-ocean-700: #0f5aa0;
+  --sp-ocean-800: #0d4f8c;
+  --sp-ocean-900: #0a3864;
+  --sp-smoke-100: #f8f8f8;
+  --sp-smoke-200: #f2f2f2;
+  --sp-smoke-300: #dddddd;
+  --sp-smoke-400: #bbbbbb;
+  --sp-smoke-500: #707070;
+  --sp-smoke-600: #444444;
+  --sp-smoke-700: #333333;
+  --sp-smoke-800: #2b2b2b;
+  --sp-smoke-900: #1a1a1a;
+  --sp-mint-100: #e7f9f1;
+  --sp-mint-200: #ade9cd;
+  --sp-mint-300: #72d9aa;
+  --sp-mint-400: #43cc8d;
+  --sp-mint-500: #14bf71;
+  --sp-mint-600: #12ac66;
+  --sp-mint-700: #10995a;
+  --sp-mint-800: #0e864f;
+  --sp-mint-900: #0a6038;
+  --sp-wine-100: #fdebe8;
+  --sp-wine-200: #f8baae;
+  --sp-wine-300: #f28874;
+  --sp-wine-400: #ee6145;
+  --sp-wine-500: #ea3917;
+  --sp-wine-600: #d33315;
+  --sp-wine-700: #bb2e12;
+  --sp-wine-800: #a42810;
+  --sp-wine-900: #751c0c;
+  --sp-amber-100: #fff4e5;
+  --sp-amber-200: #ffdaa6;
+  --sp-amber-300: #ffbf66;
+  --sp-amber-400: #ffaa33;
+  --sp-amber-500: #ff9500;
+  --sp-amber-600: #e68600;
+  --sp-amber-700: #cc7700;
+  --sp-amber-800: #b36800;
+  --sp-amber-900: #804a00;
+  --sp-lemon-100: #fff9e8;
+  --sp-lemon-200: #ffe9ae;
+  --sp-lemon-300: #ffda74;
+  --sp-lemon-400: #ffcd45;
+  --sp-lemon-500: #ffc117;
+  --sp-lemon-600: #e6ae15;
+  --sp-lemon-700: #cc9a12;
+  --sp-lemon-800: #b38710;
+  --sp-lemon-900: #80600c;
+  --sp-plum-100: #f1f0fd;
+  --sp-plum-200: #cfccf8;
+  --sp-plum-300: #aca7f4;
+  --sp-plum-400: #918af0;
+  --sp-plum-500: #756dec;
+  --sp-plum-600: #6962d4;
+  --sp-plum-700: #5e57bd;
+  --sp-plum-800: #524ca5;
+  --sp-plum-900: #3b3776;
+  --sp-sky-100: #eef9ff;
+  --sp-sky-200: #c5ecfd;
+  --sp-sky-300: #9cdefc;
+  --sp-sky-400: #7bd3fb;
+  --sp-sky-500: #5ac8fa;
+  --sp-sky-600: #51b4e1;
+  --sp-sky-700: #48a0c8;
+  --sp-sky-800: #3f8caf;
+  --sp-sky-900: #2d647d;
+  --sp-salmon-100: #fff2ef;
+  --sp-salmon-200: #ffd0c6;
+  --sp-salmon-300: #ffaf9d;
+  --sp-salmon-400: #ff957d;
+  --sp-salmon-500: #ff7a5c;
+  --sp-salmon-600: #e66e53;
+  --sp-salmon-700: #cc624a;
+  --sp-salmon-800: #b35540;
+  --sp-salmon-900: #803d2e;
+  --sp-steel-100: #f1f3f4;
+  --sp-steel-200: #cdd5d9;
+  --sp-steel-300: #a9b6be;
+  --sp-steel-400: #8d9ea9;
+  --sp-steel-500: #708693;
+  --sp-steel-600: #657984;
+  --sp-steel-700: #5a6b76;
+  --sp-steel-800: #4e5e67;
+  --sp-steel-900: #384349;
+  --sp-fixed-white: #ffffff;
+  --sp-fixed-black: #000000;
+
+  --sp-surface-default: var(--sp-fixed-white);
+  --sp-surface-raised: var(--sp-fixed-white);
+  --sp-text-primary: var(--sp-smoke-700);
+  --sp-text-secondary: var(--sp-smoke-500);
+  --sp-text-link: var(--sp-ocean-500);
+  --sp-border-default: var(--sp-smoke-200);
+  --sp-nav-background: var(--sp-ocean-500);
+  --sp-nav-search: var(--sp-ocean-700);
+  --sp-nav-foreground: var(--sp-fixed-white);
+  --sp-nav-placeholder: var(--sp-ocean-300);
+  --sp-nav-avatar: var(--sp-amber-300);
+  --sp-nav-avatar-text: var(--sp-smoke-700);
+  --sp-text-on-inverted: var(--sp-fixed-white);
+  --sp-nav-border: var(--sp-ocean-500);
+
+  /* Fills the light frames take from a ramp and the dark frames from Surface/Raised. */
+  --sp-chip-track: var(--sp-smoke-100);
+  --sp-note-panel: var(--sp-ocean-100);
+  --sp-table-head: var(--sp-smoke-100);
+
+  /* Hover fills. The ramps flip in dark mode, so each theme names its own stop:
+     the primary button darkens to the same blue in both, and a row lifts one
+     step off the surface (Smoke/100 on white, Smoke/200 on Smoke/100). */
+  --sp-primary-hover: var(--sp-ocean-800);
+  --sp-row-hover: var(--sp-smoke-100);
+
+  /* A saved note reads as a sticky note: Lemon/100 with a Lemon/300 edge and the
+     page's own ink. Amber stays for warnings, such as a safety flag. */
+  --sp-note-fill: var(--sp-lemon-100);
+  --sp-note-edge: var(--sp-lemon-300);
+  --sp-note-label: var(--sp-lemon-900);
+}
+
+.demo-stage[data-theme='dark'] {
+  --sp-ocean-100: #0a3864;
+  --sp-ocean-200: #0d4f8c;
+  --sp-ocean-300: #0f5aa0;
+  --sp-ocean-400: #1166b4;
+  --sp-ocean-500: #1371c8;
+  --sp-ocean-600: #428dd3;
+  --sp-ocean-700: #428dd3;
+  --sp-ocean-800: #accdec;
+  --sp-ocean-900: #e7f1f9;
+  --sp-smoke-100: #1a1a1a;
+  --sp-smoke-200: #2b2b2b;
+  --sp-smoke-300: #333333;
+  --sp-smoke-400: #444444;
+  --sp-smoke-500: #707070;
+  --sp-smoke-600: #bbbbbb;
+  --sp-smoke-700: #dddddd;
+  --sp-smoke-800: #f2f2f2;
+  --sp-smoke-900: #f8f8f8;
+  --sp-mint-100: #0a6038;
+  --sp-mint-200: #0e864f;
+  --sp-mint-300: #10995a;
+  --sp-mint-400: #12ac66;
+  --sp-mint-500: #14bf71;
+  --sp-mint-600: #43cc8d;
+  --sp-mint-700: #72d9aa;
+  --sp-mint-800: #ade9cd;
+  --sp-mint-900: #e7f9f1;
+  --sp-wine-100: #751c0c;
+  --sp-wine-200: #a42810;
+  --sp-wine-300: #bb2e12;
+  --sp-wine-400: #d33315;
+  --sp-wine-500: #ea3917;
+  --sp-wine-600: #ee6145;
+  --sp-wine-700: #f28874;
+  --sp-wine-800: #f8baae;
+  --sp-wine-900: #fdebe8;
+  --sp-amber-100: #804a00;
+  --sp-amber-200: #b36800;
+  --sp-amber-300: #cc7700;
+  --sp-amber-400: #e68600;
+  --sp-amber-500: #ff9500;
+  --sp-amber-600: #ffaa33;
+  --sp-amber-700: #ffbf66;
+  --sp-amber-800: #ffdaa6;
+  --sp-amber-900: #fff4e5;
+  --sp-lemon-100: #80600c;
+  --sp-lemon-200: #b38710;
+  --sp-lemon-300: #cc9a12;
+  --sp-lemon-400: #e6ae15;
+  --sp-lemon-500: #ffc117;
+  --sp-lemon-600: #ffcd45;
+  --sp-lemon-700: #ffda74;
+  --sp-lemon-800: #ffe9ae;
+  --sp-lemon-900: #fff9e8;
+  --sp-plum-100: #3b3776;
+  --sp-plum-200: #524ca5;
+  --sp-plum-300: #5e57bd;
+  --sp-plum-400: #6962d4;
+  --sp-plum-500: #756dec;
+  --sp-plum-600: #918af0;
+  --sp-plum-700: #aca7f4;
+  --sp-plum-800: #cfccf8;
+  --sp-plum-900: #f1f0fd;
+  --sp-sky-100: #2d647d;
+  --sp-sky-200: #3f8caf;
+  --sp-sky-300: #48a0c8;
+  --sp-sky-400: #51b4e1;
+  --sp-sky-500: #5ac8fa;
+  --sp-sky-600: #7bd3fb;
+  --sp-sky-700: #9cdefc;
+  --sp-sky-800: #c5ecfd;
+  --sp-sky-900: #eef9ff;
+  --sp-salmon-100: #803d2e;
+  --sp-salmon-200: #b35540;
+  --sp-salmon-300: #cc624a;
+  --sp-salmon-400: #e66e53;
+  --sp-salmon-500: #ff7a5c;
+  --sp-salmon-600: #ff957d;
+  --sp-salmon-700: #ffaf9d;
+  --sp-salmon-800: #ffd0c6;
+  --sp-salmon-900: #fff2ef;
+  --sp-steel-100: #384349;
+  --sp-steel-200: #4e5e67;
+  --sp-steel-300: #5a6b76;
+  --sp-steel-400: #657984;
+  --sp-steel-500: #708693;
+  --sp-steel-600: #8d9ea9;
+  --sp-steel-700: #a9b6be;
+  --sp-steel-800: #cdd5d9;
+  --sp-steel-900: #f1f3f4;
+  --sp-fixed-white: #ffffff;
+  --sp-fixed-black: #000000;
+
+  --sp-surface-default: var(--sp-smoke-100);
+  --sp-surface-raised: var(--sp-smoke-200);
+  --sp-text-primary: var(--sp-smoke-700);
+  --sp-text-secondary: var(--sp-smoke-600);
+  --sp-text-link: var(--sp-ocean-700);
+  --sp-border-default: var(--sp-smoke-300);
+  --sp-nav-background: var(--sp-smoke-100);
+  --sp-nav-search: var(--sp-smoke-200);
+  --sp-nav-foreground: var(--sp-fixed-white);
+  --sp-nav-placeholder: var(--sp-smoke-700);
+  --sp-nav-avatar: var(--sp-amber-300);
+  --sp-nav-avatar-text: var(--sp-fixed-black);
+  --sp-text-on-inverted: var(--sp-smoke-300);
+  --sp-nav-border: var(--sp-border-default);
+
+  --sp-chip-track: var(--sp-surface-raised);
+  --sp-note-panel: var(--sp-surface-raised);
+  --sp-table-head: var(--sp-surface-raised);
+
+  --sp-primary-hover: var(--sp-ocean-200);
+  --sp-row-hover: var(--sp-surface-raised);
+
+  /* The dark ramp's Lemon/100 is a solid olive that shouts; the note mixes a
+     little lemon into the surface instead. */
+  --sp-note-fill: color-mix(in srgb, var(--sp-lemon-500) 12%, var(--sp-surface-default));
+  --sp-note-edge: color-mix(in srgb, var(--sp-lemon-500) 40%, var(--sp-surface-default));
+  --sp-note-label: var(--sp-lemon-700);
+}

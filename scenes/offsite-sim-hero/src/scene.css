@@ -1,0 +1,4 @@
+/* The simulator's hero: the Claude desktop app (@portfolio/demo-kit) alone on the card. */
+.osh-scene *, .osh-scene *::before, .osh-scene *::after { box-sizing: border-box; }
+.osh-world { position: relative; }
+.osh-turn { display: flex; flex-direction: column; gap: 16px; }

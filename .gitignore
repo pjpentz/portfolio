@@ -1,0 +1,22 @@
+node_modules
+dist
+.cache
+*.tsbuildinfo
+.DS_Store
+.react-router
+/apps/site/build
+
+# Review results from tools/review.ts
+.review
+
+# Local working files: writing samples, music takes, studio stills and exports.
+*.rtfd/
+/.music/
+/apps/studio/archive-local
+/exports
+
+# Local secrets and Vercel's project link. Keep keys in the environment or the Keychain.
+.env
+.env.*
+!.env.example
+.vercel

@@ -1,0 +1,58 @@
+{
+  "width": 640,
+  "crf": 26,
+  "images": [
+    { "from": "source/Agents_20261004075850206_20261004062502791_320_1.png",
+      "to": "src/assets/light/gummygrab-1.avif",
+      "crf": 20,
+      "chroma": "444"
+    },
+    { "from": "source/Agents_20261004075850206_20261004062502791_320_2.png",
+      "to": "src/assets/light/gummygrab-2.avif",
+      "width": 320
+    },
+    { "from": "source/Agents_20261004075850206_20261004062502791_320_3.png",
+      "to": "src/assets/light/gummygrab-3.avif",
+      "width": 320
+    },
+    { "from": "source/Agents_20261004075850206_20261004062502791_320_4.png",
+      "to": "src/assets/light/gummygrab-4.avif",
+      "chroma": "444"
+    },
+    { "from": "source/Agents_20261004075850206_20261004062502791_320_5.png",
+      "to": "src/assets/light/gummygrab-5.avif"
+    },
+    { "from": "source/gofullpage-light-figma-export.png",
+      "to": "src/assets/light/gofullpage-figma.avif",
+      "width": 322,
+      "crf": 20,
+      "chroma": "444"
+    },
+    { "from": "source/screenshot_20261004091227468_320_1.png",
+      "to": "src/assets/dark/gummygrab-1.avif",
+      "crf": 20,
+      "chroma": "444"
+    },
+    { "from": "source/screenshot_20261004091227468_320_2.png",
+      "to": "src/assets/dark/gummygrab-2.avif",
+      "width": 320
+    },
+    { "from": "source/screenshot_20261004091227468_320_3.png",
+      "to": "src/assets/dark/gummygrab-3.avif",
+      "width": 320
+    },
+    { "from": "source/screenshot_20261004091227468_320_4.png",
+      "to": "src/assets/dark/gummygrab-4.avif",
+      "chroma": "444"
+    },
+    { "from": "source/screenshot_20261004091227468_320_5.png",
+      "to": "src/assets/dark/gummygrab-5.avif"
+    },
+    { "from": "source/gofullpage-dark-figma-export.png",
+      "to": "src/assets/dark/gofullpage-figma.avif",
+      "width": 322,
+      "crf": 20,
+      "chroma": "444"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+/* The Claude desktop app, simplified from Patrick's screenshots of it
+   (November 30, 2026): white and neutral grays, with no warm cast in either
+   theme. The one color is the chart's blue, the same blues as the
+   simulator viewer's charts (Patrick, November 30); the send button stays
+   gray. Spacing sits on an 8 px grid. */
+
+.demo-stage {
+  --kc-bg: #ffffff;
+  --kc-side: #f8f8f8;
+  --kc-ink: #1a1a1a;
+  --kc-muted: #6b6b6b;
+  --kc-faint: #a3a3a3;
+  --kc-line: #ebebeb;
+  --kc-bubble: #f2f2f2;
+  --kc-card: #ffffff;
+  --kc-hover: rgb(0 0 0 / 5%);
+  --kc-bar: #a9cdf4;
+  --kc-bar-strong: #1d6fd6;
+  --kc-send: #1a1a1a;
+  --kc-send-ink: #ffffff;
+  --kc-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --kc-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.demo-stage[data-theme='dark'] {
+  --kc-bg: #212121;
+  --kc-side: #1a1a1a;
+  --kc-ink: #f2f2f2;
+  --kc-muted: #a3a3a3;
+  --kc-faint: #737373;
+  --kc-line: #333333;
+  --kc-bubble: #2e2e2e;
+  --kc-card: #262626;
+  --kc-hover: rgb(255 255 255 / 6%);
+  --kc-bar: #2f5d8f;
+  --kc-bar-strong: #5b9ef0;
+  --kc-send: #f2f2f2;
+  --kc-send-ink: #1a1a1a;
+}
+
+/* One edge, the mockups' outline, and the window's drop shadow. The shared
+   window shadow's top light would draw a second line along the top in dark. */
+.kc-window.kit-window { box-shadow: var(--demo-outline), var(--demo-window-drop); }
+.kc-window { position: absolute; display: flex; overflow: hidden; background: var(--kc-bg); color: var(--kc-ink); font-family: var(--kc-font); -webkit-font-smoothing: antialiased; }
+.kc-window *, .kc-window *::before, .kc-window *::after { box-sizing: border-box; }
+.kc-window p { margin: 0; }
+.kc-ic { width: 16px; height: 16px; flex: none; }
+
+/* Sidebar */
+.kc-side { position: relative; flex: none; width: 232px; display: flex; flex-direction: column; gap: 2px; padding: 16px 8px; background: var(--kc-side); border-right: 1px solid var(--kc-line); font-size: 14px; line-height: 20px; }
+.kc-side-top { height: 24px; padding: 0 8px; margin-bottom: 16px; }
+.kc-lights { display: flex; gap: 8px; }
+.kc-lights i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--kc-line); }
+.kc-nav { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px; }
+.kc-nav .kc-ic { color: var(--kc-muted); }
+.kc-side-label { margin-top: 24px; padding: 0 8px 8px; font-size: 12px; line-height: 16px; color: var(--kc-faint); }
+.kc-row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px; white-space: nowrap; overflow: hidden; }
+.kc-row span { overflow: hidden; text-overflow: ellipsis; }
+.kc-row .kc-ic { color: var(--kc-muted); }
+.kc-row-open { font-weight: 500; }
+.kc-chev { margin-left: auto; width: 14px; height: 14px; }
+.kc-session { padding-left: 32px; color: var(--kc-muted); }
+.kc-current { background: var(--kc-hover); color: var(--kc-ink); }
+.kc-person { position: absolute; left: 8px; right: 8px; bottom: 16px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; }
+.kc-avatar { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--kc-ink); color: var(--kc-bg); font-size: 12px; font-weight: 600; }
+
+/* Main */
+.kc-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.kc-bar { flex: none; display: flex; align-items: center; gap: 24px; height: 48px; padding: 0 24px; border-bottom: 1px solid var(--kc-line); font-size: 14px; }
+.kc-title { font-weight: 500; }
+.kc-transcript-clip { position: relative; flex: 1; overflow: hidden; }
+.kc-transcript { margin: 0 auto; padding: 32px 0 24px; display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 24px; }
+
+.kc-user { align-self: flex-end; max-width: 80%; padding: 8px 16px; border-radius: 16px; background: var(--kc-bubble); }
+.kc-steps { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: var(--kc-muted); }
+.kc-step { display: flex; align-items: center; gap: 8px; }
+.kc-step .kc-ic { width: 14px; height: 14px; }
+.kc-step code { font-family: var(--kc-mono); font-size: 12px; padding: 0 4px; border-radius: 4px; background: var(--kc-hover); }
+.kc-pending { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--kc-faint); }
+
+.kc-answer { display: flex; flex-direction: column; gap: 8px; }
+.kc-headline { font-weight: 600; }
+.kc-label { margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--kc-muted); }
+.kc-findings { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 8px; }
+.kc-chart { margin-top: 8px; padding: 16px; border-radius: 12px; border: 1px solid var(--kc-line); background: var(--kc-card); }
+.kc-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; line-height: 20px; }
+.kc-chart-title { font-weight: 600; }
+.kc-plot { position: relative; display: flex; align-items: flex-end; gap: 16px; margin-top: 32px; }
+.kc-bar-col { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.kc-column { display: block; width: 100%; max-width: 48px; border-radius: 4px 4px 0 0; background: var(--kc-bar); transform-origin: 50% 100%; }
+.kc-column-strong { background: var(--kc-bar-strong); }
+.kc-bar-value { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 12px; line-height: 16px; color: var(--kc-muted); font-variant-numeric: tabular-nums; }
+/* The bars stand on the axis line, with the months under it. */
+.kc-axis { display: flex; gap: 16px; padding-top: 8px; border-top: 1px solid var(--kc-line); }
+.kc-axis span { flex: 1; text-align: center; font-size: 12px; line-height: 16px; color: var(--kc-muted); }
+.kc-next { margin-top: 8px; }
+
+/* The preview pane: a page Claude is running, beside the chat. */
+.kc-pane { flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--kc-line); background: var(--kc-bg); }
+.kc-pane-bar { flex: none; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--kc-line); font-family: var(--kc-mono); font-size: 12px; color: var(--kc-muted); }
+.kc-pane-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--kc-faint); }
+.kc-pane-body { position: relative; flex: 1; overflow: hidden; }
+
+/* Composer */
+.kc-composer-wrap { flex: none; margin: 0 auto; padding-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.kc-composer { display: flex; flex-direction: column; gap: 8px; min-height: 96px; padding: 16px; border-radius: 20px; background: var(--kc-card); box-shadow: 0 0 0 1px var(--kc-line), 0 2px 8px rgb(0 0 0 / 4%); font-size: 15px; line-height: 24px; }
+.kc-focused { box-shadow: 0 0 0 1px var(--kc-faint), 0 2px 8px rgb(0 0 0 / 4%); }
+.kc-input { flex: 1; }
+.kc-placeholder { color: var(--kc-faint); }
+.kc-caret { display: inline-block; width: 1.5px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--kc-ink); }
+.kc-composer-row { display: flex; align-items: center; justify-content: space-between; color: var(--kc-muted); }
+.kc-send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--kc-send); color: var(--kc-send-ink); }
+.kc-idle { opacity: 0.3; }
+.kc-hover { opacity: 0.85; }
+.kc-pressed { transform: scale(0.94); }
+.kc-stop { display: block; width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+.kc-model { padding-left: 8px; font-size: 12px; line-height: 16px; color: var(--kc-muted); }

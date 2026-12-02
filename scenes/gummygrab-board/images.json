@@ -1,0 +1,17 @@
+{
+  "width": 400,
+  "images": [
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Home_20261004062146989_20261003163242064_1440.png", "to": "src/assets/home-claude.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Home_20261004062151638_20261003163242064_1440.png", "to": "src/assets/home-codex.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Home_20261004062202878_20261003163242064_1440.png", "to": "src/assets/home-cursor.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Home_20261004062222635_20261003163242064_1440.png", "to": "src/assets/home-v0.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Pricing_20261004062336799_20261004062330288_1440.png", "to": "src/assets/pricing-claude.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Pricing_20261004062345302_20261004062330288_1440.png", "to": "src/assets/pricing-chatgpt.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Pricing_20261004062348610_20261004062330288_1440.png", "to": "src/assets/pricing-cursor.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Pricing_20261004062351651_20261004062330288_1440.png", "to": "src/assets/pricing-replit.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Agents_20261004062504313_20261004062502791_1440.png", "to": "src/assets/agents-claude.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Agents_20261004062509525_20261004062502791_1440.png", "to": "src/assets/agents-chatgpt.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Agents_20261004062513865_20261004062502791_1440.png", "to": "src/assets/agents-cursor.avif" },
+    { "from": "../../docs/context/projects/gummygrab/video-recordings/screenshots for create-board/Agents_20261004062517404_20261004062502791_1440.png", "to": "src/assets/agents-replit.avif" }
+  ]
+}

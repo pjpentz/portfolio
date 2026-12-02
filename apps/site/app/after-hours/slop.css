@@ -1,0 +1,37 @@
+/* The Slop machine page: every tool with its clip. */
+
+.tool-clip {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--color-surface-card);
+}
+
+/* The mockups' edge, as on the Archive's screens (rooms.css): half a pixel of
+   see-through ink just inside the clip, so a white screen keeps its edge on a
+   white page. The video plays on its own layer, so the edge is drawn above it. */
+.tool-clip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  outline: var(--archive-edge-width) solid var(--archive-edge);
+  outline-offset: calc(-1 * var(--archive-edge-width));
+  pointer-events: none;
+}
+
+.slop-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* allow-literal: the narrowest a tool's clip reads; two across on a desktop */
+  /* The rows sit 48 apart, the columns 32, so the clips have room side to side
+     (Patrick, November 6, 2026; the columns were 24 apart, and he tried 48). */
+  gap: var(--space-48) var(--space-32);
+}
+.slop-tool { display: flex; flex-direction: column; gap: var(--space-12); margin: 0; }
+.slop-name { color: var(--color-text-primary); }
+
+@media (max-width: 639px) {
+  .slop-tools { grid-template-columns: minmax(0, 1fr); }
+}

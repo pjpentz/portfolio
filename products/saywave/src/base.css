@@ -1,0 +1,103 @@
+/* What Tailwind's preflight and Saywave's index.css give the ported markup,
+   scoped to the .sw wrapper so none of it reaches the page around a demo.
+   tailwind.generated.css is built without preflight; these are the rules from
+   it that the overlay's elements rely on (Tailwind 3.4.17). */
+
+.sw {
+  /* html in preflight, body in index.css. Saywave sets no font of its own, so
+     it renders Tailwind's default sans stack: SF Pro on a Mac. */
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  color: rgb(var(--color-text-icon-5));
+  /* The world never reacts to the visitor's pointer. */
+  pointer-events: none;
+}
+
+.sw,
+.sw *,
+.sw ::before,
+.sw ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: #e5e7eb;
+  /* The classes keep the product's transition utilities; every transition is
+     computed from time instead, so CSS must not animate on top of it. */
+  transition: none !important;
+  animation: none !important;
+}
+
+.sw h2,
+.sw h3 {
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+.sw svg,
+.sw canvas {
+  display: block;
+  vertical-align: middle;
+}
+
+/* index.css: the Transform list reserves its scrollbar's gutter. */
+.sw .overlay-scrollbar {
+  scrollbar-gutter: stable;
+}
+
+.sw .overlay-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sw .overlay-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sw .overlay-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-secondary-3) / 0.5);
+  border-radius: 999px;
+}
+
+/* Preflight for the Review window's editor markup. */
+.sw p,
+.sw ul,
+.sw ol,
+.sw li {
+  margin: 0;
+}
+
+.sw ol,
+.sw ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sw b,
+.sw strong {
+  font-weight: bolder;
+}
+
+.sw em {
+  font-style: italic;
+}
+
+/* index.css: custom scrollbars. The editor's scrollbar-gutter reserves this 8 px
+   on both edges even while its content fits, so the text column is 16 px narrower
+   than the window's. */
+.sw ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sw ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sw ::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-secondary-3));
+  border-radius: 4px;
+}

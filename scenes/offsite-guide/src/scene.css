@@ -1,0 +1,17 @@
+/* Offsite trip-guide highlight. Real size: the itinerary at 390 px in a
+   simple phone, its status bar drawn plainly. */
+
+.og-scene *, .og-scene *::before, .og-scene *::after { box-sizing: border-box; }
+.og-world { position: relative; }
+.og-rest { position: absolute; width: 8px; height: 8px; }
+.og-phone { position: absolute; border-radius: 56px; background: #111; box-shadow: var(--demo-window-shadow); }
+.og-screen { position: relative; overflow: hidden; border-radius: 44px; }
+/* The cover's color under everything, so no white shows at the rounded corners or between the status bar and the cover. */
+.demo-stage .og-screen.os-page { background: var(--os-hero-bg); }
+.og-scroll { background: linear-gradient(var(--os-hero-bg) 0 var(--og-sky-end), var(--os-bg) 0); }
+.og-scroll { position: absolute; left: 0; top: 0; width: 100%; }
+.og-cap { background: var(--os-hero-bg); }
+.og-status { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 30px 0 38px; font: 600 16px/20px -apple-system, system-ui, sans-serif; color: var(--os-ink); background: var(--os-bg); }
+.og-status.og-light { color: #fff; background: transparent; }
+.og-status-icons { display: flex; align-items: center; gap: 5px; }
+.og-status-icons svg { display: block; fill: currentColor; }

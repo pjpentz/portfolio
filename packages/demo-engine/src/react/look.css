@@ -1,0 +1,58 @@
+/* The shared look of every demo: the card behind the scene, app and browser
+   windows, and floating panels such as popovers and extension popups. Change a
+   value here to restyle all scenes together; a scene can still override one.
+
+   Colors come from the portfolio tokens (Figma: color/surface/card and the
+   color/shadow/* variables, shadow/window and shadow/panel effect styles), so
+   change them in Figma and sync. The stage's data-theme picks Light or Dark.
+   Geometry stays here: window shadows keep their on-screen size while the
+   camera zooms, via --demo-unscale, which DemoStage sets on the same element. */
+@import '@portfolio/tokens/tokens.css';
+
+.demo-stage {
+  --demo-card: var(--color-surface-card);
+
+  --demo-window-radius: 10px;
+  /* The toolbar divider inside a window. Not in Figma's shadow/window. */
+  --demo-window-edge: rgb(0 0 0 / 6%);
+  --demo-u: calc(1px * var(--demo-unscale, 1));
+  /* The window's shadow without its edge or top light. */
+  --demo-window-drop:
+    0 calc(var(--shadow-window-soft-offset-y) * var(--demo-unscale, 1)) calc(32 * var(--demo-u)) calc(-16 * var(--demo-u)) var(--color-shadow-window-soft),
+    0 calc(12 * var(--demo-u)) calc(22 * var(--demo-u)) calc(-16 * var(--demo-u)) var(--color-shadow-window-strong),
+    0 calc(4 * var(--demo-u)) calc(4 * var(--demo-u)) calc(-4 * var(--demo-u)) var(--color-shadow-window-ambient);
+  --demo-window-shadow:
+    var(--demo-outline),
+    inset 0 calc(1 * var(--demo-u)) 0 0 var(--color-shadow-window-highlight),
+    var(--demo-window-drop);
+
+  /* The edge of every mockup on the card, windows and floats alike, and of the
+     Archive's screens (rooms.css): see-through black, 10%, so it takes the color
+     of what it sits on; white at 13% in dark. It's half a pixel on screen on the
+     640 px home card, one device pixel on a Retina screen, and it shrinks with
+     smaller cards, so every scene draws the same line whatever its camera's
+     scale. --demo-card-scale is the card's width over its 896 px design size. */
+  --demo-edge: rgb(0 0 0 / 10%);
+  --demo-outline: 0 0 0 calc(0.7 * var(--demo-card-scale, 1) * var(--demo-u)) var(--demo-edge);
+  /* Under a float sits Figma's shadow/window style, in world pixels, so it zooms
+     with the camera like the product. It has no top light. The outline is a
+     float's one edge, so at night nothing draws a second line along its top. */
+  --demo-float-drop:
+    0 4px 4px -4px var(--color-shadow-window-ambient),
+    0 12px 22px -16px var(--color-shadow-window-strong),
+    0 var(--shadow-window-soft-offset-y) 32px -16px var(--color-shadow-window-soft);
+  --demo-float-shadow: var(--demo-outline), var(--demo-float-drop);
+
+  --demo-panel-radius: 8px;
+  --demo-panel-shadow:
+    0 0 0 1px var(--color-shadow-panel-edge),
+    0 16px 32px -8px var(--color-shadow-panel-deep),
+    0 4px 8px -2px var(--color-shadow-panel-soft);
+
+  background: var(--demo-card);
+}
+
+.demo-stage[data-theme='dark'] {
+  --demo-window-edge: rgb(255 255 255 / 8%);
+  --demo-edge: rgb(255 255 255 / 13%);
+}

@@ -1,0 +1,32 @@
+/* The itinerary's colors in both themes (offsite-itinerary.html :root). They
+   sit on the demo stage, whose data-theme picks the set. The cover's own sky
+   turns night in dark mode, as the itinerary's does. */
+
+.demo-stage {
+  --os-ink: #123333;
+  --os-ink-2: #446464;
+  --os-ink-3: #87a09f;
+  --os-bg: #ffffff;
+  --os-mist: #eef1f1;
+  --os-line: #dfe6e6;
+  --os-sun: #ffc600;
+  --os-mint: #9be8a8;
+  --os-sky: #9fe3f9;
+  --os-coral: #fe9a9a;
+  --os-on-pastel: #123333;
+  --os-hero-bg: #123333;
+  --os-hero-fg: #ffffff;
+  --os-hero-dim: rgb(255 255 255 / 72%);
+  --os-ss: 'ss01', 'ss02', 'ss03', 'ss06', 'ss07';
+  --os-font: 'Uncut Sans SP', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.demo-stage[data-theme='dark'] {
+  --os-ink: #eaf2f1;
+  --os-ink-2: #b4c6c5;
+  --os-ink-3: #87a09f;
+  --os-bg: #0d2424;
+  --os-mist: #163232;
+  --os-line: #24494a;
+  --os-hero-bg: #0b1c26;
+}

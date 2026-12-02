@@ -1,0 +1,315 @@
+/* The After hours pages: the Archive, an archive project, Photos and the Slop
+   machine. They use the case studies' own column, type and card surface, so
+   they feel like the same site with a looser brief. */
+
+.room-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-64);
+  padding: var(--layout-page-top) var(--layout-gutter) var(--layout-section-gap);
+}
+
+.room-page > * {
+  width: 100%;
+  max-width: var(--layout-width-wide);
+}
+
+
+/* The Archive list: tabs, then one row per project with a small thumbnail. */
+.archive-list { display: flex; flex-direction: column; }
+
+.archive-tabs {
+  display: flex;
+  gap: var(--space-24);
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.archive-tab {
+  position: relative;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.archive-tab[aria-selected='true'] { color: var(--color-text-primary); }
+.archive-tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--stroke-default));
+  left: 0;
+  height: var(--stroke-default);
+  background: var(--color-text-primary);
+  transform: scaleX(0);
+  transition: transform var(--motion-duration-base) var(--motion-easing-enter);
+}
+.archive-tab[aria-selected='true']::after { transform: none; }
+.archive-tab:focus-visible { outline: 2px solid transparent; border-radius: var(--radius-8); box-shadow: var(--focus-ring); }
+@media (hover: hover) {
+  .archive-tab:hover { color: var(--color-text-primary); }
+}
+
+.archive-rows { margin: 0; padding: 0; list-style: none; }
+.archive-rows > li { border-bottom: var(--stroke-default) solid var(--color-border-subtle); }
+
+.archive-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-16) 0;
+  border-radius: var(--radius-12);
+  color: inherit;
+  text-decoration: none;
+}
+.archive-row:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+
+/* Each thumbnail is a small file made for this card by tools/archive-thumbs.ts,
+   so the hover's scale has almost nothing to resample, and it keeps its own layer
+   so the browser doesn't redraw it as the scale starts and settles. Every screen
+   and photo has a 2 px radius, just off square. Most sit whole inside the
+   padding. Tall screens fill the width and run off the bottom edge; a phone sits
+   in the middle and runs off it too (Patrick, December 1, 2026).
+   The Claude app's built-in browser flickers on this hover, and on any hover
+   change, because it shows stale frames; Chrome doesn't. Check motion in a real
+   browser before changing it for that. */
+.archive-thumb {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  flex: none;
+  place-items: center;
+  width: 128px;
+  height: 96px;
+  padding: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--color-surface-card);
+}
+.archive-thumb img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  border-radius: calc(var(--radius-8) / 4);
+  transition: transform var(--motion-duration-settle) var(--motion-easing-enter);
+  will-change: transform;
+}
+/* Screens that run off the bottom grow from their top, so the edge they leave by stays put. */
+.archive-thumb:is([data-fit='top'], [data-fit='phone']) img { align-self: start; max-height: none; transform-origin: top; }
+.archive-thumb[data-fit='top'] img { width: 100%; }
+.archive-thumb[data-fit='phone'] img { width: 52%; margin-top: var(--space-4); }
+
+.archive-row-text { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.archive-row-title { color: var(--color-text-primary); }
+.archive-row-company,
+.archive-row-year { color: var(--color-text-muted); }
+.archive-row-year { flex: none; }
+
+@media (hover: hover) {
+  .archive-row:hover .archive-thumb img { transform: scale(1.06); }
+  .archive-row:hover .archive-row-title { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (max-width: 639px) {
+  .archive-row { gap: var(--space-16); }
+  .archive-thumb { width: 96px; height: 72px; }
+}
+
+/* An archive project: sections of images on the card surface, and quotes. */
+.archive-sections { display: flex; flex-direction: column; gap: var(--space-64); }
+.archive-section { display: flex; flex-direction: column; gap: var(--space-16); }
+.archive-section h2 { margin: 0; font-weight: inherit; color: var(--color-text-primary); }
+
+.archive-images { display: grid; gap: var(--space-16); }
+@media (min-width: 640px) {
+  .archive-images[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-images[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Shorter pieces stacked beside a tall one. The columns' widths are set so the
+   stack and the tall piece come out about the same height; the first in the
+   stack takes up the difference. One column on a phone. With the tall screen on
+   the left, the stack's first screen lines up with its top instead, and the last
+   card takes up the difference below its screen, like screens side by side
+   (Patrick, October 31, 2026). */
+@media (min-width: 640px) {
+  .archive-stacked { grid-template-columns: 5fr 7fr; }
+  .archive-stacked[data-side='left'] { grid-template-columns: 7fr 5fr; }
+}
+.archive-stack { display: flex; flex-direction: column; gap: var(--space-16); }
+.archive-stacked:not([data-side='left']) .archive-stack > .archive-figure:first-child { flex: 1; align-items: center; }
+.archive-stacked[data-side='left'] .archive-stack > .archive-figure:last-child { flex: 1; }
+
+.archive-figure {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-48);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-card);
+}
+.archive-images:not([data-count='1']) .archive-figure { padding: var(--space-24); }
+/* Side by side, the cards share a height and their screens line up at the top,
+   so a tall screen and a short one read as a pair. */
+.archive-images:not([data-count='1']) .archive-figure { align-items: start; }
+.archive-figure[data-inset='roomy'] { padding: var(--space-96); }
+.archive-figure img { width: 100%; height: auto; }
+/* A version label above its screen, at the card's top left. */
+.archive-figure:has(.archive-figure-caption) { gap: var(--space-16); align-content: start; }
+.archive-figure-caption { justify-self: start; color: var(--color-text-muted); }
+
+/* Every screen, alone, in a set or as a clip, sits on the card the way the
+   heroes' windows do: one radius, Figma's shadow/window, and the mockups' edge,
+   --demo-edge in the demo look: see-through black at 10%, white at 13% in dark.
+   Here it's drawn just inside the screen, over its own edge, so it reads as part
+   of the screenshot. Half a pixel, one device pixel on a Retina
+   screen, thinner on a phone. The files are cropped to the screens' edges with
+   square corners, so the radius here is the only one. Desktop screens sit a step
+   below the cards' radius: 8 px at full width, 4 px beside others. Phones and
+   panels keep 8 px, and the clips 12 px (Patrick, October 31, 2026). */
+.room-page {
+  --archive-edge-width: 0.5px; /* allow-literal: half a pixel, as on the home cards */
+  --archive-edge: rgb(0 0 0 / 10%); /* allow-literal: the mockups' edge, --demo-edge in look.css */
+}
+@media (max-width: 599px) {
+  .room-page { --archive-edge-width: 0.35px; } /* allow-literal: thinner on a phone's card, as the heroes' */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .room-page { --archive-edge: rgb(255 255 255 / 13%); } /* allow-literal: the mockups' edge in dark */
+}
+[data-theme='dark'] .room-page { --archive-edge: rgb(255 255 255 / 13%); } /* allow-literal: the mockups' edge in dark */
+
+.archive-screen {
+  border-radius: calc(var(--radius-8) / 2);
+  box-shadow: var(--shadow-window);
+  outline: var(--archive-edge-width) solid var(--archive-edge);
+  outline-offset: calc(-1 * var(--archive-edge-width));
+}
+/* A clip's video plays on its own layer, over its frame's edge, so a layer above
+   the video draws the edge again. */
+.archive-clip-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  outline: inherit;
+  outline-offset: inherit;
+  pointer-events: none;
+}
+.archive-screen[data-size='large'],
+.archive-screen[data-device] { border-radius: var(--radius-8); }
+.archive-screen.archive-clip-frame { border-radius: var(--radius-12); }
+
+/* A set of screens: each one placed where it sat in the set. */
+.archive-set { position: relative; width: 100%; }
+.archive-set > .archive-screen { position: absolute; height: auto; }
+
+.archive-figure[data-look='art'] { padding: 0; overflow: hidden; }
+/* Beside other pieces, art keeps the card's padding and takes the screens' radius. */
+.archive-images:not([data-count='1']) .archive-figure[data-look='art'] img { border-radius: var(--radius-8); }
+/* A composition that runs off the card's edges, on the card's own surface. */
+.archive-figure[data-look='bleed'] { padding: 0; overflow: hidden; }
+.archive-figure[data-look='bleed'] img {
+  filter: drop-shadow(0 12px 24px var(--color-shadow-panel-soft)); /* allow-literal: the screens' shadow on the card, as a filter for cut-out images */
+}
+
+/* A loop of the work in use, framed like a screen. */
+.archive-clip-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* A set of photos as one card with an even grid inside: equal 3:2 cells, one gap. */
+.archive-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  place-items: stretch;
+  padding: var(--space-24);
+}
+@media (min-width: 640px) {
+  .archive-gallery[data-columns='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.archive-gallery .archive-gallery-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-8);
+}
+.archive-gallery .archive-gallery-photo[data-shape='square'] { aspect-ratio: 1; }
+/* Screens in a grid, such as a flow's slides: room for their shadows, the set's
+   label across the top and its credit across the bottom. */
+.archive-gallery[data-look='screen'] { gap: var(--space-24); }
+.archive-gallery > .archive-figure-caption { grid-column: 1 / -1; margin: 0; }
+/* A credit is small print: smaller than a label and at the body's weight, so it
+   reads as a note rather than a heading (Patrick, December 1, 2026). */
+.archive-gallery-credit { font-weight: var(--font-body-style); }
+/* Two across, an odd set would leave one photo beside an empty cell: the first spans the row instead. */
+@media (max-width: 639px) {
+  .archive-gallery[data-look='screen'] { gap: var(--space-16); }
+  .archive-gallery .archive-gallery-photo:first-of-type:nth-last-of-type(odd) { grid-column: 1 / -1; }
+}
+
+.archive-quotes { display: grid; gap: var(--space-16); }
+@media (min-width: 640px) {
+  .archive-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .archive-figure { padding: var(--space-16); }
+  .archive-figure[data-inset='roomy'] { padding: var(--space-32); }
+  /* Pairs and stacks fall into one column, so every desktop screen fills its card. */
+  .archive-figure > .archive-screen:not(.archive-clip-frame) { border-radius: var(--radius-8); }
+}
+
+.archive-pagination { max-width: var(--layout-width-wide); }
+
+/* Photos: rows of one height, each photo as wide as its shape allows. Growing
+   each cell by its ratio fills every row edge to edge; the last row keeps the
+   same height and leaves its end open. */
+.room-page--wide > * { max-width: 1280px; } /* allow-literal: the photo grid runs wider than the page column */
+.room-page--wide > .page-intro { max-width: var(--layout-width-wide); }
+
+/* From 1024 px the display rail sits in the left corner; the grid keeps clear of it,
+   and the right side matches. */
+@media (min-width: 1024px) {
+  .room-page--wide { padding-inline: var(--space-64); }
+}
+
+.photo-grid {
+  --row: 240px; /* allow-literal: the grid's row height, not spacing */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photo-grid::after { content: ''; flex-grow: 999; }
+
+.photo-cell {
+  --ratio: 1.5;
+  flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--color-surface-card);
+}
+.photo-cell img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 639px) {
+  .photo-grid { --row: 128px; gap: var(--space-4); } /* allow-literal: the grid's row height on phones */
+}
+
+/* Reduced motion: the thumbnails and the tab underline change without moving. */
+@media (prefers-reduced-motion: reduce) {
+  .archive-thumb img,
+  .archive-tab::after { transition: none; }
+  .archive-row:hover .archive-thumb img { transform: none; }
+}

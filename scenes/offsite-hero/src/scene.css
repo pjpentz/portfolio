@@ -1,0 +1,15 @@
+/* Offsite hero. Real size: 1 world pixel = 1 UI pixel. The itinerary's cover
+   (@portfolio/ui-offsite) floats on the demo card as a page, with the shared
+   window outline and shadow. */
+
+.oh-scene *,
+.oh-scene *::before,
+.oh-scene *::after { box-sizing: border-box; }
+
+.oh-world { position: relative; }
+.oh-page {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  box-shadow: var(--demo-window-shadow);
+}

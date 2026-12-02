@@ -1,0 +1,40 @@
+import { useLayoutEffect, useState, type RefObject } from 'react';
+
+/** The longest a demo waits for its images and fonts before it shows anyway. */
+const MOST_MS = 4000;
+
+/**
+ * Whether a freshly mounted demo has everything it draws: the images inside it
+ * decoded and its fonts loaded. Until then the demo stays hidden and holds its
+ * first frame, so a slow connection keeps showing the hero's still (or the
+ * empty frame) instead of a half-drawn scene, and the demo then fades in on
+ * the frame the still shows. A demo whose files are already loaded, such as a
+ * hero carried over from its home card, is ready before its first paint.
+ */
+export function useStageReady(host: RefObject<HTMLElement | null>): boolean {
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    const images = [...element.querySelectorAll('img')];
+    const fontsLoaded = typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded';
+    if (fontsLoaded && images.every(image => image.complete)) {
+      setReady(true);
+      return;
+    }
+    let alive = true;
+    const done = () => {
+      if (alive) setReady(true);
+    };
+    const timer = setTimeout(done, MOST_MS);
+    void Promise.all([
+      ...images.map(image => image.decode().catch(() => undefined)),
+      document.fonts?.ready,
+    ]).then(done);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [host]);
+  return ready;
+}

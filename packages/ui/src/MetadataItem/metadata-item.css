@@ -1,0 +1,11 @@
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metadata-item dt { color: var(--color-text-muted); }
+
+.metadata-item dd {
+  margin: 0;
+  color: var(--color-text-primary);
+}

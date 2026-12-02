@@ -1,0 +1,24 @@
+{
+  "name": "@portfolio/scene-offsite-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@portfolio/demo-engine": "workspace:*",
+    "@portfolio/ui-offsite": "workspace:*",
+    "@portfolio/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  }
+}

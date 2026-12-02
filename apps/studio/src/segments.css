@@ -1,0 +1,29 @@
+/* Segments: a label, then one bordered button per choice. A lone .segment is
+   the same button, for an action or a toggle (aria-pressed). */
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.segments-label {
+  margin-right: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.segment {
+  height: 28px;
+  padding: 0 var(--space-8);
+  border: var(--stroke-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.segment[aria-checked='true'],
+.segment[aria-pressed='true'] {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,127 @@
+/* A side sheet (SidePanel.tsx): a panel that slides in from the right over the page,
+   under a soft scrim. On a phone a strip of the page stays in view beside it, to
+   press on to go back, unless the screen is too narrow to spare it. */
+.side-panel {
+  --side-panel-width: min(360px, calc(100vw - var(--space-48))); /* allow-literal: the panel's width, as the menus' */
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--side-panel-width);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface-page);
+  box-shadow: calc(-1 * var(--stroke-default)) 0 0 var(--color-border-subtle), calc(-1 * var(--space-16)) 0 var(--space-48) rgb(0 0 0 / 10%); /* allow-literal: the sheet's edge on the page */
+  color: var(--color-text-primary);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    transform var(--motion-duration-slow) var(--motion-easing-exit),
+    visibility 0s var(--motion-duration-slow);
+}
+
+@media (max-width: 359px) {
+  .side-panel { --side-panel-width: 100vw; } /* allow-literal: the whole screen on the smallest phones */
+}
+
+.side-panel[data-open] {
+  visibility: visible;
+  transform: none;
+  transition: transform var(--motion-duration-slow) var(--motion-easing-enter), visibility 0s;
+}
+
+/* It comes onto the page as it opens (usePresence), so it slides in from there. */
+@starting-style {
+  .side-panel[data-open] { transform: translateX(100%); }
+}
+
+/* Out of the page once it has closed, so nothing inside shows through. */
+.side-panel[hidden],
+.side-panel-scrim[hidden] { display: none; }
+
+.side-panel-scrim {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: rgb(0 0 0 / 16%); /* allow-literal: the scrim over the page by day */
+  /* iOS Safari sends a tap on to the document's click listener (useSurface), which
+     closes the panel, only from something that looks clickable. */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-exit);
+}
+
+.side-panel-scrim[data-open] {
+  opacity: 1;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-enter);
+}
+
+@starting-style {
+  .side-panel-scrim[data-open] { opacity: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .side-panel-scrim { background: rgb(0 0 0 / 45%); } /* allow-literal: the scrim at night */
+}
+
+:root[data-theme='dark'] .side-panel-scrim { background: rgb(0 0 0 / 45%); } /* allow-literal: the scrim at night */
+
+/* The top row is the header's: its height, and its end padding, so Close stands
+   where the header's last button does; a divider under it. The title is in the
+   chosen typeface's heading type, so changing typeface in the menu shows here too. */
+.side-panel-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--layout-header-height);
+  padding: 0 var(--layout-header-padding-end) 0 var(--layout-gutter);
+  border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+}
+
+.side-panel .side-panel-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-display-family);
+  font-weight: inherit;
+}
+
+/* Close, its icon in line with the body's end. */
+.side-panel-bar > .icon-button {
+  margin-right: calc(var(--layout-gutter) - var(--layout-header-padding-end) - var(--space-4) - var(--stroke-default) * 2); /* allow-literal: a 28 px button's 16 px icon sits 6 in */
+}
+
+.side-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  padding: var(--space-24) var(--layout-gutter) var(--space-48);
+}
+
+/* Reduced motion: it fades in and out where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  .side-panel,
+  .side-panel[data-open] {
+    opacity: 0;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-standard),
+      visibility 0s var(--motion-duration-base);
+  }
+
+  .side-panel[data-open] {
+    opacity: 1;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility 0s;
+  }
+
+  @starting-style {
+    .side-panel[data-open] { opacity: 0; transform: none; }
+  }
+
+  .side-panel-scrim,
+  .side-panel-scrim[data-open] { transition-duration: var(--motion-duration-base); }
+}

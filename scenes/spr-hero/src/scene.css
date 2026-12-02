@@ -1,0 +1,47 @@
+/* SimplePractice redesign: before and after. Real size, 1 world pixel = 1 UI
+   pixel. The old calendar is Patrick's screenshot; the new one is coded. */
+
+.spr-hero *, .spr-hero *::before, .spr-hero *::after { box-sizing: border-box; }
+.sph-world { position: relative; width: 100%; height: 100%; }
+.sph-app { position: relative; width: 1440px; height: 900px; overflow: hidden; }
+/* The window takes the card outline every hero has, from look.css, in place of
+   its own 1 px hairline. At the camera's 40%, that hairline drew thinner than
+   the other heroes' outlines. */
+.spr-hero .kit-window { box-shadow: var(--demo-outline), var(--demo-window-drop); }
+.sph-app > .spr-app { isolation: isolate; }
+.sph-old { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #fff; }
+.sph-old img { display: block; width: 1440px; height: auto; }
+/* The screenshot's window ran 969 tall, so the 900 crop loses its help
+   button, pinned 24 px from the corner. This is that button's own pixels,
+   cut from the screenshot at 1376, 904, back in the cropped corner. */
+.sph-old-help { position: absolute; right: 24px; bottom: 24px; width: 40px; height: 40px; border-radius: 50%; background-size: 1440px auto; background-position: -1376px -904px; }
+/* In dark the coded calendar draws its own surface. */
+.spr-hero[data-theme='dark'] .sph-old { background: none; }
+
+/* The compare slider: demo chrome, not product UI, so it stays neutral. The
+   line is a mid gray on the light calendars and a light gray on the dark
+   ones: clear against both screens without drawing the eye the way black or
+   white did. The handle is white, a raised gray in dark. */
+.sph-line { position: absolute; z-index: 2; left: 0; top: 0; width: 2px; height: 900px; background: #8a9191; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 8%), 0 0 12px rgb(0 0 0 / 14%); }
+.sph-handle {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 10%), 0 8px 20px rgb(0 0 0 / 16%);
+  color: #3a4040;
+}
+.sph-handle svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* In dark the line is a light gray, and a white handle would glare, so it
+   takes a raised gray, like the dark UI around it. */
+.spr-hero[data-theme='dark'] .sph-line { background: #b4b8ba; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 40%), 0 0 12px rgb(0 0 0 / 40%); }
+.spr-hero[data-theme='dark'] .sph-handle {
+  background: #3a3d3f;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%), 0 2px 4px rgb(0 0 0 / 30%), 0 8px 20px rgb(0 0 0 / 40%);
+  color: #d5d8da;
+}

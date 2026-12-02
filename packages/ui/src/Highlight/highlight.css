@@ -1,0 +1,10 @@
+.highlight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.highlight-title {
+  margin: 0;
+  color: var(--color-text-primary);
+}

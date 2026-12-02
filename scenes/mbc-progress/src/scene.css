@@ -1,0 +1,7 @@
+/* MBC progress scene. Everything is real size: 1 world pixel = 1 UI pixel.
+   The window comes from @portfolio/demo-kit and SimplePractice's UI from
+   @portfolio/ui-simplepractice; this file only places them. */
+
+.mbc-progress *, .mbc-progress *::before, .mbc-progress *::after { box-sizing: border-box; }
+.mbc-world { position: relative; width: 100%; height: 100%; }
+.mbc-spot { position: absolute; width: 8px; height: 8px; }

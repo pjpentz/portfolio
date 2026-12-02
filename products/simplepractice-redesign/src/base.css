@@ -1,0 +1,74 @@
+/* The redesign's type styles and shared controls. Type is Figma's Inter text
+   styles; the product keeps its own 4/8/12/16 spacing as drawn. */
+
+.spr-app, .spr-app *, .spr-app *::before, .spr-app *::after { box-sizing: border-box; }
+
+.spr-app {
+  --spr-font: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --spr-type-heading-xl: 500 20px/24px var(--spr-font);
+  --spr-type-heading-l: 500 16px/24px var(--spr-font);
+  --spr-type-heading-m: 500 14px/20px var(--spr-font);
+  --spr-type-heading-s: 500 12px/16px var(--spr-font);
+  --spr-type-body-base: 400 14px/20px var(--spr-font);
+  --spr-type-body-s: 400 12px/16px var(--spr-font);
+  --spr-type-body-s-strong: 500 12px/16px var(--spr-font);
+  --spr-type-body-xs-strong: 500 10px/12px var(--spr-font);
+
+  position: relative;
+  /* Each app is its own stack, so two apps crossfading never interleave:
+     the sidebar's z-index would otherwise paint over the app above it. */
+  isolation: isolate;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  /* The rail's color fills the frame, so the sidebar's rounded corner reads
+     as a panel tucked into the rail. */
+  background: var(--rail-bg);
+  color: var(--spr-text);
+  font: var(--spr-type-body-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A page fills the area right of the sidebar. */
+.spr-page { position: absolute; left: 296px; top: 0; width: 1144px; height: 900px; background: var(--spr-surface); }
+
+/* ---------- Controls ---------- */
+
+.spr-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--spr-control);
+  color: var(--spr-text-body);
+  font: var(--spr-type-heading-m);
+  white-space: nowrap;
+}
+.spr-button-quiet { background: var(--spr-control-quiet); }
+.spr-button-primary { background: var(--spr-accent); color: var(--spr-on-accent); }
+
+.spr-icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--spr-control);
+  color: var(--spr-text-body);
+}
+
+.spr-segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--spr-track);
+  font: var(--spr-type-heading-m);
+}
+.spr-segmented > span { padding: 4px 12px; border-radius: 6px; color: var(--spr-text-muted); }
+.spr-segmented > .is-selected { background: var(--spr-track-selected); color: var(--spr-text); }
+
+/* A page drawn as a layer over another while sections change. */
+.spr-page-layer { position: absolute; inset: 0; pointer-events: none; }

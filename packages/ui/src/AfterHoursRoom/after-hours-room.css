@@ -1,0 +1,402 @@
+/* After hours: a dark room below the footer, in both themes. Three line-drawn
+   objects sit on short shelf lines. Hover or keyboard focus lifts an object,
+   lights its accent. Each hover also plays
+   the next of the object's three small scenes (data-turn on its drawing):
+   - the archive box's folders rise and a cobweb spreads with a spider on it, a
+     different web each time;
+   - the slot machine pulls its lever, spins its reels and pays out a coin; or
+     flickers its sign on like neon; or pulls and pays out three coins;
+   - the camera's aperture closes; or a glint crosses its lens; or its focus
+     ring turns.
+   On a room's own page, that room is selected: its shelf and accent stay lit.
+   Touch shows them at rest. Reduced motion keeps the color and shading and
+   drops the movement. */
+
+/* Marks where the page above the room ends; the room watches it to know when it shows. */
+.after-hours-edge { display: block; height: 0; }
+
+/* The room's accents and timing. */
+.after-hours {
+  --room-amber: #e8b04f; /* allow-literal: the Archive's accent, the room's own palette */
+  --room-pink: #ff5c7a; /* allow-literal: the Slop machine's accent, the room's own palette */
+  --room-teal: #4cc9c0; /* allow-literal: the camera's accent, the room's own palette */
+  --room-red: #f2555a; /* allow-literal: the spiders, the room's own palette */
+  --room-ease: var(--motion-easing-enter);
+  --room-time: var(--motion-duration-slow);
+}
+
+.after-hours {
+  --room-page: var(--gray-900);
+  /* The soft light at the top of the room, like a lamp above the shelves:
+     gray/700 at --room-light over the room. At night, where the room sits deeper
+     (site.css), the lamp is dimmer, since against the deeper room it would stand
+     out. 40% keeps the lamp soft without blurring the lines it carries (below). */
+  --room-light: 40%;
+  --room-glow: color-mix(in srgb, var(--gray-700) var(--room-light), var(--room-page));
+  --room-ink: var(--gray-100);
+  --room-fill: var(--gray-800);
+  --room-shelf: var(--gray-700);
+  --room-muted: var(--gray-500);
+  --room-silk: var(--gray-400);
+  color-scheme: dark;
+  padding: var(--space-96) var(--layout-gutter) var(--space-128);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, var(--room-glow), transparent 75%),
+    var(--room-page);
+  color: var(--room-ink);
+}
+
+/* The lamp's light carries faint horizontal lines, a line every 6 px, lit only
+   where the light falls (Patrick, November 25, 2026). Under a mouse or pen a soft
+   light follows, and a little more of the lines show around it (RoomLight.tsx moves
+   both by transform and fades them by opacity). */
+.after-hours {
+  position: relative;
+  isolation: isolate;
+}
+
+.after-hours::before,
+.after-hours-reveal-lines {
+  background: repeating-linear-gradient(180deg, var(--gray-100) 0 1px, transparent 1px 6px); /* allow-literal: a line every 6 px */
+}
+
+.after-hours::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.07; /* allow-literal: the lines, faint */
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 50% 0%, var(--gray-900), transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 80% at 50% 0%, var(--gray-900), transparent 75%);
+}
+
+/* Both layers sit in a room-sized box that clips them, so they never reach past the
+   room's edges and grow the page. */
+.after-hours-light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.after-hours-spot,
+.after-hours-reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* A pool of light 240 px across its radius, its top left placed by RoomLight. */
+.after-hours-spot {
+  width: calc(var(--space-128) * 3.75); /* allow-literal: 480 px, the pool's diameter */
+  height: calc(var(--space-128) * 3.75); /* allow-literal: 480 px, the pool's diameter */
+  background: radial-gradient(circle 240px at center, color-mix(in srgb, var(--gray-400) 24%, transparent), transparent 70%); /* allow-literal: the pointer's pool of light */
+}
+
+/* A window 200 px across its radius, fading out to its edge, holding the lines. */
+.after-hours-reveal {
+  overflow: hidden;
+  width: calc(var(--space-128) * 3.125); /* allow-literal: 400 px, the window's diameter */
+  height: calc(var(--space-128) * 3.125); /* allow-literal: 400 px, the window's diameter */
+  -webkit-mask-image: radial-gradient(circle 200px at center, var(--gray-900), transparent); /* allow-literal: the window fading to nothing 200 px out */
+  mask-image: radial-gradient(circle 200px at center, var(--gray-900), transparent); /* allow-literal: the window fading to nothing 200 px out */
+}
+
+.after-hours-reveal-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--space-8));
+  opacity: 0.07; /* allow-literal: the lines, faint, as the room's */
+}
+
+.after-hours-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-64);
+  max-width: var(--layout-width-wide);
+  margin: 0 auto;
+}
+
+/* Over the lines, the title keeps a soft patch of the room's own dark around its
+   letters, so it reads first without a visible box. */
+.after-hours-title {
+  margin: 0;
+  color: var(--gray-400);
+  font-weight: inherit;
+  text-shadow: 0 0 var(--space-4) var(--room-page), 0 0 var(--space-12) var(--room-page), 0 0 var(--space-24) var(--room-page); /* allow-literal: a soft patch of the room behind the title, in the room's own colour */
+}
+
+.after-hours-rooms {
+  --rooms: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--rooms), minmax(0, 208px));
+  justify-content: center;
+  gap: var(--space-64);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.after-hours-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-12);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.after-hours-room[data-room='archive'] { --accent: var(--room-amber); }
+.after-hours-room[data-room='side-projects'] { --accent: var(--room-pink); }
+.after-hours-room[data-room='photos'] { --accent: var(--room-teal); }
+
+.after-hours-room:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+/* The shelf: a line under each object, a little shorter than its column so the
+   three read as three shelves rather than one broken divider (176px of 208 on a
+   wide screen). The drawing stays centred on it. */
+.after-hours-shelf {
+  display: flex;
+  justify-content: center;
+  width: calc(100% - 2 * var(--space-16));
+  margin-bottom: var(--space-16);
+  border-bottom: var(--stroke-default) solid var(--room-shelf);
+}
+
+.after-hours-name { color: var(--room-ink); }
+.after-hours-meta { color: var(--room-muted); }
+
+/* The drawings. */
+.room-art {
+  display: block;
+  /* The drawing keeps its size, whatever its shelf's width. */
+  flex: none;
+  max-width: none;
+  width: 160px;
+  height: 180px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-body,
+.room-folder,
+.room-folder path,
+.room-knob,
+.room-lens,
+.room-tray { fill: var(--room-fill); }
+.room-window { fill: var(--room-ink); stroke: none; }
+.room-window-rule,
+.room-reels { stroke: var(--room-page); }
+/* Colors switch at once; only transform and opacity move. */
+.room-accent { stroke: none; fill: var(--room-fill); }
+.room-lamp { fill: var(--room-fill); }
+
+.room-sign {
+  fill: var(--room-muted);
+  stroke: none;
+  font-family: var(--font-mono-family);
+  font-size: 11px; /* allow-literal: the sign's lettering, in the drawing's own units */
+  font-weight: var(--font-mono-style);
+  letter-spacing: 0.25em; /* allow-literal: a marquee's wide lettering */
+}
+
+.room-neon { fill: var(--accent); opacity: 0; }
+
+.room-coin {
+  fill: var(--room-amber);
+  stroke: none;
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-16)));
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-exit),
+    transform var(--motion-duration-fast) var(--motion-easing-exit);
+}
+
+/* The camera's glint: a soft band of the room's light, crossing the glass. */
+.room-glint { fill: var(--room-ink); stroke: none; opacity: 0; }
+
+/* The cobwebs: fine silk with a little dew, and a spider. */
+.room-silk {
+  stroke: var(--room-silk);
+  stroke-width: 0.6;
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-exit),
+    transform var(--motion-duration-base) var(--motion-easing-exit);
+}
+
+.room-dew { fill: var(--room-amber); stroke: none; }
+.room-thread { stroke: var(--room-muted); stroke-width: 0.6; }
+.room-spider-legs { stroke: var(--room-red); stroke-width: 0.6; }
+.room-spider-body { fill: var(--room-red); stroke: none; }
+.room-spider-eye { fill: var(--gray-0); stroke: none; }
+
+.room-spider {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-12)));
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-easing-exit),
+    transform var(--motion-duration-fast) var(--motion-easing-exit);
+}
+
+.room-lift,
+.room-folder,
+.room-arm,
+.room-knob,
+.room-aperture,
+.room-focus { transition: transform var(--room-time) var(--room-ease); }
+.room-arm { transform-box: fill-box; transform-origin: 50% 100%; }
+.room-aperture { transform-box: fill-box; transform-origin: 50% 50%; }
+/* The focus mark turns round the lens's centre. */
+.room-focus { transform-box: view-box; transform-origin: 80px 140px; transition-duration: var(--motion-duration-settle); }
+.room-folder.is-second { transition-delay: calc(var(--motion-duration-fast) / 3); }
+
+/* The reels rest one glyph up, and spin down a full strip on hover, each
+   landing a beat after the last. */
+.room-reel { transform: translateY(-40px); transition: transform var(--motion-duration-load) var(--motion-easing-coast); }
+.room-reel.is-second { transition-delay: var(--motion-duration-fast); }
+.room-reel.is-third { transition-delay: calc(var(--motion-duration-fast) * 2); }
+
+/* Lit: hovered, focused from the keyboard, or the room you're in. */
+.after-hours-room[aria-current='page'] .after-hours-shelf { border-color: var(--accent); }
+.after-hours-room[aria-current='page'] .after-hours-meta { color: var(--accent); }
+.after-hours-room[aria-current='page'] :is(.room-accent, .room-lamp) { fill: var(--accent); }
+.after-hours-room[aria-current='page'] .room-sign { fill: var(--accent); }
+
+@media (hover: hover) {
+  .after-hours-room:hover .after-hours-shelf { border-color: var(--accent); }
+  .after-hours-room:hover .room-lift { transform: translateY(-4px); }
+  .after-hours-room:hover :is(.room-accent, .room-lamp) { fill: var(--accent); }
+  .after-hours-room:hover .room-sign { fill: var(--accent); }
+  .after-hours-room:hover .room-folder { transform: translateY(-6px); }
+
+  /* Slot machine, scenes 1 and 3: the lever goes down, the lamp blinks twice and
+     the reels spin. */
+  .after-hours-room:hover .room-art:not([data-turn='1']) .room-knob { transform: translateY(30px); }
+  .after-hours-room:hover .room-art:not([data-turn='1']) .room-arm { transform: scaleY(0.45); }
+  .after-hours-room:hover .room-art:not([data-turn='1']) .room-reel { transform: translateY(-80px); }
+  .after-hours-room:hover .room-art:not([data-turn='1']) .room-lamp { animation: room-blink var(--motion-duration-slow) steps(2, jump-none) 2; } /* allow-literal: a lamp blinks in steps, it doesn't ease */
+
+  /* Once the last reel lands, a coin drops into the tray; the jackpot drops two
+     more, a beat apart. */
+  .after-hours-room:hover .room-art[data-turn='0'] .room-coin:not(.is-second, .is-third),
+  .after-hours-room:hover .room-art[data-turn='2'] .room-coin {
+    --drop: calc(var(--motion-duration-load) + var(--motion-duration-fast) * 2);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-fast) var(--motion-easing-enter) var(--drop),
+      transform var(--motion-duration-base) var(--motion-easing-exit) var(--drop);
+  }
+  .after-hours-room:hover .room-art[data-turn='2'] .room-coin.is-second { --drop: calc(var(--motion-duration-load) + var(--motion-duration-fast) * 3); }
+  .after-hours-room:hover .room-art[data-turn='2'] .room-coin.is-third { --drop: calc(var(--motion-duration-load) + var(--motion-duration-fast) * 4); }
+
+  /* Slot machine, scene 2: the sign goes dark, then flickers on like neon. */
+  .after-hours-room:hover .room-art[data-turn='1'] .room-sign:not(.room-neon) { fill: var(--room-muted); }
+  .after-hours-room:hover .room-art[data-turn='1'] .room-neon {
+    opacity: 1;
+    animation: room-neon var(--motion-duration-settle) steps(1, end) var(--motion-duration-fast) backwards; /* allow-literal: neon catches in steps, it doesn't ease */
+  }
+
+  /* Camera: the aperture closes; or a glint crosses the lens; or the focus ring turns. */
+  .after-hours-room:hover .room-art[data-turn='0'] .room-aperture { transform: scale(0.55); }
+  .after-hours-room:hover .room-art[data-turn='1'] .room-glint { animation: room-glint var(--motion-duration-settle) var(--motion-easing-standard) var(--motion-duration-fast) both; }
+  .after-hours-room:hover .room-art[data-turn='2'] .room-focus { transform: rotate(80deg); }
+
+  /* The web spreads from its corner, then the spider drops in on its thread and
+     settles with a little bounce, and bobs while you stay. */
+  .after-hours-room:hover .room-silk {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-slow) var(--motion-easing-enter),
+      transform var(--motion-duration-settle) var(--motion-easing-enter);
+  }
+
+  .after-hours-room:hover .room-spider {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-fast) var(--motion-easing-enter) var(--motion-duration-slow),
+      transform var(--motion-duration-settle) cubic-bezier(0.3, 1.5, 0.5, 1) var(--motion-duration-slow); /* allow-literal: the spider's bounce on its thread */
+    animation: room-bob calc(var(--motion-duration-load) * 2.4) ease-in-out calc(var(--motion-duration-load) * 1.2) infinite; /* allow-literal: a slow sway, like breath */
+  }
+}
+
+.after-hours-room:focus-visible .after-hours-shelf { border-color: var(--accent); }
+.after-hours-room:focus-visible .room-lift { transform: translateY(-4px); }
+.after-hours-room:focus-visible :is(.room-accent, .room-lamp) { fill: var(--accent); }
+.after-hours-room:focus-visible .room-sign { fill: var(--accent); }
+.after-hours-room:focus-visible :is(.room-silk, .room-spider) { opacity: 1; transform: none; }
+
+@keyframes room-blink {
+  50% { opacity: 0.3; }
+}
+
+@keyframes room-neon {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  32% { opacity: 0.2; }
+  48% { opacity: 1; }
+  58% { opacity: 0.4; }
+  72% { opacity: 1; }
+}
+
+@keyframes room-glint {
+  from { opacity: 0; transform: translateX(-30px); }
+  30%, 70% { opacity: 0.35; }
+  to { opacity: 0; transform: translateX(60px); }
+}
+
+@keyframes room-bob {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(var(--space-2)); }
+}
+
+/* Narrower than 768px the drawings are smaller: still three in a row on a
+   tablet, and one column on a phone, so their names never wrap (Patrick,
+   October 30, 2026). */
+@media (max-width: 767px) {
+  .after-hours-rooms { gap: var(--space-48); }
+  .room-art { width: 128px; height: 144px; stroke-width: 2; }
+}
+
+@media (max-width: 639px) {
+  .after-hours-rooms {
+    grid-template-columns: minmax(0, 208px);
+    gap: var(--space-32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-lift,
+  .room-folder,
+  .room-arm,
+  .room-knob,
+  .room-aperture,
+  .room-focus,
+  .room-reel,
+  .room-coin,
+  .room-neon,
+  .room-glint,
+  .room-silk,
+  .room-spider { transition: none !important; transform: none !important; animation: none !important; }
+  .room-reel { transform: translateY(-40px) !important; }
+  .room-lamp { animation: none !important; }
+}

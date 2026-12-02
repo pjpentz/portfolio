@@ -1,0 +1,15 @@
+/* SimplePractice redesign: the brand coming into the product. Real size.
+   The colored fields and the butterfly are the brand as its marketing shows
+   it; the apps on them are @portfolio/ui-simplepractice-redesign. */
+
+.spr-branding *, .spr-branding *::before, .spr-branding *::after { box-sizing: border-box; }
+.spb-world { position: relative; width: 100%; height: 100%; }
+.spb-collage { position: absolute; }
+/* The rebrand's rounded fields. The sky one becomes the window once the app fills it. */
+.spb-field { position: absolute; overflow: hidden; }
+.spb-app { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: hidden; transform-origin: 0 0; box-shadow: 0 24px 64px -16px rgb(0 0 0 / 24%); }
+.spb-field.is-window > .spb-app { box-shadow: none; }
+.spb-reset { position: absolute; inset: 0; }
+.spb-mark { position: absolute; z-index: 1; display: block; }
+.spb-mark svg { display: block; width: 100%; height: auto; }
+.spb-spot { position: absolute; width: 8px; height: 8px; }

@@ -1,0 +1,143 @@
+/* Music (MusicControl.tsx): one button, and the sun it holds while music plays
+   (MusicSun.tsx) under a thin frost. */
+
+.music-control {
+  --music-frame-border: var(--color-border-subtle);
+  /* The frost is the page's colour over the sun, thicker at the top, where the pause sits. */
+  --music-frost-top: 38%;
+  --music-frost-bottom: 0%;
+  position: relative;
+  display: inline-flex;
+}
+
+/* In the rail and the header, an icon button with no outline at rest. */
+.music-control[data-place='rail'] { --music-frame-border: transparent; }
+
+/* The sun, under the frame and reaching 24 px past it for the glow on its edge.
+   Never in the way of a click. */
+.music-field {
+  position: absolute;
+  z-index: 0;
+  inset: calc(-1 * var(--space-24));
+  pointer-events: none;
+}
+
+.music-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The frame under the button: a clip in its shape, a pane inside, the frost over the
+   sun and the outline over both. In the hero, hovering it at rest firms the line, as
+   on any outline button. While music plays, the line the sun draws on the edge stands
+   in for the frame's own. */
+.music-control[data-place='hero']:not([data-lit]):has(> .music-toggle[data-state='hover']) { --music-frame-border: var(--color-border-strong); }
+
+@media (hover: hover) {
+  .music-control[data-place='hero']:not([data-lit], [data-settling]):has(> .music-toggle:hover) { --music-frame-border: var(--color-border-strong); }
+}
+
+.music-control[data-lit] { --music-frame-border: transparent; }
+
+/* A button whose sun is away (lifting out of the hero's, or not yet set into the
+   rail's) or left dark while the rail has it (DisplayRail's useHandoff): the outline
+   and the pause stay, the light goes. The polished trip fades it out and back in
+   (data-sun-fade). */
+.music-control[data-lit]:is([data-sun-away], [data-sun-dark]) { --music-frame-border: var(--color-border-subtle); }
+.music-control:is([data-sun-away], [data-sun-dark]) > .music-field { opacity: 0; }
+.music-control[data-sun-fade] > .music-field { transition: opacity var(--motion-duration-base) var(--motion-easing-standard); }
+
+.music-frame {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-12);
+  pointer-events: none;
+}
+
+.music-control[data-place='rail'] > .music-frame { border-radius: var(--radius-8); }
+
+.music-pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.music-pane::before,
+.music-pane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* The frost, over the sun. */
+.music-pane::after { z-index: 1; }
+
+.music-control[data-lit] .music-pane::after {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-surface-page) var(--music-frost-top), transparent), color-mix(in oklab, var(--color-surface-page) var(--music-frost-bottom), transparent));
+}
+
+/* The outline, over both. */
+.music-pane::before {
+  z-index: 2;
+  border: var(--stroke-default) solid var(--music-frame-border);
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* The button, plain on the frame, its hover fill inside a clear 1 px border so the
+   frame's line stays whole. */
+.music-control > .music-toggle {
+  --pressable-border: transparent;
+  --pressable-border-hover: transparent;
+  --pressable-border-active: transparent;
+  position: relative;
+  z-index: 2;
+  background-clip: padding-box;
+}
+
+/* Over the sun, a hover lays nothing over it: the sun swells a little under the
+   pointer instead, so the colours never go muddy. A press still darkens a touch, so
+   it's felt. */
+.music-control[data-lit] > .music-toggle[data-state='hover'] { background-color: transparent; }
+.music-control[data-lit] > .music-toggle:active { background-color: color-mix(in oklab, var(--gray-900) 8%, transparent); }
+
+/* Paused with a click, the pointer is still on the button: its hover waits while the
+   sun goes down (data-settling, MusicControl's useSunDown), then comes in as usual. */
+@media (hover: hover) {
+  .music-control:is([data-lit], [data-settling]) > .music-toggle:hover:not(:active) { background-color: transparent; }
+}
+
+/* The music's colours, each theme's own: its accent, which the sun takes where no
+   project sets one, and the four grays the palms behind the home hero are drawn in
+   (HeroPalms). */
+:root,
+[data-theme='light'] {
+  --music-accent: oklch(0.66 0.21 38); /* allow-literal: the music's orange by day */
+  --music-gray-1: oklch(0.58 0 0); /* allow-literal: the palms' gray 1 by day */
+  --music-gray-2: oklch(0.50 0 0); /* allow-literal: the palms' gray 2 by day */
+  --music-gray-3: oklch(0.64 0 0); /* allow-literal: the palms' gray 3 by day */
+  --music-gray-4: oklch(0.54 0 0); /* allow-literal: the palms' gray 4 by day */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --music-accent: oklch(0.76 0.17 46); /* allow-literal: the music's orange at night */
+    --music-gray-1: oklch(0.72 0 0); /* allow-literal: the palms' gray 1 at night */
+    --music-gray-2: oklch(0.64 0 0); /* allow-literal: the palms' gray 2 at night */
+    --music-gray-3: oklch(0.80 0 0); /* allow-literal: the palms' gray 3 at night */
+    --music-gray-4: oklch(0.68 0 0); /* allow-literal: the palms' gray 4 at night */
+  }
+}
+
+[data-theme='dark'] {
+  --music-accent: oklch(0.76 0.17 46); /* allow-literal: the music's orange at night */
+  --music-gray-1: oklch(0.72 0 0); /* allow-literal: the palms' gray 1 at night */
+  --music-gray-2: oklch(0.64 0 0); /* allow-literal: the palms' gray 2 at night */
+  --music-gray-3: oklch(0.80 0 0); /* allow-literal: the palms' gray 3 at night */
+  --music-gray-4: oklch(0.68 0 0); /* allow-literal: the palms' gray 4 at night */
+}

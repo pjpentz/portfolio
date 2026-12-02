@@ -1,0 +1,122 @@
+/* Saywave's theme variables, copied from src/renderer/index.css at d6715d7.
+   The app keys dark mode to html.dark; here the demo stage's data-theme picks
+   the set, and everything is scoped to the .sw wrapper (SaywaveOverlay).
+   Values are space-separated RGB channels, read as rgb(var(--x) / alpha). */
+
+.sw {
+  /* Primitive Colors: Light */
+  --color-light-100: 255 255 255;
+  --color-light-200: 250 250 250;
+  --color-light-300: 245 245 245;
+  --color-light-400: 235 235 235;
+  --color-light-500: 230 230 230;
+  --color-light-600: 229 229 229;
+  --color-light-700: 209 209 209;
+  /* Primitive Colors: Mid */
+  --color-mid-100: 153 153 153;
+  --color-mid-200: 133 133 133;
+  --color-mid-300: 117 117 117;
+  --color-mid-400: 94 94 94;
+  --color-mid-500: 66 66 66;
+  /* Primitive Colors: Dark */
+  --color-dark-100: 54 54 54;
+  --color-dark-200: 48 48 48;
+  --color-dark-300: 41 41 41;
+  --color-dark-400: 28 28 28;
+  --color-dark-500: 23 23 23;
+  --color-dark-600: 18 18 18;
+
+  /* Text/Icon - Light Mode */
+  --color-text-icon-5: var(--color-dark-400);
+  --color-text-icon-4: var(--color-mid-500);
+  --color-text-icon-3: var(--color-mid-300);
+  --color-text-icon-2: var(--color-mid-100);
+  --color-text-icon-1: var(--color-light-600);
+
+  /* Container - Light Mode */
+  --color-container-1: var(--color-light-100);
+  --color-container-2: var(--color-light-200);
+  --color-container-3: var(--color-light-300);
+
+  /* Border - Light Mode */
+  --color-border-1: var(--color-light-400);
+  --color-border-2: var(--color-light-500);
+  --color-border-3: var(--color-light-600);
+  --color-border-4: var(--color-mid-100);
+  --color-border-5: var(--color-dark-400);
+
+  /* Primary Component - Light Mode */
+  --color-primary-1: var(--color-dark-400);
+  --color-primary-2: var(--color-dark-200);
+  --color-primary-3: var(--color-mid-500);
+  --color-primary-4: var(--color-mid-400);
+
+  /* Secondary Component - Light Mode */
+  --color-secondary-1: var(--color-light-400);
+  --color-secondary-2: var(--color-light-600);
+  --color-secondary-3: var(--color-light-700);
+  --color-secondary-4: var(--color-mid-100);
+
+  --color-status-error: 220 38 38;
+  --color-status-warning: 202 138 4;
+  --color-overlay-scrim: 0 0 0;
+
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+
+  /* Not in the app's CSS: the editor's selection is the OS highlight. macOS's
+     default accent, in an active window. */
+  --sw-selection: 179 215 255;
+}
+
+.demo-stage[data-theme='dark'] .sw {
+  /* Text/Icon - Dark Mode */
+  --color-text-icon-5: var(--color-light-600);
+  --color-text-icon-4: var(--color-light-700);
+  --color-text-icon-3: var(--color-mid-200);
+  --color-text-icon-2: var(--color-mid-200);
+  --color-text-icon-1: var(--color-dark-400);
+
+  /* Container - Dark Mode */
+  --color-container-1: var(--color-dark-400);
+  --color-container-2: var(--color-dark-500);
+  --color-container-3: var(--color-dark-600);
+
+  /* Border - Dark Mode */
+  --color-border-1: var(--color-dark-300);
+  --color-border-2: var(--color-dark-300);
+  --color-border-3: var(--color-dark-200);
+  --color-border-4: var(--color-mid-500);
+  --color-border-5: var(--color-light-600);
+
+  /* Primary Component - Dark Mode */
+  --color-primary-1: var(--color-light-200);
+  --color-primary-2: var(--color-light-700);
+  --color-primary-3: var(--color-mid-100);
+  --color-primary-4: var(--color-mid-100);
+
+  /* Secondary Component - Dark Mode */
+  --color-secondary-1: var(--color-dark-200);
+  --color-secondary-2: var(--color-dark-300);
+  --color-secondary-3: var(--color-mid-400);
+  --color-secondary-4: var(--color-mid-200);
+
+  --color-status-error: 248 113 113;
+  --color-status-warning: 253 230 138;
+
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+
+  --sw-selection: 63 99 139;
+}
+
+/* Overlay-only corrections from the transcriber redesign tokens. */
+.sw .overlay-root {
+  --color-overlay-review-button: var(--color-light-500);
+  --color-secondary-1: 240 240 240;
+  --color-border-2: 235 235 235;
+}
+
+.demo-stage[data-theme='dark'] .sw .overlay-root {
+  --color-overlay-review-button: var(--color-dark-100);
+  --color-secondary-1: 48 48 48;
+  --color-border-2: 41 41 41;
+}

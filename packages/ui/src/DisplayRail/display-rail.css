@@ -1,0 +1,150 @@
+/* The display rail: Theme, Typeface and Music stacked in the bottom left corner,
+   from 1024 px, the design system's desktop breakpoint; narrower, the header's menu
+   holds them. 16 px in, so it clears a case study's media at 1024 too. The frosted
+   backing matches the header's, so the icons stay legible over the work; over the
+   page itself it disappears into it. */
+.display-rail {
+  position: fixed;
+  bottom: var(--space-16);
+  left: var(--space-16);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  /* 8 apart, not 4: Music shows an outline while it plays, and 4 read as cramped
+     (Patrick, October 21, 2026). */
+  gap: var(--space-8);
+  padding: var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-page);
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-enter),
+    transform var(--motion-duration-base) var(--motion-easing-enter),
+    visibility 0s;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .display-rail {
+    background: color-mix(in srgb, var(--color-surface-page) 84%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); /* allow-literal: the frosted header's blur */
+    backdrop-filter: blur(16px) saturate(1.4); /* allow-literal: the frosted header's blur */
+  }
+}
+
+/* Over the After hours room at night the backing goes, so the rail disappears into
+   the room, which sits deeper than the page then (site.css). By day the room and
+   the backing are both gray/900, so it already does (Patrick, December 1, 2026). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .display-rail[data-over-room] {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+:root[data-theme='dark'] .display-rail[data-over-room] {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Buttons of 40 px, their icons the usual 16, with the hero controls' corners. */
+.display-rail { border-radius: var(--radius-16); }
+
+.display-rail .icon-button {
+  width: calc(var(--space-32) + var(--space-8));
+  height: calc(var(--space-32) + var(--space-8));
+  border-radius: var(--radius-12);
+}
+
+.display-rail .music-frame { border-radius: var(--radius-12); }
+
+/* On touch screens each button's target grows to 44px (touch-target.css), so the
+   stack spreads to keep the targets apart. */
+@media (pointer: coarse) {
+  .display-rail { gap: var(--space-16); }
+}
+
+@media (max-width: 1023px) {
+  .display-rail { display: none; }
+}
+
+/* Away while the home hero's controls are on screen. */
+.display-rail[data-away] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--space-8)));
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-exit),
+    transform var(--motion-duration-base) var(--motion-easing-exit),
+    visibility 0s var(--motion-duration-base);
+}
+
+/* Where it would sit over the content (anything narrower than the widest hero and
+   its margins), it waits at the top of the page, so it never covers the opening,
+   and comes in as soon as the visitor scrolls down. It stays focusable, and
+   keyboard focus brings it back. */
+@media (max-width: 1199px) {
+  .display-rail[data-top]:not(:focus-within) {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(var(--space-8));
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-exit),
+      transform var(--motion-duration-base) var(--motion-easing-exit);
+  }
+}
+
+/* Reduced motion: it fades, it never slides. The top-of-page selector is repeated
+   so this wins over it. */
+@media (prefers-reduced-motion: reduce) {
+  .display-rail,
+  .display-rail[data-away] {
+    transform: none;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility 0s;
+  }
+
+  .display-rail[data-top]:not(:focus-within) {
+    transform: none;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+  }
+}
+
+/* The sun's handoff (useHandoff.ts): while the sun travels into the corner the rail
+   waits unseen, then takes over at once where it lands, with no fade between them.
+   The sun travels in a layer over the page and under the header, as the rail sits. */
+.display-rail[data-handoff] {
+  opacity: 0;
+  transition: none;
+}
+
+.display-rail[data-landed] { transition: none; }
+
+.rail-handoff {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Below a horizon nothing shows, as in the button: a box from well above it down to
+   the horizon, laid inside the button between its light and its pause while the sun
+   rises out and sets in. */
+.rail-handoff-horizon {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rail-handoff-disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+}
+
+@media print {
+  .rail-handoff { display: none; }
+}

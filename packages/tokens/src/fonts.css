@@ -1,0 +1,33 @@
+/* Web fonts for the Figma families. The token font stacks name each Figma
+   family first, then the web font below (FALLBACKS in tools/tokens.ts).
+
+   Functional: Inter, Inter Display for display and headings, JetBrains Mono.
+   Technical: JetBrains Mono headings, Inter.
+   Editorial: Geist Serif headings, Geist, Geist Mono.
+
+   Variable files cover every weight the text styles use. Inter Display and
+   Geist Serif have no Fontsource package, so their one Regular file each sits in
+   fonts/ with its license (SIL Open Font License): Inter Display's Latin
+   subset from inter-ui 4.1.1, and Geist Serif from Vercel's geist 1.9.2,
+   whose npm package needs Next.js. Characters outside Inter Display's subset
+   fall back to Inter. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@font-face {
+  font-family: 'InterDisplay';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/inter-display/InterDisplay-Regular.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/geist-serif/GeistSerif-Regular.woff2) format('woff2');
+}

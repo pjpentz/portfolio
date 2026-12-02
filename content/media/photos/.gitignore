@@ -1,0 +1,3 @@
+# Full-size originals from the phone (HEIC, with location data). Keep them local.
+# The site uses the resized JPEGs beside this file, which have all metadata removed.
+originals/

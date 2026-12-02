@@ -1,0 +1,98 @@
+/* App frame and home page. Styled with portfolio tokens. */
+
+.shell {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body-family);
+  color-scheme: light;
+}
+.shell[data-theme='dark'] { color-scheme: dark; }
+.shell :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+.shell-nav {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-16) var(--space-12);
+  /* Links use label/sm, the system's style for links. Gray like the page
+     around the cards, with a hairline to anchor it. */
+  border-right: var(--stroke-default) solid var(--color-border-subtle);
+  background: var(--color-surface-card);
+}
+.shell-nav ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.shell-nav a {
+  display: block;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-8);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+.shell-nav a:hover { color: var(--color-text-primary); }
+.shell-nav a:not(.shell-brand)[aria-current='page'] { background: var(--color-surface-page); color: var(--color-text-primary); }
+.shell-nav .shell-brand { margin-bottom: var(--space-4); color: var(--color-text-primary); }
+.shell-nav .shell-brand span { color: var(--color-text-muted); }
+.shell-group { display: grid; gap: var(--space-2); }
+.shell-nav .shell-group-title { color: var(--color-text-muted); }
+/* The design system section in view. */
+.shell-nav a[aria-current='location'] { background: var(--color-surface-page); color: var(--color-text-primary); }
+/* The current section's title just darkens; the highlight is for the item you're on. */
+.shell-nav a.shell-group-title[aria-current='page'] { background: none; color: var(--color-text-primary); }
+
+.shell-foot { display: grid; gap: var(--space-12); margin-top: auto; }
+.shell-foot > a { color: var(--color-text-muted); }
+.shell-page { min-width: 0; }
+
+/* Phones and narrow windows: the navigation becomes a bar above the page. */
+@media (max-width: 767px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell-nav {
+    position: static;
+    height: auto;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-8);
+    padding: var(--space-8) var(--layout-gutter);
+    border-right: 0;
+    border-bottom: var(--stroke-default) solid var(--color-border-subtle);
+  }
+  .shell-nav .shell-brand { margin: 0 var(--space-8) 0 0; }
+  .shell-group ul, .shell-foot > a { display: none; }
+  .shell-foot { margin: 0 0 0 auto; }
+}
+
+.home {
+  display: grid;
+  gap: var(--space-48);
+  max-width: var(--layout-width-wide);
+  padding: var(--layout-page-top) var(--layout-gutter) var(--layout-page-bottom);
+}
+.home header { display: grid; gap: var(--space-8); }
+.home h1, .home p, .home dl, .home dd { margin: 0; }
+.home .type-lead { color: var(--color-text-secondary); }
+.home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--layout-card-gap); margin: 0; padding: 0; list-style: none; }
+.home-cards a {
+  display: grid;
+  gap: var(--space-8);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-24);
+  border: var(--stroke-default) solid var(--color-border-invisible);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+  color: inherit;
+  text-decoration: none;
+}
+.home-cards a:hover { border-color: var(--color-border-strong); }
+.home-cards .type-body-lg { color: var(--color-text-secondary); }
+.home-cards .type-mono-sm { margin-top: var(--space-8); color: var(--color-text-muted); }
+.home-help { display: grid; gap: var(--space-8); }
+.home-help div { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); }
+.home-help dt { min-width: 160px; color: var(--color-text-muted); }

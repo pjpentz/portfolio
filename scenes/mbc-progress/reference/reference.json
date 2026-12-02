@@ -1,0 +1,153 @@
+{
+  "source": {
+    "project": "Hand-read from docs/context/projects/mbc/mbc-videos/visualizations.mp4, a Figma prototype played at 61% in an 880 \u00d7 550 window and exported at 2\u00d7 and 10 fps. No recorder logs exist: clicks are placed from the frame where the UI changes (Figma acts on mouse up), so times are within about 0.1s and points within a few pixels. Every reveal is a hover in the prototype (tooltips over a check-in column, the legend focusing a series), so there are no clicks.",
+    "rawDuration": 9.3,
+    "recordingScale": 2,
+    "recordedArea": {
+      "width": 880,
+      "height": 550
+    }
+  },
+  "duration": 9.3,
+  "segments": [
+    {
+      "rawStart": 0,
+      "rawEnd": 9.3,
+      "editStart": 0,
+      "speed": 1
+    }
+  ],
+  "springs": {
+    "camera": {
+      "damping": 50,
+      "mass": 3,
+      "stiffness": 170
+    },
+    "cursor": {
+      "damping": 70,
+      "mass": 3,
+      "stiffness": 470
+    }
+  },
+  "zooms": [],
+  "keys": [],
+  "cursorShapes": [],
+  "clicks": [],
+  "moves": [
+    [
+      0,
+      351,
+      297
+    ],
+    [
+      0.2,
+      350,
+      285
+    ],
+    [
+      0.4,
+      352,
+      280
+    ],
+    [
+      1.2,
+      353,
+      290
+    ],
+    [
+      1.4,
+      358,
+      305
+    ],
+    [
+      1.5,
+      360,
+      308
+    ],
+    [
+      2.2,
+      370,
+      315
+    ],
+    [
+      2.3,
+      450,
+      340
+    ],
+    [
+      2.4,
+      516,
+      360
+    ],
+    [
+      2.6,
+      514,
+      385
+    ],
+    [
+      2.7,
+      513,
+      390
+    ],
+    [
+      4.4,
+      515,
+      392
+    ],
+    [
+      4.5,
+      540,
+      370
+    ],
+    [
+      4.7,
+      586,
+      350
+    ],
+    [
+      4.8,
+      591,
+      349
+    ],
+    [
+      5,
+      595,
+      349
+    ],
+    [
+      5.2,
+      597,
+      350
+    ],
+    [
+      5.3,
+      599,
+      350
+    ],
+    [
+      5.5,
+      600,
+      352
+    ],
+    [
+      5.6,
+      600,
+      357
+    ],
+    [
+      5.7,
+      600,
+      360
+    ],
+    [
+      5.9,
+      600,
+      365
+    ],
+    [
+      6,
+      600,
+      368
+    ]
+  ]
+}

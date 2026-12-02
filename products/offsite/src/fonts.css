@@ -1,0 +1,10 @@
+/* Uncut Sans by Kasper Nordkvist (uncut.wtf), SIL Open Font License 1.1, as
+   the itinerary embeds it. The itinerary turns on SimplePractice's stylistic
+   sets (--os-ss in colors.css). */
+@font-face {
+  font-family: 'Uncut Sans SP';
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/uncut-sans-sp.woff2') format('woff2');
+}

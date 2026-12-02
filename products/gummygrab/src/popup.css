@@ -1,0 +1,146 @@
+/* GummyGrab extension popup, real size. Values follow the extension's popup.css
+   and Bootstrap and keep the product's own 10/12/14px spacing rather than the
+   portfolio grid. The panel radius and shadow come from look.css. */
+
+.gg-popup, .gg-popup *, .gg-popup *::before, .gg-popup *::after { box-sizing: border-box; }
+
+.gg-popup {
+  position: absolute;
+  width: 232px;
+  border-radius: var(--demo-panel-radius);
+  background: var(--gg-product);
+  color: var(--gg-text);
+  font: 400 14px/1.5 'Figtree', sans-serif;
+  box-shadow: var(--demo-panel-shadow);
+  z-index: 1;
+}
+.gg-main-inputs, .gg-controls { border-bottom: 1px solid var(--gg-rule); }
+.gg-main-inputs { display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; }
+.gg-row { display: flex; align-items: flex-start; gap: 12px; }
+.gg-main-icon { flex: none; margin: 6px 0; color: var(--gg-icon); }
+
+.gg-category-list { display: flex; flex-direction: column; flex-grow: 1; max-width: 172px; padding: 2px 0; }
+.gg-section-heading { display: flex; align-items: center; }
+.gg-heading { flex-grow: 1; color: var(--gg-muted); line-height: 24px; }
+.gg-icon-button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; color: var(--gg-icon); }
+.gg-icon-button.is-hover { background: var(--gg-icon-hover-bg); color: var(--gg-strong); }
+.gg-clear { margin-right: 6px; border-radius: 6px; }
+
+.gg-categories { margin: 0; padding: 0; list-style: none; }
+.gg-categories li { line-height: 24px; }
+.gg-category { display: flex; align-items: center; color: var(--gg-muted); }
+.gg-radio { flex: none; width: 12px; height: 12px; padding: 1px; border: 1px solid var(--gg-icon); border-radius: 50%; }
+.gg-radio.is-checked { border-color: var(--gg-blue); }
+.gg-radio.is-checked::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--gg-blue); }
+.gg-category-name { display: block; width: 100%; min-height: 24px; margin-left: 8px; overflow: hidden; white-space: nowrap; }
+.gg-category-name.is-selected { color: var(--gg-text); }
+.gg-category-name.is-hover { color: var(--gg-category-hover); }
+/* Underlines are 1.5px bars under the element rather than offset box-shadows,
+   whose side edges leave hairlines when the camera zooms. The name clips its
+   text, so the editing row draws the bar under the name from the row. */
+.gg-category.is-editing { position: relative; }
+.gg-category.is-editing::after { content: ''; position: absolute; left: 20px; right: 0; bottom: -1.5px; height: 1.5px; background: rgb(71 109 235 / 64%); }
+
+.gg-input {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 2px 2px 2px 0;
+  line-height: 24px;
+  color: var(--gg-text);
+}
+.gg-input.is-hover::after, .gg-input.is-focus::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: rgb(71 109 235 / 24%); }
+.gg-input.is-focus::after { background: rgb(71 109 235 / 64%); }
+.gg-placeholder { color: var(--gg-muted); }
+.gg-caret { display: inline-block; width: 1px; height: 17px; margin: 0 -1px 0 0; background: currentColor; vertical-align: -3px; }
+
+/* Chrome's recent-values list for the width input. */
+.gg-datalist {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 65px;
+  display: flex;
+  flex-direction: column;
+  width: 156px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--gg-menu);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 4px 16px rgb(0 0 0 / 16%);
+  font: 600 13px/36px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--gg-menu-text);
+  z-index: 1;
+}
+.gg-option { height: 36px; padding: 0 12px; border-radius: 4px; }
+.gg-option.is-hover { background: var(--gg-menu-hover); }
+
+.gg-controls { padding: 8px 16px 10px; }
+.gg-check { display: flex; align-items: center; min-height: 24px; margin-left: 2px; }
+.gg-checkbox {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.2px solid var(--gg-checkbox-border);
+  border-radius: 3.5px;
+  background: var(--gg-product) center / contain no-repeat;
+}
+.gg-checkbox.is-checked {
+  border-color: var(--gg-blue);
+  background-color: var(--gg-blue);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+.gg-checkbox.is-focus { border-color: var(--gg-blue); box-shadow: 0 0 0 4px rgb(71 109 235 / 32%); }
+.gg-check-label { margin-left: 14px; font-size: 13px; line-height: 20px; color: var(--gg-muted); }
+.gg-check-label.is-checked { color: var(--gg-strong); }
+/* Hover, when a scene opts in (checkHover). As in the extension's popup.css, it
+   comes after checked and focus: the label darkens even when checked, an
+   unchecked box's border darkens even when focused, and a checked box takes the
+   darker blue. */
+.gg-checkbox.is-hover { border-color: var(--gg-check-hover); }
+.gg-checkbox.is-checked.is-hover { border-color: var(--gg-blue-hover); background-color: var(--gg-blue-hover); }
+.gg-check-label.is-hover { color: var(--gg-check-hover); }
+.gg-help { margin: 0 0 2px 4px; color: var(--gg-muted); }
+
+.gg-capture-buttons { display: flex; gap: 10px; padding: 14px 16px; }
+.gg-button {
+  flex: 1;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  line-height: 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+.gg-primary { background: var(--gg-blue); border-color: var(--gg-blue); }
+.gg-primary.is-hover, .gg-primary.is-pressed { background: var(--gg-blue-hover); border-color: var(--gg-blue-hover); }
+.gg-primary.is-focus { box-shadow: 0 0 0 3px rgb(71 109 235 / 32%); }
+.gg-secondary { background: var(--gg-secondary); border-color: var(--gg-secondary); color: var(--gg-secondary-text); }
+.gg-secondary.is-hover, .gg-secondary.is-pressed { background: var(--gg-secondary-hover); border-color: var(--gg-secondary-hover); }
+.gg-secondary.is-focus { box-shadow: 0 0 0 3px var(--gg-secondary-focus); }
+
+/* A full-page capture in progress: Bootstrap's spinner-border and a small light
+   Cancel button. The popup shrinks to fit them. */
+.gg-popup.is-capturing { width: auto; }
+.gg-loading { padding: 16px; text-align: center; line-height: 0; }
+.gg-spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3.5px solid var(--gg-spinner);
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+.gg-cancel-row { padding: 0 16px 16px; }
+.gg-cancel {
+  display: block;
+  padding: 4px 8px;
+  border: 1px solid var(--gg-cancel);
+  border-radius: 4px;
+  background: var(--gg-cancel);
+  color: var(--gg-cancel-text);
+  line-height: 21px;
+  text-align: center;
+}
+.gg-cancel.is-hover { background: var(--gg-cancel-hover); border-color: var(--gg-cancel-hover); }

@@ -1,0 +1,255 @@
+{
+  "source": {
+    "project": "Hand-read from docs/context/projects/mbc/mbc-videos/scoring.mp4, a Figma prototype played at 61% in an 880 × 550 window and exported at 2× and 10 fps. No recorder logs exist: clicks are placed from the frame where the UI changes (Figma acts on mouse up), so times are within about 0.1s and points within a few pixels. The page scrolls down at 10.2–10.3s and back up at 11.7–11.9s; the reference format has no scroll events. The recording ends with the cursor resting on the back arrow, before any click.",
+    "rawDuration": 14.8,
+    "recordingScale": 2,
+    "recordedArea": {
+      "width": 880,
+      "height": 550
+    }
+  },
+  "duration": 14.8,
+  "segments": [
+    {
+      "rawStart": 0,
+      "rawEnd": 14.8,
+      "editStart": 0,
+      "speed": 1
+    }
+  ],
+  "springs": {
+    "camera": {
+      "damping": 50,
+      "mass": 3,
+      "stiffness": 170
+    },
+    "cursor": {
+      "damping": 70,
+      "mass": 3,
+      "stiffness": 470
+    }
+  },
+  "zooms": [],
+  "keys": [],
+  "cursorShapes": [],
+  "clicks": [
+    {
+      "t": 0.98,
+      "up": 1.05,
+      "cursor": "pointingHand",
+      "x": 215,
+      "y": 313
+    },
+    {
+      "t": 3.27,
+      "up": 3.34,
+      "cursor": "pointingHand",
+      "x": 422,
+      "y": 237
+    },
+    {
+      "t": 4.78,
+      "up": 4.85,
+      "cursor": "arrow",
+      "x": 426,
+      "y": 252
+    }
+  ],
+  "moves": [
+    [
+      0,
+      208,
+      360
+    ],
+    [
+      0.2,
+      212,
+      335
+    ],
+    [
+      0.4,
+      214,
+      315
+    ],
+    [
+      0.5,
+      213,
+      313
+    ],
+    [
+      2.2,
+      300,
+      300
+    ],
+    [
+      2.3,
+      375,
+      250
+    ],
+    [
+      2.4,
+      400,
+      245
+    ],
+    [
+      2.7,
+      418,
+      236
+    ],
+    [
+      2.8,
+      421,
+      236
+    ],
+    [
+      4.4,
+      425,
+      240
+    ],
+    [
+      4.6,
+      425,
+      250
+    ],
+    [
+      5.2,
+      425,
+      249
+    ],
+    [
+      5.6,
+      432,
+      255
+    ],
+    [
+      5.7,
+      450,
+      300
+    ],
+    [
+      5.8,
+      466,
+      350
+    ],
+    [
+      6,
+      469,
+      354
+    ],
+    [
+      6.4,
+      480,
+      356
+    ],
+    [
+      6.5,
+      560,
+      357
+    ],
+    [
+      6.7,
+      655,
+      357
+    ],
+    [
+      6.9,
+      661,
+      357
+    ],
+    [
+      7.2,
+      661,
+      370
+    ],
+    [
+      7.5,
+      661,
+      385
+    ],
+    [
+      7.8,
+      661,
+      410
+    ],
+    [
+      8,
+      661,
+      420
+    ],
+    [
+      8.4,
+      661,
+      428
+    ],
+    [
+      8.7,
+      664,
+      445
+    ],
+    [
+      9.3,
+      690,
+      448
+    ],
+    [
+      9.5,
+      730,
+      449
+    ],
+    [
+      9.7,
+      800,
+      446
+    ],
+    [
+      9.9,
+      850,
+      444
+    ],
+    [
+      10.1,
+      868,
+      443
+    ],
+    [
+      12.8,
+      868,
+      425
+    ],
+    [
+      12.9,
+      700,
+      250
+    ],
+    [
+      13,
+      400,
+      135
+    ],
+    [
+      13.1,
+      300,
+      112
+    ],
+    [
+      13.2,
+      250,
+      103
+    ],
+    [
+      13.3,
+      190,
+      60
+    ],
+    [
+      13.5,
+      183,
+      63
+    ],
+    [
+      13.9,
+      181,
+      62
+    ]
+  ]
+}

@@ -1,0 +1,60 @@
+/* GummyGrab's colors in both themes. They sit on the demo stage, whose
+   data-theme picks the set, so every GummyGrab component follows its scene's
+   theme. Light values follow the extension's popup.css and Bootstrap. A scene
+   can override one on its own class. */
+
+.demo-stage {
+  --gg-product: #fff;
+  --gg-text: #212529;
+  --gg-strong: #212329;
+  --gg-muted: #717584;
+  --gg-icon: #848895;
+  --gg-rule: #e9eaef;
+  --gg-blue: #476deb;
+  --gg-blue-hover: #2f57da;
+  --gg-secondary: #464953;
+  --gg-secondary-hover: #33363d;
+  --gg-secondary-text: #fff;
+  --gg-secondary-focus: rgb(33 35 41 / 20%);
+  --gg-icon-hover-bg: #e9eaef;
+  --gg-category-hover: #494e54;
+  --gg-checkbox-border: #8c909c;
+  --gg-check-hover: #464953;
+  /* The capture spinner (Bootstrap's text-primary) and the light Cancel button. */
+  --gg-spinner: #0d6efd;
+  --gg-cancel: #e9edf2;
+  --gg-cancel-hover: #d9dee6;
+  --gg-cancel-text: #212329;
+  /* Chrome's recent-values list, drawn inside the popup under Width. */
+  --gg-menu: #fff;
+  --gg-menu-hover: #efefef;
+  --gg-menu-text: #1f1f1f;
+}
+
+.demo-stage[data-theme='dark'] {
+  /* The extension's dark grays lean blue (#24262c). Beside the other heroes'
+     neutral dark panels they read too blue, so the portfolio keeps their
+     lightness steps and takes most of the blue out (Patrick, October 9, 2026). */
+  --gg-product: #1f2023;
+  --gg-text: #eeeff1;
+  --gg-strong: #eeeff1;
+  --gg-muted: #a4a7ae;
+  --gg-icon: #989ba2;
+  --gg-rule: #333438;
+  --gg-secondary: #d3d4d7;
+  --gg-secondary-hover: #bfc1c5;
+  --gg-secondary-text: #1f2023;
+  --gg-secondary-focus: rgb(211 212 215 / 24%);
+  --gg-icon-hover-bg: #2c2d31;
+  --gg-category-hover: #d0d1d5;
+  --gg-checkbox-border: #7c7f86;
+  /* Between muted and strong, as the light value is. */
+  --gg-check-hover: #d0d1d5;
+  --gg-spinner: #6ea8fe;
+  --gg-cancel: #2c2d31;
+  --gg-cancel-hover: #36383d;
+  --gg-cancel-text: #eeeff1;
+  --gg-menu: #2a2b2e;
+  --gg-menu-hover: #3a3b3f;
+  --gg-menu-text: #e3e3e3;
+}

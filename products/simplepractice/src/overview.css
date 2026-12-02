@@ -1,0 +1,76 @@
+/* The chart's Overview tab, from Patrick's Figma (Schedule measures, frame 2):
+   860 wide at x 252, the note editor at y 204 and the timeline below it. */
+
+.sp-overview { position: absolute; left: 252px; top: 204px; width: 860px; }
+
+.sp-note { height: 168px; padding: 8px; border-radius: 4px; background: var(--sp-note-panel); }
+.sp-note-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 108px;
+  padding: 8px;
+  border: 1px solid var(--sp-smoke-300);
+  border-radius: 4px;
+  background: var(--sp-surface-default);
+  color: var(--sp-text-secondary);
+}
+.sp-editor-tools { display: flex; align-items: center; gap: 4px; }
+.sp-editor-tools i { width: 1px; height: 16px; margin: 0 4px; background: var(--sp-smoke-300); }
+.sp-note-row { position: relative; display: flex; height: 32px; margin-top: 12px; }
+.sp-note-date, .sp-note-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--sp-smoke-300);
+  background: var(--sp-surface-default);
+  color: var(--sp-text-primary);
+}
+.sp-note-date { width: 124px; border-radius: 4px 0 0 4px; }
+.sp-note-time { width: 105px; margin-left: -1px; border-radius: 0 4px 4px 0; }
+.sp-note-date svg, .sp-note-time svg { color: var(--sp-text-secondary); }
+.sp-add-note { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 6px; height: 32px; color: var(--sp-text-link); font-weight: 600; }
+
+.sp-history-bar { position: relative; display: flex; align-items: center; gap: 12px; height: 32px; margin-top: 24px; }
+.sp-filter { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; color: var(--sp-text-secondary); font-weight: 600; }
+.sp-view-toggle { display: flex; height: 32px; padding: 2px 3px; border-radius: 4px; background: var(--sp-chip-track); }
+.sp-view-toggle span { display: grid; place-items: center; width: 34px; height: 28px; border-radius: 4px; color: var(--sp-smoke-600); }
+.sp-view-toggle span.is-active { background: var(--sp-surface-default); color: var(--sp-text-link); }
+.sp-new-button {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: 4px;
+  background: var(--sp-ocean-500);
+  color: var(--sp-fixed-white);
+  font-weight: 600;
+}
+
+.sp-timeline { margin-top: 24px; }
+.sp-day { display: flex; gap: 20px; }
+.sp-day-date {
+  flex: none;
+  width: 56px;
+  height: 20px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: var(--sp-smoke-100);
+  color: var(--sp-smoke-600);
+  font-size: 11px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+.sp-day-items { flex: 1; }
+.sp-entry { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--sp-border-default); }
+.sp-entry b { font-weight: 600; }
+.sp-entry-head { display: flex; align-items: center; gap: 8px; }
+.sp-entry-time { margin-left: auto; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-entry-small { font-size: 12px; line-height: 16px; }
+.sp-measure-link.is-hover { color: var(--sp-ocean-700); text-decoration: underline; text-underline-offset: 2px; }

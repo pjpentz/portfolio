@@ -1,0 +1,113 @@
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--layout-hero-gap);
+  padding-top: var(--layout-section-inset-top);
+}
+
+.home-hero-headline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  margin: 0;
+}
+
+.home-hero-title { color: var(--color-text-primary); }
+.home-hero-subtitle { color: var(--color-text-muted); }
+
+/* The type and the light that sweeps across it share one positioned box. */
+.home-hero-type { position: relative; }
+
+/* Every letter is its own box, so the pluck can move it from its baseline. */
+.home-hero-line { white-space: nowrap; }
+.home-hero-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  white-space: pre;
+}
+
+/* Words that change with the music share one place, and roll within their line.
+   While they roll, a clip keeps a leaving letter from crossing the line above;
+   at rest there's none, so a plucked letter is never cut off. */
+.home-hero-swap {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.home-hero-swap[data-rolling] {
+  clip-path: inset(-0.05em -1em -0.32em -0.1em); /* allow-literal: the rolling words' clip, in the type's own em */
+}
+
+.home-hero-swap-words {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.home-hero-swap-letter { display: inline-block; }
+.home-hero-swap-words[data-on='false'] .home-hero-swap-letter { opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* The type is something to pluck, not text to select: the arrow, not the I-beam.
+     The hover area reaches a little past the letters, so a short line doesn't drop
+     the pointer, and stays clear of the controls below. */
+  .home-hero-type { cursor: default; }
+
+  .home-hero-type::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-16)) calc(-1 * var(--space-64)) calc(-1 * var(--space-16)) calc(-1 * var(--space-48));
+  }
+}
+
+/* The palms behind the hero while music plays (HeroPalms): behind the type and the
+   controls, from the top of the page to well below the hero and edge to edge (its box
+   is set from the page's), fading out before every edge. */
+.home-hero { position: relative; }
+
+.hero-palms {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: calc(-1 * (var(--space-128) + var(--space-64)));
+  pointer-events: none;
+}
+
+.hero-palms canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The light. A band that sweeps across once when music starts (HomeHero's useSweep),
+   holding a copy of the type in the colour the hero's Music button has now (MusicSun
+   sets --music-project; the site's accent until it does). Its edges fade, so the
+   letters warm into colour and back. The band moves by transform and the copy inside
+   moves the opposite way, so the copy stays on the letters; the pluck moves its
+   letters with the real ones. */
+.home-hero { --music-project: var(--music-accent); }
+
+.home-hero-light {
+  --home-hero-band: var(--space-128);
+  position: absolute;
+  top: calc(-1 * var(--space-16));
+  bottom: calc(-1 * var(--space-16));
+  left: calc(var(--home-hero-band) / -2);
+  width: var(--home-hero-band);
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, var(--gray-900) 40%, var(--gray-900) 60%, transparent);
+}
+
+/* Shown only while it travels: HomeHero's useSweep shows and hides it. */
+
+.home-hero-light-type {
+  position: absolute;
+  top: var(--space-16);
+  left: calc(var(--home-hero-band) / 2);
+}
+
+/* The copy's letters in that colour, crisp, with no glow (Patrick, November 2026). */
+.home-hero-light .home-hero-letter { color: var(--music-project); }
+

@@ -1,0 +1,38 @@
+/* The redesign color review page. Its chrome uses portfolio tokens and .type-*
+   classes; only the product previews inside .themes-fit carry the product's own values. */
+
+.themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding: var(--space-32); max-width: 1600px; }
+.themes-head { display: grid; gap: var(--space-8); }
+.themes-head h1, .themes-head p, .themes-subhead { margin: 0; }
+.themes-head p { color: var(--color-text-secondary); max-width: 70ch; }
+
+.themes-controls { display: flex; flex-wrap: wrap; gap: var(--space-16) var(--space-24); align-items: end; }
+.themes-control { display: grid; gap: var(--space-4); }
+.themes-label { color: var(--color-text-secondary); }
+/* A track with the chosen option raised to the page color. The option's corners
+   follow the track's, inset by its border and padding. */
+.themes-segmented { display: inline-flex; gap: var(--space-2); padding: var(--space-2); border: var(--stroke-default) solid var(--color-border-subtle); border-radius: var(--radius-8); background: var(--color-surface-card); }
+.themes-segmented button { padding: var(--space-2) var(--space-12); border: var(--stroke-default) solid transparent; border-radius: calc(var(--radius-8) - var(--space-2) - var(--stroke-default)); background: none; color: var(--color-text-secondary); font: inherit; cursor: pointer; }
+.themes-segmented button[aria-checked='true'] { border-color: var(--color-border-strong); background: var(--color-surface-page); color: var(--color-text-primary); }
+.themes-swatches { display: flex; gap: var(--space-12); height: 32px; align-items: center; }
+.themes-swatch { box-sizing: border-box; width: 24px; height: 24px; padding: 0; border: var(--stroke-default) solid var(--color-border-subtle); border-radius: var(--radius-full); cursor: pointer; }
+.themes-swatch[aria-checked='true'] { box-shadow: var(--focus-ring); }
+/* The checked swatch is the one that takes focus, and its checked ring sits where
+   the shell's focus outline would. Keyboard focus draws a second ring outside it. */
+.themes .themes-swatch:focus-visible { outline-offset: calc(var(--space-4) + var(--space-2)); }
+
+.themes-fit > div { position: absolute; left: 0; top: 0; }
+.themes-fit { position: relative; overflow: hidden; border: var(--stroke-default) solid var(--color-border-subtle); border-radius: var(--radius-12); box-shadow: var(--shadow-window); }
+
+.themes-grid { display: grid; gap: var(--space-16); align-items: center; }
+.themes-axis { color: var(--color-text-secondary); text-align: center; }
+.themes-axis.is-row { text-align: right; padding-right: var(--space-8); }
+.themes-cell { display: block; padding: 0; border: 0; border-radius: var(--radius-8); background: none; cursor: pointer; }
+.themes-cell .themes-fit { border-radius: var(--radius-8); box-shadow: none; }
+.themes-cell.is-on .themes-fit { box-shadow: var(--focus-ring); }
+/* Same for the cell that is on: focus outlines it outside its ring. */
+.themes .themes-cell:focus-visible { outline-offset: calc(var(--space-4) + var(--space-2)); }
+.themes-main { max-width: 1440px; }
+.themes-frame { position: fixed; inset: 0 auto auto 0; z-index: 10; width: 1440px; height: 900px; }
+
+.themes-note { margin: calc(var(--space-16) * -1) 0 0; color: var(--color-text-secondary); }

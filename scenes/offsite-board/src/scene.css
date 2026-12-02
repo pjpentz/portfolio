@@ -1,0 +1,108 @@
+/* Offsite board highlight. Real size: a FigJam canvas at 100%. Section,
+   band and sticky colors follow FigJam's light palette and Patrick's board;
+   dark mode uses FigJam's dark canvas with deeper section tints. */
+
+.ob-scene *, .ob-scene *::before, .ob-scene *::after { box-sizing: border-box; }
+
+.demo-stage.ob-scene {
+  --ob-canvas: #f5f5f5;
+  --ob-dot: #d9d9d9;
+  --ob-ink: #1e1e1e;
+  --ob-muted: #5e5e5e;
+  --ob-card: #ffffff;
+  --ob-line: #e2e2e2;
+  --ob-mint: #e4f8e8;
+  --ob-mint-band: #9be8a8;
+  --ob-sky: #e5f4fb;
+  --ob-green: #b6ecbf;
+  --ob-sun: #ffd966;
+  --ob-coral: #ffb3ad;
+  --ob-violet: #a99bf0;
+  --ob-story: #ffffff;
+  --ob-sticky: #c2e5ff;
+  --ob-paper: #ffffff;
+  --ob-sky-card: #c7ecfa;
+  --ob-coral-sec: #ffe9e7;
+  --ob-font: 'Inter Variable', 'Inter', system-ui, sans-serif;
+}
+.demo-stage.ob-scene[data-theme='dark'] {
+  --ob-canvas: #1e1e1e;
+  --ob-dot: #3a3a3a;
+  --ob-ink: #f5f5f5;
+  --ob-muted: #b3b3b3;
+  --ob-card: #2c2c2c;
+  --ob-line: #444444;
+  --ob-mint: #1f3326;
+  --ob-sky: #1d2f3a;
+  --ob-story: #2c2c2c;
+  --ob-paper: #2c2c2c;
+  --ob-coral-sec: #3a2624;
+}
+
+.ob-world {
+  position: relative; font-family: var(--ob-font); color: var(--ob-ink); -webkit-font-smoothing: antialiased;
+}
+/* The canvas runs well past the world, so no card size shows where it ends. */
+.ob-canvas {
+  position: absolute; background-color: var(--ob-canvas);
+  background-image: radial-gradient(circle, var(--ob-dot) 1.2px, transparent 1.4px);
+  background-size: 24px 24px; background-position: 0 0;
+}
+.ob-spot { position: absolute; width: 8px; height: 8px; }
+
+.ob-section { position: absolute; border-radius: 12px; padding: 24px; }
+.ob-mint { background: var(--ob-mint); }
+.ob-sky { background: var(--ob-sky); }
+.ob-section-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; }
+.ob-section-sub { margin: 6px 0 0; font-size: 15px; line-height: 20px; color: var(--ob-muted); }
+.ob-section-sub b { color: var(--ob-ink); font-weight: 600; }
+
+.ob-band { position: absolute; left: 24px; right: 24px; height: 40px; padding: 0 16px; border-radius: 10px; display: flex; align-items: center; font-size: 18px; font-weight: 700; color: #1e1e1e; }
+.ob-mint-band { background: var(--ob-mint-band); }
+.ob-coral-band { background: var(--ob-coral); }
+.ob-task { position: absolute; left: 24px; right: 24px; padding: 10px 16px; border-radius: 10px; background: var(--ob-sun); color: #1e1e1e; font-size: 15px; line-height: 20px; }
+.ob-task b { font-weight: 700; }
+
+.ob-card { position: absolute; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; font-size: 15px; line-height: 21px; }
+.ob-green { background: var(--ob-green); color: #1e1e1e; }
+.ob-sun { background: var(--ob-sun); color: #1e1e1e; }
+.ob-white { background: var(--ob-card); box-shadow: 0 0 0 1.5px var(--ob-line); }
+.ob-story { background: var(--ob-story); box-shadow: 0 0 0 1.5px var(--ob-line); }
+.ob-card-label { font-size: 13px; color: #3d3d3d; }
+.ob-card-title { font-size: 16px; font-weight: 700; }
+.ob-question { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.ob-note { margin: 0; min-height: 44px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--ob-ink) 5%, transparent); font-size: 16px; line-height: 22px; }
+/* A collaborator writing, as FigJam shows one: a colored caret with their name. */
+.ob-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -3px; background: #9747ff; }
+.ob-tag { display: inline-block; margin-left: 2px; padding: 1px 5px; border-radius: 4px; background: #9747ff; color: #fff; font-size: 11px; line-height: 14px; font-weight: 600; vertical-align: 6px; }
+.ob-quote { font-size: 17px; line-height: 24px; }
+.ob-answer { margin: 0; color: var(--ob-muted); }
+.ob-answer b { color: var(--ob-ink); }
+
+.ob-cover {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 14px; background: var(--ob-violet); color: #1e1e1e; text-align: center; font-size: 17px; line-height: 24px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+.ob-cover b { font-weight: 600; font-size: 19px; }
+.ob-dragging { box-shadow: 0 12px 32px rgb(0 0 0 / 24%); }
+
+.ob-sticky {
+  position: absolute; display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+  background: var(--ob-sticky); color: #1e1e1e; font-size: 16px; line-height: 22px; font-weight: 400;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%), 0 6px 14px rgb(0 0 0 / 8%);
+}
+.ob-sticky small { font-size: 13px; font-weight: 400; color: #3d4b57; }
+
+/* The intro section and Group 4's coral section, as on Patrick's board. */
+.ob-paper { background: var(--ob-paper); }
+.ob-coral-sec { background: var(--ob-coral-sec); }
+.ob-intro { position: relative; margin-top: 20px; gap: 6px; font-size: 18px; line-height: 26px; background: var(--ob-sky-card); color: #1e1e1e; }
+.ob-intro b { font-size: 20px; }
+.ob-plan { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ob-plan-title { font-size: 17px; font-weight: 700; }
+.ob-plan-row { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 12px; font-size: 16px; }
+.ob-plan-row time { color: var(--ob-muted); font-variant-numeric: tabular-nums; }
+.ob-plan-step { padding: 10px 14px; border-radius: 10px; color: #1e1e1e; font-weight: 600; }
+.ob-k-sky { background: var(--ob-sky-card); } .ob-k-sun { background: var(--ob-sun); } .ob-k-coral { background: var(--ob-coral); } .ob-k-violet { background: var(--ob-violet); }
+.ob-stk.ob-moment { position: absolute; display: block; font-style: normal; padding: 14px; background: #fff3b0; color: #2b2a20; font-size: 15px; line-height: 21px; box-shadow: 0 1px 2px rgb(0 0 0 / 10%), 0 6px 14px rgb(0 0 0 / 8%); }

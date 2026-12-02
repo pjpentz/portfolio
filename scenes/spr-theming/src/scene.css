@@ -1,0 +1,8 @@
+/* SimplePractice redesign: theming. Real size, 1 world pixel = 1 UI pixel.
+   The window is demo-kit's; the app is @portfolio/ui-simplepractice-redesign. */
+
+.spr-theming *, .spr-theming *::before, .spr-theming *::after { box-sizing: border-box; }
+.spt-world { position: relative; width: 100%; height: 100%; }
+.spt-app { position: relative; width: 1440px; height: 900px; }
+.spt-layer { position: absolute; inset: 0; }
+.spt-spot { position: absolute; width: 8px; height: 8px; }

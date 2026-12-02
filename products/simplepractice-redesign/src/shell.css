@@ -1,0 +1,160 @@
+/* The two-tier navigation, measured from Patrick's "Nav Light Gray" frames.
+   The rail is positioned absolutely, as drawn; the sidebar is a column. Colors
+   come from the nav-style variables in colors.css. */
+
+/* ---------- Rail ---------- */
+
+.spr-rail { position: absolute; left: 0; top: 0; width: 80px; height: 900px; background: var(--rail-bg); color: var(--rail-ink); }
+.spr-rail > * { position: absolute; }
+.spr-rail-logo { left: 27.3px; top: 16px; color: var(--rail-ink-strong); opacity: 0.96; }
+.spr-rail-search { left: 32px; top: 72px; display: flex; color: var(--rail-search); }
+
+.spr-rail-item { left: 16px; display: grid; place-items: center; width: 48px; height: 40px; border-radius: 4px; opacity: 0.92; }
+.spr-rail-item.is-active { color: var(--rail-ink-strong); opacity: 1; }
+.spr-rail-item.is-hover:not(.is-active) { background: color-mix(in oklab, var(--rail-active) 70%, transparent); }
+.spr-rail-item.is-pressed:not(.is-active) { background: var(--rail-active); color: var(--rail-ink-strong); opacity: 1; }
+/* An open menu's button has no fill of its own: the rail's two shades leave no
+   room between them, and a full fill reads as a second selected section
+   (Patrick, November 30, 2026). A press, or the pointer on it, still shows. */
+.spr-rail-item.is-pressed.is-active { opacity: 0.86; }
+
+/* The selected item's background, the same size as a hover's so the two read
+   as one family. One element, so a scene or the prototype slides it between
+   items. Patrick dropped Figma's notch and its wider pill on October 6, 2026. */
+.spr-rail-pill { left: 16px; top: 0; width: 48px; height: 40px; border-radius: 4px; background: var(--rail-active); }
+
+.spr-rail-count {
+  position: absolute;
+  /* 2px further up and out than Figma's: enough that the quiet chip sits clear
+     of the selected background, while it still overlaps the icon on the bare
+     rail (Patrick, October 30, 2026). */
+  left: 28px;
+  top: -4px;
+  min-width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 16px;
+  /* --quiet 0..1: the alert red fades to a quiet chip once Inbox is open. It
+     changes color in place (Patrick, October 30, 2026). */
+  --quiet: 0;
+  background: color-mix(in oklab, color-mix(in oklab, var(--rail-ink) 30%, var(--rail-bg)) calc(var(--quiet) * 100%), var(--spr-alert));
+  color: color-mix(in oklab, var(--rail-ink-strong) calc(var(--quiet) * 100%), var(--spr-on-alert));
+  font: var(--spr-type-body-s-strong);
+  text-align: center;
+}
+
+.spr-rail-divider { left: 28px; width: 24px; height: 1px; background: var(--rail-divider); }
+.spr-rail-knob { left: 24px; top: 720px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rail-knob); color: var(--rail-ink-strong); }
+.spr-rail-plus { left: 24px; top: 764px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--spr-accent); color: var(--spr-on-accent); }
+.spr-rail-knob.is-hover, .spr-rail-plus.is-hover { filter: brightness(1.06); }
+.spr-rail-knob.is-pressed, .spr-rail-plus.is-pressed { filter: brightness(0.94); }
+
+.spr-avatar { left: 20px; top: 844px; width: 40px; height: 40px; }
+.spr-avatar-glow { position: absolute; left: 7.5px; top: 15.5px; width: 25px; height: 25px; border-radius: 50%; filter: blur(4.375px); }
+.spr-avatar-photo { position: absolute; inset: 0; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.spr-avatar:is(.is-hover, .is-open) .spr-avatar-photo { box-shadow: 0 0 0 2px var(--rail-bg), 0 0 0 4px var(--rail-active); }
+.spr-avatar.is-pressed .spr-avatar-photo { filter: brightness(0.94); }
+
+/* Keyboard focus: a 2px ring with a 2px gap, in the rail's strongest ink so it
+   reads on every nav style. */
+.spr-rail .is-focus { outline: 2px solid var(--rail-ink-strong); outline-offset: 2px; }
+.spr-avatar.is-focus { border-radius: 50%; }
+.spr-avatar-dot { position: absolute; left: 30px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--spr-presence); box-shadow: 0 0 0 2px var(--rail-bg); }
+
+/* ---------- Sidebar ---------- */
+
+.spr-side {
+  position: absolute;
+  left: 80px;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 216px;
+  height: 900px;
+  padding: 12px 16px 16px;
+  border-radius: 12px 0 0;
+  background: var(--side-bg);
+  /* A hairline toward the rail and a soft shadow cast onto it. The right edge
+     is a plain border: clip-path keeps the shadow from spilling onto the page. */
+  box-shadow: inset -1px 0 0 var(--side-divider), -1px 0 0 0 var(--side-edge), var(--side-shadow);
+  clip-path: inset(0 0 0 -160px);
+  color: var(--side-ink);
+}
+.spr-app[data-nav='full'] .spr-side { border-radius: 16px 0 0; }
+.spr-side-title { display: flex; align-items: center; height: 32px; margin: 0; font: var(--spr-type-heading-l); color: var(--side-ink-strong); }
+.spr-side-menu { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.spr-side-rows { display: flex; flex-direction: column; gap: 4px; }
+.spr-side-row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 4px 8px 4px 12px; border-radius: 4px; }
+.spr-side-row.is-active { border-radius: 8px; background: var(--side-active); color: var(--side-ink-strong); }
+.spr-side-label { flex: 1; font: var(--spr-type-body-base); }
+.spr-side-row.is-active .spr-side-label { font: var(--spr-type-heading-m); }
+.spr-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 16px; background: color-mix(in oklab, var(--side-ink-strong) 10%, transparent); color: var(--side-ink-strong); font: var(--spr-type-body-s-strong); text-align: center; }
+
+.spr-side-menu:has(> .spr-side-group) { gap: 16px; }
+.spr-side-group { display: flex; flex-direction: column; gap: 4px; }
+.spr-side-heading { margin: 0; padding-bottom: 4px; font: var(--spr-type-heading-s); color: var(--side-ink-strong); }
+
+/* Mini month */
+.spr-month { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.spr-month-head { display: flex; align-items: center; gap: 4px; font: var(--spr-type-body-s-strong); color: var(--side-ink-strong); }
+.spr-month-head > svg { color: var(--side-chevron); }
+.spr-month-head > svg:first-of-type { margin-left: auto; }
+.spr-flip { transform: scaleX(-1); }
+.spr-month-row { display: grid; grid-template-columns: repeat(7, 16px); gap: 8px; height: 16px; font: 500 10px/16px var(--spr-font); color: var(--side-ink-quiet); text-align: center; }
+.spr-month-row.is-weekdays, .spr-month-row:last-child { height: 12px; line-height: 12px; }
+.spr-month-row .is-selected { border-radius: 50%; background: var(--side-selected); color: var(--side-ink-strong); }
+
+.spr-side-filters { display: flex; flex-direction: column; gap: 12px; padding: 0 12px; }
+.spr-side-filter { display: flex; justify-content: space-between; align-items: center; height: 16px; font: var(--spr-type-heading-s); color: var(--side-ink-strong); }
+.spr-chevron-down { transform: rotate(-90deg); color: var(--side-chevron); }
+
+.spr-recent { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.spr-recent-person { display: flex; flex-direction: column; gap: 2px; }
+.spr-recent-name { font: var(--spr-type-heading-s); color: var(--side-link); }
+.spr-recent-phone { font: 400 10px/12px var(--spr-font); color: var(--side-ink); }
+
+/* Footer */
+.spr-side-foot { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.spr-income { display: flex; align-items: center; gap: 8px; padding-bottom: 2px; }
+.spr-income-tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--side-tile); color: var(--side-ink-strong); }
+.spr-income-text { display: flex; flex-direction: column; font: var(--spr-type-body-s-strong); color: var(--side-ink); }
+.spr-income-text b { font-weight: 500; color: var(--side-ink-strong); }
+.spr-refer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: linear-gradient(var(--side-bg), var(--side-bg)) padding-box, var(--spr-refer) border-box;
+  box-shadow: 0 -1px 2px 0 rgb(255 255 255 / 96%);
+  font: var(--spr-type-body-s-strong);
+  color: var(--side-refer-ink);
+}
+.spr-app[data-mode='dark'] .spr-refer, .spr-app[data-nav='full'] .spr-refer { box-shadow: none; }
+.spr-refer-glow { position: absolute; left: 21px; bottom: 0; width: 128px; height: 5px; border-radius: 100px; background: var(--spr-refer); filter: blur(18px); }
+
+/* A second tier drawn as a layer, so scenes and the prototype can crossfade
+   one section's sidebar into the next inside the same panel. */
+.spr-side-layer { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; }
+
+/* ---------- Help ---------- */
+
+.spr-help {
+  position: absolute;
+  left: 1384px;
+  top: 844px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--help-bg);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%), 0 1px 0 rgb(0 0 0 / 6%), 0 4px 4px rgb(0 0 0 / 4%), 0 12px 24px rgb(0 0 0 / 4%);
+  color: var(--help-ink);
+  font: var(--spr-type-heading-xl);
+}
+.spr-app[data-mode='dark'] .spr-help, .spr-app[data-nav='full'] .spr-help { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%), 0 4px 12px rgb(0 0 0 / 24%); }

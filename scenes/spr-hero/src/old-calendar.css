@@ -1,0 +1,101 @@
+/* SimplePractice's calendar in April 2026, for the hero's dark "before".
+   Colors are the product's ramps from Patrick's MBC Figma
+   (@portfolio/ui-simplepractice colors.css); the stage's theme flips them.
+   The comments name the hex each one matched in the light screenshot. */
+
+.oc-app {
+  --oc-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  /* MBC's semantic tokens where it has them, so this dark matches the MBC videos'. */
+  --oc-surface: var(--sp-surface-default);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--oc-surface);
+  color: var(--sp-text-primary); /* #333 */
+  font: 400 15px/20px var(--oc-font);
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+.oc-app * { box-sizing: border-box; }
+.oc-app > *, .oc-side > *, .oc-top > *, .oc-toolbar > *, .oc-grid > *, .oc-hour-row > * { position: absolute; }
+.oc-app b { font-weight: 600; }
+.oc-app svg { display: block; flex: none; }
+
+/* ---------- Sidebar ---------- */
+
+.oc-side { z-index: 1; left: 0; top: 0; width: 216px; height: 900px; background: var(--sp-smoke-100); /* #f8f8f8 */ }
+.demo-stage[data-theme='dark'] .oc-side { box-shadow: inset -1px 0 0 var(--sp-smoke-200); }
+/* The wordmark, cropped from the screenshot (shown at 1x as 1440 wide). In
+   dark it inverts, hue turned back to teal, and lightens onto the sidebar so
+   its pale background drops out. */
+.oc-logo { left: 20px; top: 18px; width: 145px; height: 31px; background-size: 1440px auto; background-position: -20px -18px; }
+.demo-stage[data-theme='dark'] .oc-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
+.oc-collapse { left: 180px; top: 26px; display: flex; color: var(--sp-smoke-600); }
+.oc-collapse svg + svg { margin-left: -10px; }
+.oc-nav { left: 12px; display: flex; align-items: center; width: 190px; height: 36px; padding-left: 14px; border-radius: 4px; color: var(--sp-smoke-700); }
+.oc-nav-icon { display: grid; place-items: center; width: 16px; color: var(--sp-smoke-600); }
+.oc-nav-label { margin-left: 16px; }
+.oc-nav.is-active { background: var(--sp-ocean-100); /* #e7f1f9 */ color: var(--sp-text-link); }
+.oc-nav.is-active::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 36px; border-radius: 4px 0 0 4px; background: var(--sp-ocean-600); /* #1166b4 */ }
+.oc-nav.is-active .oc-nav-icon { color: var(--sp-ocean-600); }
+.oc-nav.is-active .oc-nav-label { font-weight: 600; }
+.oc-badge { position: absolute; left: 159px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sp-salmon-200); /* #ffd0c6 */ color: var(--sp-wine-700); font: 600 11px/1 var(--oc-font); }
+.oc-nav-chevron { position: absolute; left: 168px; color: var(--sp-smoke-600); }
+.oc-divider { left: 12px; width: 192px; height: 1px; background: var(--sp-smoke-300); /* #ddd */ }
+
+/* ---------- Top bar ---------- */
+
+.oc-top { left: 0; top: 0; width: 1440px; height: 57px; box-shadow: inset 0 -1px 0 var(--sp-smoke-200); /* #f2f2f2 */ }
+.oc-search { display: flex; align-items: center; gap: 8px; width: 180px; height: 36px; padding-left: 16px; border-radius: 18px; background: var(--sp-smoke-200); color: var(--sp-text-secondary); /* #707070 */ }
+.oc-income { display: flex; align-items: center; gap: 10px; color: var(--sp-mint-400); }
+.oc-income > span { display: flex; flex-direction: column; color: var(--sp-smoke-700); font: 600 12px/16px var(--oc-font); }
+.oc-income b { font-size: 14px; line-height: 17px; }
+.oc-round { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sp-ocean-500); /* #1371c8 */ color: #fff; }
+.oc-round svg path[stroke] { stroke: #fff; }
+.oc-pill { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 18px; color: #fff; font-weight: 600; }
+.oc-messages { width: 116px; background: var(--sp-ocean-500); }
+.oc-activate { width: 112px; background: linear-gradient(90deg, #14bf71, #0e864f); }
+.oc-top-divider { width: 1px; height: 30px; background: var(--sp-smoke-200); }
+.oc-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #ffa58f, #ff7a5c); color: #3b2420; font: 600 13px/1 var(--oc-font); }
+.oc-avatar i { position: absolute; right: -1px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #ff5a1f; }
+
+/* ---------- Toolbar ---------- */
+
+.oc-today { display: grid; place-items: center; width: 62px; height: 32px; border: 1px solid var(--sp-smoke-300); border-radius: 4px; color: var(--sp-smoke-600); }
+.oc-arrow { color: var(--sp-smoke-600); }
+.oc-month { height: 32px; font: 400 26px/32px var(--oc-font); color: var(--sp-smoke-700); }
+.oc-segmented { display: flex; align-items: center; gap: 0; width: 188px; height: 32px; padding: 2px; border-radius: 6px; background: var(--sp-smoke-200); color: var(--sp-text-secondary); font-weight: 600; }
+.oc-segmented > span { display: grid; place-items: center; flex: 1; height: 28px; border-radius: 4px; }
+/* As MBC's segmented controls: the selected segment takes the page surface and the link blue. */
+.oc-segmented .is-selected { flex: none; width: 60px; background: var(--sp-surface-default); color: var(--sp-text-link); }
+.oc-chip { display: flex; align-items: center; height: 32px; border-radius: 4px; background: var(--sp-chip-track); /* #f8f8f8 */ color: var(--sp-smoke-800); /* #2b2b2b */ white-space: nowrap; }
+.oc-chip > svg, .oc-chip > span:first-child svg { color: var(--sp-smoke-700); }
+.oc-caret { display: grid; margin-left: auto; color: var(--sp-smoke-700); }
+.oc-status-dot { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#ff6b6b, #ffd166, #3ccf91, #4dabf7, #b197fc, #ff6b6b); }
+.oc-waitlist { display: flex; align-items: center; gap: 8px; height: 32px; color: var(--sp-text-link); font-weight: 600; }
+.oc-privacy { display: flex; align-items: center; gap: 10px; width: 120px; height: 32px; padding-left: 10px; border-radius: 4px; background: var(--sp-smoke-200); color: var(--sp-smoke-800); font-weight: 600; }
+.oc-privacy i { width: 1px; height: 18px; background: var(--sp-smoke-800); }
+
+/* ---------- Week ---------- */
+
+.oc-day { color: var(--sp-text-secondary); font-size: 15px; line-height: 22px; }
+.oc-day b { color: var(--sp-text-primary); }
+.oc-allday { width: 68px; color: var(--sp-text-secondary); font: 400 10px/12px var(--oc-font); text-align: center; }
+.oc-rule { height: 1px; background: var(--sp-smoke-300); }
+.oc-column { width: 1px; height: 688px; background: var(--sp-smoke-300); }
+.oc-hour-line { width: 1092px; height: 1px; background: var(--sp-smoke-300); }
+.oc-hour { width: 49px; color: var(--sp-text-secondary); font-size: 13px; line-height: 16px; text-align: right; }
+.oc-event { display: flex; flex-direction: column; width: 151px; height: 46px; padding: 4px 0 0 9px; border-radius: 3px; background: var(--sp-ocean-200); /* #accdec */ color: var(--sp-ocean-900); /* #0a3864 */ font: 400 11px/12px var(--oc-font); }
+.oc-event::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 3px 0 0 3px; background: var(--sp-wine-700); /* #bb2e12 */ }
+.oc-event.is-show::before { background: var(--sp-mint-500); /* #14bf71 */ }
+.oc-event b { font-weight: 700; }
+.oc-event.is-cancelled { background: var(--sp-wine-200); /* #f8baae */ color: var(--sp-wine-900); }
+.oc-event.is-cancelled b { text-decoration: line-through; }
+/* The dark ramp's Wine/200 is a solid red that shouts; mix a little wine into the surface, as MBC's dark note does with lemon. */
+.demo-stage[data-theme='dark'] .oc-event.is-cancelled { background: color-mix(in srgb, var(--sp-wine-500) 32%, var(--oc-surface)); }
+.oc-event-video { position: absolute; right: 6px; top: 5px; }
+.oc-scroll { width: 12px; height: 714px; background: var(--sp-chip-track); }
+.oc-scroll i { position: absolute; left: 2px; top: 66px; width: 8px; height: 428px; border-radius: 4px; background: var(--sp-smoke-400); }
+
+/* The product pins it 24 px from the window's corner; the screenshot's window ran 969 tall. */
+.oc-help { right: 24px; bottom: 24px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sp-smoke-700); color: var(--oc-surface); font: 700 22px/1 var(--oc-font); }

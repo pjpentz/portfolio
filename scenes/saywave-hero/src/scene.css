@@ -1,0 +1,13 @@
+/* Saywave hero. Real size: 1 world pixel = 1 UI pixel. The pill and its canvases
+   come from @portfolio/ui-saywave, scoped under .sw. The desktop is the card. */
+
+.sh-scene *,
+.sh-scene *::before,
+.sh-scene *::after { box-sizing: border-box; }
+
+.sh-world { position: relative; }
+
+/* The pill takes the card outline every hero has in its float shadow, set in
+   state.ts, so its own half-pixel border goes clear. Browsers round a border
+   to whole device pixels, so the border couldn't match the others' width. */
+.demo-stage.sh-scene .recording-pill { border-color: transparent; }

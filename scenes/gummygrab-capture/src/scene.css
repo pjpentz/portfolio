@@ -1,0 +1,7 @@
+/* GummyGrab capture scene. Everything is real size: 1 world pixel = 1 UI pixel.
+   The card, window and panel shadows come from @portfolio/demo-engine/look.css.
+   The Chrome window and the v0 page come from @portfolio/demo-kit, and the
+   extension popup, its colors and styles from @portfolio/ui-gummygrab. */
+
+.gg-capture *, .gg-capture *::before, .gg-capture *::after { box-sizing: border-box; }
+.gg-world { position: relative; width: 100%; height: 100%; }

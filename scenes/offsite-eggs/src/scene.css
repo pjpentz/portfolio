@@ -1,0 +1,17 @@
+/* Offsite Easter eggs. Real size: 1 world pixel = 1 UI pixel. The
+   itinerary's cover (@portfolio/ui-offsite) on the demo card as a page, with
+   the shared window outline and shadow; the night copy lies exactly over the
+   day one. */
+
+.oe-scene *,
+.oe-scene *::before,
+.oe-scene *::after { box-sizing: border-box; }
+
+.oe-world { position: relative; }
+.oe-page {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--demo-window-radius);
+  box-shadow: var(--demo-window-shadow);
+}
+.oe-night { position: absolute; inset: 0; }

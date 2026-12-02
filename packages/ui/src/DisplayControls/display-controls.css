@@ -1,0 +1,10 @@
+/* Above what follows, so Music's menu opens over the work. The home page's entrance
+   leaves a transform on this row and on the work after it, and each becomes its own
+   layer; without this the later one would cover the menu. */
+.display-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}

@@ -1,0 +1,10 @@
+/* SimplePractice redesign: navigation. Real size, 1 world pixel = 1 UI pixel.
+   The window is demo-kit's; the app is @portfolio/ui-simplepractice-redesign. */
+
+.spr-navigation *, .spr-navigation *::before, .spr-navigation *::after { box-sizing: border-box; }
+.spn-world { position: relative; width: 100%; height: 100%; }
+.spn-app { position: relative; width: 1440px; height: 900px; }
+/* The restart's opening frame, over the result. Each app isolates its own stack, so it fades evenly. */
+.spn-layer { position: absolute; inset: 0; }
+.spn-spot { position: absolute; width: 8px; height: 8px; }
+.spn-drag { position: absolute; }

@@ -1,0 +1,408 @@
+/*
+ The redesign's color system. Three choices, set as attributes on .spr-app:
+
+   data-color  sun · lavender · red · green · blue    (the theme; red shows as
+                                                       Rose, blue as Sky)
+   data-nav    white · gray-white · light-gray · dark-light · full
+   data-mode   light · dark
+
+ A theme is a few numbers: the hue every neutral leans toward, the dark base
+ the full-color nav is made of (it is also the text color in light mode), how
+ much the neutrals lean (Sun leans most), and the accent with its pale tint.
+ Every other color is generated from those in OKLCH, so 5 × 5 × 2 = 50
+ combinations come from one rule set. (Mint was cut: its nav sat 10° from
+ Sun's and its accent vanished on white.) Light-mode values reproduce Patrick's
+ Figma frames (file QxH4S6YZOijh0WlaHzS76n) within rounding; dark mode is new.
+*/
+
+/* ---------- Themes ---------- */
+
+.spr-app,
+:is(.spr-app, .spr-swatch)[data-color='sun'] {
+  --h: 195;
+  --base-l: 0.297;
+  --base-c: 0.038;
+  --deep-c: 0.028;
+  --tint: 1;
+  --accent: #ffc700;
+  --accent-soft: #ffeeb2;
+  --on-accent: oklch(0.297 0.038 195);
+}
+:is(.spr-app, .spr-swatch)[data-color='lavender'] {
+  --h: 290;
+  --base-l: 0.212;
+  --base-c: 0.062;
+  --deep-c: 0.05;
+  --tint: 0.8;
+  --accent: #6f4df4;
+  --accent-soft: #ddd7f4;
+  --on-accent: #fff;
+}
+:is(.spr-app, .spr-swatch)[data-color='red'] {
+  --h: 356;
+  --nh: 40;
+  --base-l: 0.225;
+  --base-c: 0.032;
+  --ink-c: 0.024;
+  --deep-c: 0.034;
+  --tint: 0.35;
+  --accent: #fda5a5;
+  --accent-line: #e0607a;
+  /* A pink unread row reads as an error; keep Rose's barely there. */
+  --unread-mix: 12%;
+  --accent-soft: #fbc5c5;
+  --on-accent: #291c1c;
+}
+:is(.spr-app, .spr-swatch)[data-color='green'] {
+  --h: 148;
+  --nh: 168;
+  --base-l: 0.286;
+  --base-c: 0.058;
+  --ink-c: 0.045;
+  --deep-c: 0.04;
+  --tint: 0.45;
+  --accent: #6ad77f;
+  --accent-line: #2ea44f;
+  --accent-soft: #c5fbd0;
+  --on-accent: #133219;
+}
+:is(.spr-app, .spr-swatch)[data-color='blue'] {
+  --h: 235;
+  --base-l: 0.261;
+  --base-c: 0.035;
+  --deep-c: 0.032;
+  --tint: 0.8;
+  --accent: #71cdfe;
+  --accent-line: #1e8fd6;
+  --accent-soft: #cfecfc;
+  --on-accent: #122433;
+}
+
+/* The menu's placeholder swatches: colors only, with no theme behind them. */
+.spr-swatch[data-color='teal'] { --accent: #4fd6c8; }
+.spr-swatch[data-color='orange'] { --accent: #ff9f5a; }
+
+/* ---------- Palette per mode ----------
+   n(L, chroma) is a neutral on the theme's hue. The --pal-* surfaces are what
+   the nav styles pick from; --fg-* are the inks for each kind of surface. */
+
+.spr-app {
+  --nh: var(--h);
+  --ink-c: var(--base-c);
+  --unread-mix: 32%;
+  /* Pale accents fill buttons well but vanish as a 2px line on white, so thin
+     marks use a deeper shade of the same hue. Sun's yellow line keeps its
+     drop shadow instead, as drawn. */
+  --accent-line: var(--accent);
+  --base: oklch(var(--base-l) var(--base-c) var(--h));
+  --ink: oklch(var(--base-l) var(--ink-c) var(--h));
+
+  /* Nav surfaces */
+  --pal-canvas: #fff;
+  --pal-recess: oklch(0.978 calc(0.0011 * var(--tint)) var(--nh));
+  --pal-recess-soft: oklch(0.972 calc(0.0021 * var(--tint)) var(--nh));
+  --pal-active: oklch(0.927 calc(0.0054 * var(--tint)) var(--nh));
+  --pal-active-soft: oklch(0.943 calc(0.0043 * var(--tint)) var(--nh));
+  --pal-tile: oklch(0.911 calc(0.0065 * var(--tint)) var(--nh));
+  --pal-knob: oklch(0.899 calc(0.0108 * var(--tint)) var(--nh));
+  --pal-selected: oklch(0.848 calc(0.0141 * var(--tint)) var(--nh));
+  --pal-edge: oklch(0.94 calc(0.001 * var(--tint)) var(--nh));
+  --pal-tinted: var(--base);
+  --pal-tinted-raised: oklch(calc(var(--base-l) + 0.073) calc(var(--base-c) * 0.83) var(--h));
+  --pal-tinted-active: oklch(calc(var(--base-l) + 0.148) calc(var(--base-c) * 0.95) var(--h));
+  --pal-side-shadow: -1px 0 24px -8px rgb(0 0 0 / 8%);
+  --pal-tinted-shadow: -1px 0 96px 0 rgb(0 0 0 / 24%);
+
+  /* Inks on neutral nav surfaces */
+  --fg-strong: var(--ink);
+  /* Contrast: secondary inks are set to clear 4.5:1 on the lightest panels. */
+  --fg: oklch(0.54 calc(0.0073 * var(--tint)) var(--nh));
+  --fg-quiet: oklch(0.6 calc(0.006 * var(--tint)) var(--nh));
+  --fg-chevron: oklch(0.336 calc(var(--ink-c) * 1.14) var(--h));
+  --fg-divider: oklch(0.7 calc(0.008 * var(--tint)) var(--nh) / 50%);
+  /* Inks on tinted nav surfaces */
+  --fg-tinted-strong: #fff;
+  --fg-tinted: rgb(255 255 255 / 85%);
+  --fg-tinted-quiet: rgb(255 255 255 / 70%);
+  --fg-tinted-search: oklch(0.86 calc(0.008 * var(--tint)) var(--h));
+  --fg-tinted-divider: oklch(0.7 calc(0.012 * var(--tint)) var(--h) / 50%);
+  --fg-tinted-link: #7dd1ff;
+
+  /* ---------- Content ---------- */
+  --spr-surface: #fff;
+  --spr-text: var(--ink);
+  --spr-text-body: oklch(0.39 calc(0.0053 * var(--tint)) var(--nh));
+  --spr-text-muted: oklch(0.54 calc(0.0073 * var(--tint)) var(--nh));
+  --spr-text-faint: oklch(0.56 calc(0.006 * var(--tint)) var(--nh));
+  --spr-icon-muted: oklch(0.56 calc(0.003 * var(--tint)) var(--nh));
+  --spr-control: oklch(0.963 calc(0.0021 * var(--tint)) var(--nh));
+  --spr-control-quiet: oklch(0.956 calc(0.0032 * var(--tint)) var(--nh));
+  --spr-track: oklch(0.969 calc(0.0011 * var(--tint)) var(--nh));
+  --spr-track-selected: oklch(0.912 calc(0.0054 * var(--tint)) var(--nh));
+  --spr-line: oklch(0.946 calc(0.001 * var(--tint)) var(--nh));
+  --spr-line-soft: oklch(0.961 calc(0.0006 * var(--tint)) var(--nh));
+  --spr-field-border: oklch(0.911 calc(0.0065 * var(--tint)) var(--nh));
+  --spr-row-hover: oklch(0.982 calc(0.0015 * var(--tint)) var(--nh));
+  --spr-chip: oklch(var(--base-l) var(--base-c) var(--h) / 8%);
+  --spr-today: oklch(calc(var(--base-l) + 0.04) calc(var(--base-c) * 1.14) var(--h));
+  --spr-on-today: #fff;
+  /* The now indicator must stand out from the page and from every event
+     color (blue, green, gray). Sun's yellow and Lavender's violet do; Rose,
+     Green and Sky swap to their ink with the accent as the inner dot. */
+  --spr-now: var(--accent-line);
+  --spr-now-fill: #fff;
+  --spr-now-dot: var(--ink);
+
+  --spr-accent: var(--accent);
+  --spr-accent-line: var(--accent-line);
+  --spr-on-accent: var(--on-accent);
+  --spr-accent-soft: var(--accent-soft);
+  --spr-on-accent-soft: var(--ink);
+  --spr-unread: color-mix(in oklab, var(--accent-soft) var(--unread-mix), #fff);
+  --spr-link: #0071ad;
+  --spr-positive: #2ca343;
+  --spr-negative: #fb5a5a;
+  --spr-badge-alert: #ffc90a;
+
+  /* Category tints: notification icons, calendar statuses, chart series. */
+  --spr-tint-ink: oklch(0.39 calc(0.0053 * var(--tint)) var(--nh));
+  --spr-tint-blue: #bce9f8;
+  --spr-tint-green: #c2eec9;
+  --spr-tint-yellow: #ffe999;
+  --spr-tint-pink: #fdbebe;
+  /* Alerts get one red of their own, the badge from Patrick's color-theme
+     frames. It never matches an accent (Rose's is a pale pink), and only the
+     rail's total uses it: per-item counts in the sidebar are quiet chips. */
+  --spr-alert: #c93a3a;
+  --spr-on-alert: #fff;
+  --spr-event-blue-fill: #cceff9;
+  --spr-event-blue-bar: #51afe1;
+  --spr-event-blue-text: #0a4657;
+  --spr-event-green-fill: #d3f3d9;
+  --spr-event-green-bar: #10995a;
+  --spr-event-green-text: #154c1f;
+  --spr-event-gray-fill: oklch(0.941 calc(0.0032 * var(--tint)) var(--nh));
+  --spr-event-gray-bar: #708693;
+  --spr-event-gray-text: #384349;
+  --spr-chart-red: #fc7d7d;
+  --spr-chart-red-soft: #ffe6e6;
+  --spr-chart-green: #6ad77f;
+  --spr-chart-green-soft: #e7f8ea;
+  --spr-chart-blue: #6dc1ee;
+  --spr-chart-blue-soft: #edf9fd;
+  --spr-refer: linear-gradient(90deg, #ffc600 4.46%, #49c5e9 45.05%, #fda6a6 84.84%);
+  --spr-presence: var(--spr-alert);
+
+  /* Menus and focus */
+  --spr-popover: #fff;
+  --spr-popover-edge: oklch(0.9 calc(0.006 * var(--tint)) var(--nh) / 70%);
+  /* A segmented control's track inside a popover: the plain track is near white
+     on white there, so it takes the control gray (Patrick, October 10, 2026). */
+  --spr-popover-track: var(--spr-control);
+  --spr-menu-hover: var(--spr-control);
+  --spr-menu-pressed: var(--spr-track-selected);
+  /* Focus rings use the text color: it passes 3:1 on every surface, where
+     Sun's yellow would vanish on white. */
+  --spr-focus: var(--spr-text);
+}
+
+/* Dark mode, Slack's way: a near-black canvas that leans faintly toward the
+   theme's hue, and a nav that carries the color as a deep version of it.
+   Recessed panels sit darker than the canvas, raised ones lighter. */
+.spr-app[data-mode='dark'] {
+  --pal-canvas: oklch(0.215 calc(0.006 * var(--tint)) var(--nh));
+  --pal-recess: oklch(0.185 calc(0.006 * var(--tint)) var(--nh));
+  --pal-recess-soft: oklch(0.185 calc(0.006 * var(--tint)) var(--nh));
+  --pal-active: oklch(0.29 calc(0.01 * var(--tint)) var(--nh));
+  --pal-active-soft: oklch(0.29 calc(0.01 * var(--tint)) var(--nh));
+  --pal-tile: oklch(0.28 calc(0.01 * var(--tint)) var(--nh));
+  --pal-knob: oklch(0.3 calc(0.01 * var(--tint)) var(--nh));
+  --pal-selected: oklch(0.36 calc(0.014 * var(--tint)) var(--nh));
+  --pal-edge: oklch(1 0 0 / 7%);
+  /* The colored nav stays the darkest layer, as in light mode: rail darkest,
+     sidebar a step up, page lightest. At equal lightness the color would read
+     as a stain rather than a frame. --deep-c is the most chroma sRGB holds at
+     these lightnesses; Patrick found that too saturated and too dark, so the
+     nav takes about two thirds of it, a little lighter. */
+  --pal-tinted: oklch(0.17 calc(var(--deep-c) * 0.6) var(--h));
+  --pal-tinted-raised: oklch(0.195 calc(var(--deep-c) * 0.65) var(--h));
+  --pal-tinted-active: oklch(0.29 calc(var(--deep-c) * 0.8) var(--h));
+  /* Short and soft: a long dark shadow pooled over the rail's icons. */
+  --pal-side-shadow: -1px 0 16px -8px rgb(0 0 0 / 28%);
+  --pal-tinted-shadow: -1px 0 16px -8px rgb(0 0 0 / 28%);
+
+  --fg-strong: oklch(0.94 calc(0.006 * var(--tint)) var(--nh));
+  --fg: oklch(0.74 calc(0.008 * var(--tint)) var(--nh));
+  --fg-quiet: oklch(0.66 calc(0.008 * var(--tint)) var(--nh));
+  --fg-chevron: oklch(0.8 calc(0.008 * var(--tint)) var(--nh));
+  --fg-divider: oklch(1 0 0 / 12%);
+  --fg-tinted-strong: oklch(0.97 calc(0.006 * var(--tint)) var(--h));
+  --fg-tinted: oklch(0.97 calc(0.006 * var(--tint)) var(--h) / 80%);
+  --fg-tinted-quiet: oklch(0.97 calc(0.006 * var(--tint)) var(--h) / 62%);
+  --fg-tinted-search: oklch(0.82 calc(0.012 * var(--tint)) var(--h));
+  --fg-tinted-divider: oklch(1 0 0 / 14%);
+  --fg-tinted-link: #8fd6ff;
+
+  --spr-surface: oklch(0.215 calc(0.006 * var(--tint)) var(--nh));
+  --spr-text: oklch(0.94 calc(0.006 * var(--tint)) var(--nh));
+  --spr-text-body: oklch(0.84 calc(0.007 * var(--tint)) var(--nh));
+  --spr-text-muted: oklch(0.7 calc(0.008 * var(--tint)) var(--nh));
+  --spr-text-faint: oklch(0.63 calc(0.008 * var(--tint)) var(--nh));
+  --spr-icon-muted: oklch(0.68 calc(0.006 * var(--tint)) var(--nh));
+  --spr-control: oklch(0.275 calc(0.009 * var(--tint)) var(--nh));
+  --spr-control-quiet: oklch(0.275 calc(0.009 * var(--tint)) var(--nh));
+  --spr-track: oklch(0.255 calc(0.008 * var(--tint)) var(--nh));
+  --spr-track-selected: oklch(0.34 calc(0.012 * var(--tint)) var(--nh));
+  --spr-line: oklch(0.285 calc(0.008 * var(--tint)) var(--nh));
+  --spr-line-soft: oklch(0.265 calc(0.008 * var(--tint)) var(--nh));
+  --spr-field-border: oklch(0.34 calc(0.01 * var(--tint)) var(--nh));
+  --spr-row-hover: oklch(0.245 calc(0.008 * var(--tint)) var(--nh));
+  --spr-chip: oklch(1 0 0 / 8%);
+  --spr-today: oklch(0.9 calc(0.02 * var(--tint)) var(--nh));
+  --spr-on-today: oklch(0.215 calc(0.006 * var(--tint)) var(--nh));
+  /* On dark tiles any light line stands out, so every theme uses its accent;
+     the ring keeps its inner dot in the text color. */
+  --spr-now: var(--accent-bright, var(--accent));
+  --spr-now-fill: oklch(0.215 calc(0.006 * var(--tint)) var(--nh));
+  --spr-now-dot: oklch(0.94 calc(0.006 * var(--tint)) var(--nh));
+
+  --spr-accent-line: var(--accent-bright, var(--accent));
+  /* Mixing a light accent into near-black turns yellow olive and pink brown,
+     so dark mode raises the surface instead and lets the accent color the mark. */
+  --spr-accent-soft: oklch(0.3 calc(0.01 * var(--tint)) var(--nh));
+  --spr-on-accent-soft: var(--spr-accent-line);
+  --spr-unread: oklch(0.25 calc(0.008 * var(--tint)) var(--nh));
+  --spr-link: #6cc0f5;
+  --spr-positive: #4cc965;
+  --spr-negative: #ff7a7a;
+
+  --spr-tint-ink: oklch(0.93 0.01 var(--h));
+  --spr-tint-blue: oklch(0.34 0.05 230);
+  --spr-tint-green: oklch(0.34 0.055 150);
+  --spr-tint-yellow: oklch(0.38 0.07 75);
+  --spr-tint-pink: oklch(0.36 0.065 15);
+  /* Events: quiet fills a step above the canvas, the status carried by a
+     bright bar, so the week reads as a schedule rather than a wall of color. */
+  --spr-event-blue-fill: oklch(0.285 0.04 228);
+  --spr-event-blue-bar: #4aa8da;
+  --spr-event-blue-text: oklch(0.9 0.035 222);
+  --spr-event-green-fill: oklch(0.29 0.045 152);
+  --spr-event-green-bar: #34b26e;
+  --spr-event-green-text: oklch(0.9 0.045 150);
+  --spr-event-gray-fill: oklch(0.29 calc(0.01 * var(--tint)) var(--nh));
+  --spr-event-gray-bar: #7d8f9a;
+  --spr-event-gray-text: oklch(0.86 0.01 230);
+  --spr-chart-red: #ff8a8a;
+  --spr-chart-red-soft: oklch(0.3 0.05 20);
+  --spr-chart-green: #6fe08a;
+  --spr-chart-green-soft: oklch(0.3 0.05 150);
+  --spr-chart-blue: #74c9f5;
+  --spr-chart-blue-soft: oklch(0.3 0.04 230);
+
+  --spr-popover: oklch(0.255 calc(0.008 * var(--tint)) var(--nh));
+  --spr-popover-edge: oklch(1 0 0 / 9%);
+  /* The dark popover is the track's own color, so the track sits a step below it. */
+  --spr-popover-track: var(--spr-surface);
+  --spr-menu-hover: oklch(0.3 calc(0.01 * var(--tint)) var(--nh));
+  --spr-menu-pressed: oklch(0.34 calc(0.012 * var(--tint)) var(--nh));
+}
+
+/* Lavender's accent is a deep violet that sinks on a dark canvas; lift it,
+   but only as far as white text on it still reads. */
+.spr-app[data-mode='dark'][data-color='lavender'] {
+  --accent: #7556f5;
+  /* Thin marks (the now-line, the search key's icon) need a lighter violet. */
+  --accent-bright: #a18cff;
+}
+
+/* ---------- Nav styles ----------
+   Each style says which surface the rail and the sidebar use, and so which
+   inks go on them. The five run from quiet (white) to full color. */
+
+:is(.spr-app, .spr-thumb) {
+  --rail-bg: var(--pal-recess);
+  --rail-active: var(--pal-active);
+  --rail-knob: var(--pal-knob);
+  --side-bg: var(--pal-recess);
+  --side-active: var(--pal-active);
+  --side-tile: var(--pal-tile);
+  --side-edge: var(--pal-edge);
+  --side-divider: var(--spr-line);
+  --side-shadow: var(--pal-side-shadow);
+  --side-selected: var(--pal-selected);
+  --rail-ink-strong: var(--fg-strong);
+  --rail-ink: var(--fg);
+  --rail-search: var(--fg-quiet);
+  --rail-divider: var(--fg-divider);
+  --side-ink-strong: var(--fg-strong);
+  --side-ink: var(--fg);
+  --side-ink-quiet: var(--fg);
+  --side-chevron: var(--fg-chevron);
+  --side-link: var(--spr-link);
+  --side-refer-ink: var(--spr-text-body);
+  --help-bg: var(--pal-tile);
+  --help-ink: var(--fg-strong);
+}
+
+:is(.spr-app, .spr-thumb)[data-nav='white'] {
+  --rail-bg: var(--pal-canvas);
+  --rail-knob: var(--pal-active-soft);
+  --side-bg: var(--pal-canvas);
+  --side-active: var(--pal-active-soft);
+  --side-tile: var(--pal-active-soft);
+}
+:is(.spr-app, .spr-thumb)[data-nav='gray-white'] {
+  --side-bg: var(--pal-canvas);
+  --side-active: var(--pal-active-soft);
+  --side-tile: var(--pal-active-soft);
+}
+:is(.spr-app, .spr-thumb)[data-nav='dark-light'],
+:is(.spr-app, .spr-thumb)[data-nav='full'] {
+  --rail-bg: var(--pal-tinted);
+  --rail-active: var(--pal-tinted-active);
+  --rail-knob: var(--pal-tinted-active);
+  --rail-ink-strong: var(--fg-tinted-strong);
+  --rail-ink: var(--fg-tinted);
+  --rail-search: var(--fg-tinted-search);
+  --rail-divider: var(--fg-tinted-divider);
+}
+:is(.spr-app, .spr-thumb)[data-nav='dark-light'] {
+  --side-bg: var(--pal-recess-soft);
+  --side-edge: transparent;
+}
+:is(.spr-app, .spr-thumb)[data-nav='full'] {
+  --side-bg: var(--pal-tinted-raised);
+  --side-active: var(--pal-tinted-active);
+  --side-tile: var(--pal-tinted-active);
+  --side-selected: var(--pal-tinted-active);
+  --side-edge: transparent;
+  --side-divider: transparent;
+  --side-shadow: var(--pal-tinted-shadow);
+  --side-ink-strong: var(--fg-tinted-strong);
+  --side-ink: var(--fg-tinted);
+  --side-ink-quiet: var(--fg-tinted-quiet);
+  --side-chevron: var(--fg-tinted);
+  --side-link: var(--fg-tinted-link);
+  --side-refer-ink: var(--fg-tinted-strong);
+  --help-bg: var(--pal-tinted-raised);
+  --help-ink: var(--fg-tinted-strong);
+}
+
+/* In dark mode the light styles' "gray" panels recess below the canvas and
+   their active fills lift above it; the canvas edge is a faint light line. */
+:is(.spr-app, .spr-thumb)[data-mode='dark']:not([data-nav='full']) {
+  --help-bg: var(--pal-active);
+}
+:is(.spr-app, .spr-thumb)[data-mode='dark'][data-nav='dark-light'] {
+  --side-bg: var(--pal-recess);
+}
+:is(.spr-app, .spr-thumb)[data-mode='dark'][data-nav='full'] {
+  --side-divider: var(--pal-edge);
+}
+
+/* Light mode: the pastel accents of Rose, Green and Sky blend into event tiles
+   of their own hue, so the now line takes the theme's ink instead. */
+.spr-app:not([data-mode='dark']):is([data-color='red'], [data-color='green'], [data-color='blue']) {
+  --spr-now: var(--ink);
+  --spr-now-dot: var(--accent-line);
+}

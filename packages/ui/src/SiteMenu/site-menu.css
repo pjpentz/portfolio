@@ -1,0 +1,75 @@
+/* The header's menu below 1024 px (SiteMenu.tsx): Music's button, once music has
+   played, then the menu's, 8 apart, 16 on touch, where each target grows to 44. */
+.site-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+@media (pointer: coarse) {
+  .site-menu { gap: var(--space-16); }
+}
+
+/* Music's and the menu's buttons at 32 px, their icons 16 (Patrick, November 25,
+   2026: 28 read small on a phone). */
+.site-menu .icon-button {
+  width: var(--space-32);
+  height: var(--space-32);
+}
+
+/* At the header's end, its icon in line with the page's edge, as the wordmark is at
+   the start: a 32 px button's 16 px icon sits 8 in. */
+.site-menu-button {
+  margin-right: calc(var(--layout-gutter) - var(--layout-header-padding-end) - var(--space-8) - var(--stroke-default) * 2);
+}
+
+/* The links: rows drawn as the Music channels' once were, each a 32 px tile with
+   what it is, its name, and at its end what a press does, the tiles in line with the
+   panel's edge. A row's hover is the tile's tint, and the tile's own tint gives way
+   to it, so the tile melts into the row. */
+.site-menu-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu-link {
+  --color-surface-hover: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+  --color-surface-pressed: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
+  border-radius: var(--radius-12);
+  color: var(--color-text-primary);
+}
+
+.site-menu-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  border-radius: var(--radius-8);
+  background: color-mix(in oklab, var(--color-text-primary) 6%, transparent);
+  color: var(--color-icon-primary);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.site-menu-text { flex: 1; }
+
+.site-menu-end {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-icon-secondary);
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.site-menu-link:active .site-menu-tile { background: transparent; }
+
+@media (hover: hover) {
+  .site-menu-link:hover .site-menu-tile { background: transparent; }
+  .site-menu-link:hover .site-menu-end { color: var(--color-icon-primary); }
+}

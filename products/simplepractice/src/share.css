@@ -1,0 +1,145 @@
+/* The share flow, full screen over the chart, from Patrick's Figma (Schedule
+   measures, frames 6 to 21): a 116px header, the list, an 80px footer.
+   Page coordinates, 1440 × 900. */
+
+.sp-share { position: absolute; inset: 0; z-index: 3; background: var(--sp-surface-default); }
+/* The sheet's fill bleeds 1px past its edges, under its content, so the blue top bar
+   it shares an edge with can't show through the antialiased left edge. The
+   window clips the bleed. */
+.sp-share::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: inherit; }
+
+.sp-share-head { position: relative; height: 116px; border-bottom: 1px solid var(--sp-border-default); }
+.sp-share-title { position: absolute; left: 25px; top: 34px; font-size: 24px; line-height: 32px; font-weight: 500; }
+.sp-share-close { position: absolute; left: 1381px; top: 26px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 4px; color: var(--sp-text-secondary); }
+.sp-share-close.is-hover { background: var(--sp-smoke-200); }
+.sp-steps { position: absolute; left: 25px; top: 80px; display: flex; gap: 32px; height: 36px; }
+.sp-step { position: relative; display: flex; gap: 8px; height: 36px; padding-top: 8px; color: var(--sp-text-secondary); font-weight: 500; }
+.sp-step i { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--sp-smoke-400); color: var(--sp-fixed-white); font-size: 11px; line-height: 16px; font-style: normal; text-align: center; }
+.sp-step.is-active { color: var(--sp-text-link); }
+.sp-step.is-active i { background: var(--sp-ocean-500); }
+.sp-step-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sp-ocean-500); }
+.sp-step-line.is-sliding { right: auto; }
+
+.sp-share-body { position: absolute; left: 0; right: 0; top: 116px; bottom: 80px; overflow: hidden; }
+.sp-share-page { position: absolute; inset: 0; }
+.sp-share-scroll { width: 1000px; padding: 24px 0 24px 24px; }
+
+.sp-portal-banner { display: flex; align-items: center; gap: 8px; width: 976px; height: 48px; padding: 0 12px; border: 1px solid var(--sp-amber-300); border-radius: 4px; background: var(--sp-amber-100); color: var(--sp-amber-900); font-weight: 600; }
+.sp-portal-banner svg { color: var(--sp-mint-600); }
+.sp-info-banner { display: flex; align-items: center; justify-content: space-between; width: 976px; height: 48px; margin-top: 16px; padding: 0 12px 0 16px; border: 1px solid var(--sp-steel-300); border-radius: 4px; background: var(--sp-steel-100); color: var(--sp-smoke-600); }
+.sp-view-message { color: var(--sp-text-link); font-weight: 600; }
+.sp-view-message.is-hover { color: var(--sp-ocean-700); }
+
+.sp-client-line { display: flex; align-items: center; gap: 12px; margin-top: 32px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.sp-client-line.is-small { font-size: 14px; line-height: 20px; font-weight: 400; }
+.sp-client-line b { font-weight: 600; }
+.sp-share-scroll > .sp-client-line:first-child { margin-top: 0; }
+.sp-client-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sp-steel-500); color: var(--sp-fixed-white); font-size: 13px; line-height: 20px; font-weight: 700; }
+
+/* ---------- Item list ---------- */
+
+.sp-share-lists { width: 936px; margin: 16px 0 0 40px; }
+.sp-share-section { position: relative; height: 28px; margin-top: 16px; border-bottom: 1px solid var(--sp-border-default); font-size: 13px; line-height: 18px; color: var(--sp-text-secondary); }
+.sp-share-section:first-child { margin-top: 0; }
+.sp-share-section span { position: absolute; top: 5px; }
+.sp-share-section span:first-child { left: 8px; }
+.sp-share-section span:nth-last-child(2) { left: 644px; }
+.sp-share-section span:last-child { right: 8px; }
+.sp-share-section .sp-share-frequency-head { left: 382px; }
+
+.sp-share-row { position: relative; height: 48px; border-top: 1px solid var(--sp-border-default); }
+.sp-share-section + .sp-share-row { --row: 47px; border-top: 0; height: 47px; }
+.sp-share-row.is-hover { background: var(--sp-row-hover); }
+.sp-share-row > span { position: absolute; }
+.sp-share-row .sp-checkbox { left: 8px; top: 15px; }
+.sp-share-name, .sp-share-measure { left: 32px; top: 13px; }
+.sp-share-measure { width: 332px; }
+.sp-share-measure span { display: inline-block; }
+.sp-share-date { left: 644px; top: 13px; }
+.sp-share-date.is-quiet { color: var(--sp-text-secondary); }
+.sp-share-status { right: 8px; top: 13px; }
+/* A measure row keeps its height when checked and opens to 70px, by --open (0..1), for the helper line. */
+.sp-share-row.is-measure { height: calc(var(--row, 48px) + (70px - var(--row, 48px)) * var(--open, 0)); }
+.sp-share-frequency { left: 372px; top: 0; width: 264px; height: 100%; }
+.sp-share-once { position: absolute; left: 10px; top: 13px; color: var(--sp-text-secondary); }
+
+.sp-checkbox { position: relative; display: block; width: 16px; height: 16px; border: 1.25px solid var(--sp-smoke-300); border-radius: 3px; background: var(--sp-surface-default); }
+.sp-checkbox.is-checked { border-color: var(--sp-ocean-500); background: var(--sp-ocean-500); }
+.sp-checkbox.is-disabled { border-color: var(--sp-smoke-300); background: var(--sp-smoke-300); }
+/* The 16px glyph is as big as the whole box, border included, so it's centred on
+   the box rather than laid out inside the border. */
+.sp-checkbox svg { position: absolute; left: 50%; top: 50%; display: block; max-width: none; transform: translate(-50%, -50%); }
+.sp-checkbox path { fill: none; stroke: var(--sp-fixed-white); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.sp-select {
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 248px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--sp-smoke-300);
+  border-radius: 4px;
+  background: var(--sp-surface-default);
+}
+.sp-select svg { color: var(--sp-text-secondary); }
+.sp-select.is-hover { border-color: var(--sp-smoke-400); }
+.sp-select.is-focused { border-color: var(--sp-ocean-800); box-shadow: 0 0 0 3px var(--sp-ocean-200); }
+.sp-select-helper { position: absolute; left: 2px; top: 43px; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); white-space: nowrap; }
+
+/* The frequency menu opens like a native popup: the chosen option over the select. */
+.sp-menu {
+  position: absolute;
+  left: -36px;
+  top: 16px;
+  z-index: 2;
+  width: 280px;
+  padding: 4px;
+  border: 0.5px solid var(--sp-smoke-400);
+  border-radius: 6px;
+  background: var(--sp-smoke-200);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 17%);
+}
+.sp-menu-item { position: relative; display: block; height: 22px; padding: 3px 0 0 20px; border-radius: 4px; font-size: 12px; line-height: 16px; }
+.sp-menu-item svg { position: absolute; left: 4px; top: 5px; }
+.sp-menu-item.is-highlighted { background: var(--sp-ocean-500); color: var(--sp-fixed-white); }
+
+/* ---------- Compose and review ---------- */
+
+.sp-compose-label { display: flex; align-items: center; gap: 4px; margin-top: 20px; }
+.sp-compose-label svg { color: var(--sp-smoke-700); }
+.sp-compose-email { width: 976px; height: 180px; margin-top: 4px; padding: 11px; border: 1px solid var(--sp-smoke-300); border-radius: 4px; background: var(--sp-smoke-100); color: var(--sp-text-secondary); }
+.sp-compose-note { margin-top: 4px; font-size: 12px; line-height: 16px; }
+
+.sp-review { margin-left: 48px; }
+.sp-review-kind { margin-top: 12px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.sp-review-item { display: flex; gap: 8px; margin-top: 12px; }
+.sp-review-item svg { flex: none; margin-top: 2px; color: var(--sp-mint-700); }
+.sp-review-note { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--sp-text-secondary); }
+.sp-review-item > div > div:first-child { margin-bottom: 2px; }
+
+/* ---------- Footer ---------- */
+
+.sp-share-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; border-top: 1px solid var(--sp-border-default); background: var(--sp-surface-default); }
+.sp-share-foot .sp-button { position: absolute; top: 23px; }
+.sp-share-foot .sp-button:first-child { left: 24px; }
+.sp-share-foot .sp-button.is-primary { right: 440px; }
+.sp-button.is-quiet { padding: 0 12px; color: var(--sp-smoke-600); }
+
+/* ---------- Saving dialog and toast ---------- */
+
+.sp-scrim { position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / 40%); }
+.sp-dialog { position: absolute; left: 400px; top: 350px; z-index: 4; width: 640px; height: 200px; padding: 24px; border: 1px solid var(--sp-border-default); border-radius: 4px; background: var(--sp-surface-default); box-shadow: 0 4px 8px rgb(0 0 0 / 6%); }
+.sp-dialog-title { font-size: 24px; line-height: 32px; font-weight: 500; }
+.sp-dialog p { margin: 34px 0 0; }
+
+/* The toast from SimplePractice's current product: bottom centre, a card with a 4px
+   green edge. Raised surface, so it lifts off the page in dark mode too. */
+.sp-toast { position: absolute; left: 540px; top: 820px; z-index: 5; display: flex; align-items: center; gap: 12px; width: 360px; height: 56px; padding: 0 12px 0 20px; overflow: hidden; border: 1px solid var(--sp-border-default); border-radius: 4px; background: var(--sp-surface-raised); box-shadow: 0 4px 12px rgb(0 0 0 / 12%); color: var(--sp-text-primary); font-size: 16px; line-height: 24px; }
+.sp-toast::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--sp-mint-500); }
+.sp-toast > svg { flex: none; color: var(--sp-mint-600); }
+.sp-toast-close { display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; border-radius: 50%; color: var(--sp-text-primary); }
+.sp-toast-close.is-hover { background: var(--sp-smoke-200); }

@@ -1,0 +1,6 @@
+/* SimplePractice redesign: every theme at once. Real size; the camera scales. */
+
+.spr-theming-grid *, .spr-theming-grid *::before, .spr-theming-grid *::after { box-sizing: border-box; }
+.sptg-world { position: relative; width: 100%; height: 100%; }
+.sptg-tile { position: absolute; width: 1440px; height: 900px; overflow: hidden; border-radius: var(--demo-window-radius); box-shadow: var(--demo-window-shadow); }
+.sptg-layer { position: absolute; inset: 0; }

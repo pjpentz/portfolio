@@ -1,0 +1,62 @@
+/* Active clients, measured from the Figma "Clients List Content Area"
+   (1144 × 900). Content padding 16 / 24. */
+
+.spr-clients-title { position: absolute; left: 24px; top: 16px; margin: 0; font: var(--spr-type-heading-xl); color: var(--spr-text); }
+.spr-clients-count { position: absolute; left: 24px; top: 40px; font: var(--spr-type-body-s); color: var(--spr-text-muted); }
+
+.spr-clients-toolbar { position: absolute; left: 24px; top: 72px; right: 24px; display: flex; gap: 8px; }
+.spr-clients-toolbar .spr-caret { color: var(--spr-text-muted); }
+.spr-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 292px;
+  height: 32px;
+  margin-right: 8px;
+  padding: 0 12px 0 4px;
+  border: 1px solid var(--spr-field-border);
+  border-radius: 8px;
+  color: var(--spr-text-muted);
+}
+.spr-search-key { display: grid; place-items: center; width: 30px; height: 22px; border-radius: 6px; background: var(--spr-accent-soft); color: var(--spr-on-accent-soft); }
+.spr-button.spr-clients-new { margin-left: auto; }
+
+/* ---------- Table ---------- */
+
+.spr-table { position: absolute; left: 24px; top: 120px; width: 1096px; }
+.spr-table-head, .spr-table-row {
+  display: grid;
+  grid-template-columns: 237px 93px 1fr 1fr 52px;
+  gap: 24px;
+  padding: 0 8px;
+}
+.spr-table-head {
+  height: 32px;
+  padding-top: 8px;
+  box-shadow: inset 0 -2px var(--spr-line-soft);
+  font: var(--spr-type-body-s-strong);
+  color: var(--spr-text-muted);
+}
+.spr-table-head > :last-child { text-align: right; }
+.spr-table-row {
+  align-items: center;
+  min-height: 56px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  box-shadow: inset 0 -1px var(--spr-line-soft);
+  font: var(--spr-type-body-s);
+  color: var(--spr-text);
+}
+.spr-table-row.is-tall { align-items: start; }
+.spr-table-row.is-hover { background: var(--spr-row-hover); }
+.spr-table-name { font: var(--spr-type-heading-m); }
+.spr-table-row.is-hover .spr-table-name { text-decoration: underline; text-underline-offset: 3px; }
+.spr-type-chip { display: inline-block; padding: 2px 8px; border-radius: 14px; background: var(--spr-control); color: var(--spr-text-body); font: var(--spr-type-body-s-strong); }
+.spr-table-lines { display: flex; flex-direction: column; gap: 2px; }
+.spr-contact { display: flex; align-items: center; gap: 4px; }
+.spr-contact-label { width: 40px; flex: none; color: var(--spr-text-muted); }
+.spr-yes { color: var(--spr-positive); }
+.spr-no { color: var(--spr-negative); }
+.spr-link { color: var(--spr-link); }
+.spr-table-manage { display: grid; place-items: center; justify-self: end; width: 32px; height: 32px; margin-top: -6px; margin-bottom: -6px; border-radius: 8px; color: var(--spr-text); }
+.spr-table-row.is-tall .spr-table-manage { margin-top: 0; }

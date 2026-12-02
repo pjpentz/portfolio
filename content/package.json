@@ -1,0 +1,16 @@
+{
+  "name": "@portfolio/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./paths": "./src/paths.ts",
+    "./flags": "./src/flags.ts",
+    "./archive": "./src/archive.ts",
+    "./media/*": "./media/*"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

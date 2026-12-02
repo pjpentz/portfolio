@@ -1,0 +1,57 @@
+/* The hero inside a ProjectCard's media frame: it fills the frame, and arrives
+   with a fade once its code has loaded, as a highlight does. */
+
+.hero-playback,
+.hero-playback-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-playback-stage .demo-stage {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hidden until its images and fonts are in (useStageReady), over the still. */
+.hero-playback-stage:not([data-ready]) { opacity: 0; }
+.hero-playback-stage[data-ready] {
+  animation: hero-playback-enter var(--motion-duration-slow) var(--motion-easing-enter);
+}
+
+@keyframes hero-playback-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The lift: hovering or focusing a card raises its hero a little toward the
+   visitor as the loop starts, and lowers it again as the loop runs down. The
+   card's frame stays put and clips it. A hero that fills more of its card
+   takes a subtler lift, since the same scale moves it more. Touch screens have
+   no hover, so they play in view without it. */
+.hero-playback { --hero-playback-lift: translateY(-0.5%) scale(1.012); }
+.hero-playback[data-lift='full'] { --hero-playback-lift: translateY(-1%) scale(1.025); }
+
+.hero-playback-stage {
+  transition: transform var(--motion-duration-settle) var(--motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .project-card:hover .hero-playback-stage {
+    transform: var(--hero-playback-lift);
+    transition-timing-function: var(--motion-easing-enter);
+  }
+}
+
+.project-card:focus-visible .hero-playback-stage {
+  transform: var(--hero-playback-lift);
+  transition-timing-function: var(--motion-easing-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-playback-stage,
+  .hero-playback-stage[data-ready] { animation: none; }
+
+  .project-card:hover .hero-playback-stage,
+  .project-card:focus-visible .hero-playback-stage { transform: none; }
+}
