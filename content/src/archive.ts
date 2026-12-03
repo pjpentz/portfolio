@@ -274,6 +274,11 @@ export const archive: ArchiveProject[] = [
     sections: [
       { blocks: [images(shot('emails-02', 'Email asking a client to review documents'), shot('emails-03', 'Payment receipt email'), shot('emails-05', 'Email introducing a new provider'))] },
       { title: 'Mobile', blocks: [images(shot('emails-06', 'Five of the emails at phone width'))] },
+      // The whole system as Patrick laid it out (December 2, 2026: the mini design
+      // systems go back in for design-system roles, shown whole rather than card by
+      // card). The templates built from it are left out; beside three emails and
+      // their phone widths they made the section too much.
+      { title: 'Design system', blocks: [images(shot('emails-07', 'The email system’s styles and components: type, spacing, buttons, headers, highlighted info, footers and content blocks'))] },
     ],
   },
   {
@@ -287,9 +292,31 @@ export const archive: ArchiveProject[] = [
     sections: [
       { blocks: [images(shot('portal-01', 'Profile picker in the rebranded portal'))] },
       { title: 'Before', blocks: [images(shot('portal-10', 'The original Client Portal'))] },
-      // The taller screen first, as in Before (Patrick, October 31, 2026).
-      { title: 'After', blocks: [images(shot('portal-04', 'Documents to complete'), shot('portal-05', 'Request an appointment'))] },
+      // The taller screen first, as in Before (Patrick, October 31, 2026). Three more
+      // screens so the product isn't outweighed by its design system (Patrick,
+      // December 2, 2026): sign-in beside booking, then billing with the documents
+      // and a form from them stacked beside it, which come out about as tall.
+      {
+        title: 'After',
+        blocks: [
+          images(shot('portal-16', 'Instant sign in by email link'), shot('portal-05', 'Request an appointment')),
+          leftOf(shot('portal-15', 'Billing and payments, with invoices, statements and account history'), shot('portal-04', 'Documents to complete'), shot('portal-14', 'A questionnaire the client has started')),
+        ],
+      },
       { title: 'Mobile', blocks: [images(shot('portal-07', 'The portal on a phone'))] },
+      // Engineers built from this system, and designers who worked on the portal
+      // afterward used it too (Patrick, December 2, 2026). The board is split in
+      // two so each part stays a readable size, with its columns top-aligned.
+      // He cut the breakpoints and page body cards on December 3: too much for
+      // this project.
+      // Feedback stays last.
+      {
+        title: 'Design system',
+        blocks: [
+          images(shot('portal-11', 'The portal’s foundations and first components: colors, spacing, radius, buttons, breadcrumbs, type and links')),
+          images(shot('portal-12', 'More of the portal’s components: inputs, accordions, tables, tabs, checkboxes and toggles, badges and profile pictures')),
+        ],
+      },
       {
         title: 'Feedback',
         blocks: [{
@@ -299,6 +326,24 @@ export const archive: ArchiveProject[] = [
           ],
         }],
       },
+    ],
+  },
+  // Shown again from December 2, 2026, once its mockups were scrubbed of the real
+  // customer and teammates (see content/src/archive-media.ts). Patrick asked for it
+  // for its original UX.
+  {
+    id: 'provisioning',
+    title: 'Provisioning System Redesign',
+    shortTitle: 'Provisioning',
+    company: 'Liferay',
+    year: '2020',
+    line: 'An internal tool for managing customer accounts, subscriptions and licenses',
+    tab: 'product',
+    sections: [
+      { blocks: [images(shot('prov-01', 'An account in the redesigned tool, with subscriptions by product and their support dates beside pinned notes'))] },
+      // No Before: the one usable 2020 screenshot looked rough (Patrick, December 2, 2026).
+      { title: 'Account details', blocks: [images(shot('prov-02', 'The account’s details, with its code being edited in place'))] },
+      { title: 'Adding subscriptions', blocks: [images(shot('prov-03', 'Nine subscriptions added at once, with a row for filling in every row together'))] },
     ],
   },
   {
@@ -333,11 +378,12 @@ export const archive: ArchiveProject[] = [
   },
   {
     id: 'help-center',
-    title: 'Help Center and Customer Portal Redesign',
+    // Shorter, with the resume's number (Patrick, December 2, 2026).
+    title: 'Help Center Redesign',
     shortTitle: 'Help Center',
     company: 'Liferay',
     year: '2018',
-    line: 'A redesigned Help Center and Customer Portal that cut support tickets by 30%',
+    line: 'A redesign that cut support tickets by 35%',
     tab: 'product',
     // The final home on its own, running off the card like Notifications; the
     // lead's two pages read too small at thumbnail size (Patrick, December 1, 2026).
@@ -353,8 +399,31 @@ export const archive: ArchiveProject[] = [
           labeled('Final', shot('help-13-3', 'The final Help Center home, with quick actions under the search')),
         )],
       },
-      { title: 'Pages', blocks: [images(shot('help-02', 'A product page with its top resources'), shot('help-03', 'Release notes filtered by product and fix pack'))] },
-      { title: 'Downloads', blocks: [images(roomy(shot('help-05', 'Product downloads')))] },
+      // Three sections in the order a customer moves through the site: the docs,
+      // then releases (downloads beside the release notes and their fix pack
+      // highlights), then the Customer Portal they sign in to. The article and two
+      // portal pages come from the 2024 case study; the project is the made-up one
+      // from Provisioning (Patrick, December 2 and 3, 2026).
+      { title: 'Docs', blocks: [images(shot('help-02', 'A product page with its top resources'), shot('help-16', 'A docs article with its section nav and page outline'))] },
+      { title: 'Releases', blocks: [images(shot('help-05', 'Product downloads'), shot('help-03', 'Release notes filtered by product and fix pack'))] },
+      { title: 'Customer Portal', blocks: [images(shot('help-17', 'A customer’s project overview, with its environments and support notes'), shot('help-18', 'The project’s timeline of upcoming events and tickets'))] },
+      // Liferay's product design system, adapted for a help center and customer
+      // portal built on Liferay DXP beside Zendesk. A plain title and no caption:
+      // the whole story doesn't fit in one line (Patrick, December 2, 2026). One
+      // board, read top to bottom, left to right: foundations, then buttons and
+      // links, form fields, and dropdowns and content. Patrick asked for colors,
+      // even padding and fewer one-off cards, so the copy adds Colors and Spacing
+      // and keeps four alert types. He found the swatches too big and dropped the
+      // empty state, so the outer columns end level, a little above the middle
+      // two (Patrick, December 2, 2026). The icons close the section as part of
+      // the same system. Feedback moves to the end.
+      {
+        title: 'Design system',
+        blocks: [
+          images(shot('help-14', 'The Help Center’s design system: colors, type, spacing and elevations, buttons and links, form fields and dropdowns, notes and alerts, cards and an article list')),
+          images(shot('help-09', 'Grid of support icons')),
+        ],
+      },
       {
         title: 'Feedback',
         blocks: [{
@@ -364,7 +433,6 @@ export const archive: ArchiveProject[] = [
           ],
         }],
       },
-      { title: 'Iconography', blocks: [images(shot('help-09', 'Grid of support icons'))] },
     ],
   },
   {
@@ -379,6 +447,37 @@ export const archive: ArchiveProject[] = [
       { blocks: [images(shot('partner-01', 'Resources page with filters and featured downloads'))] },
       // Partner Sales joins the partner home beside the tall welcome page (October 31, 2026).
       { title: 'Pages', blocks: [leftOf(shot('partner-02', 'Welcome page for a new partner'), shot('partner-03', 'Partner home with announcements'), shot('partner-04', 'Partner Sales page with tools and resources'))] },
+    ],
+  },
+  // Back in, last of the product work: the app first, then the icons and the
+  // graphics (Patrick, December 2, 2026: the app leads, with more of its screens,
+  // and the list shows the first phone screen, not the logo). The six ordering
+  // screens have their typos fixed. An animated landing screen can take the first
+  // phone's place once he finds the video. The graphics credit carries over the
+  // 2024 portfolio's note that they mix original and downloaded elements.
+  {
+    id: 'tumee',
+    title: 'TuMee',
+    company: 'TuMee',
+    year: '2014–2017',
+    line: 'The iPhone app and brand for a delivery startup, as its only designer',
+    tab: 'product',
+    thumbnail: { from: 'tumee-02-1.avif', fit: 'phone' },
+    sections: [
+      { blocks: [images(shot('tumee-02', 'Three iPhone screens: choosing cheap or fast delivery, checking out with a delivery fee picker and tracking an order'))] },
+      { title: 'Ordering', blocks: [images(shot('tumee-09', 'Six iPhone screens in order: typing a delivery address, browsing nearby places, a bakery’s menu, a decaf roast with its size and special instructions, the cart, and the delivery request received'))] },
+      { title: 'Icons', blocks: [images(art('tumee-01', 'TuMee’s icons: foods on wheels, a parachuting taco, a chicken with a propeller and line icons for the app'))] },
+      {
+        title: 'Graphics',
+        blocks: [creditedGallery('Made with original and downloaded elements', 3,
+          square(art('tumee-03', 'A man on a couch holding up a sandwich')),
+          square(art('tumee-04', 'A woman in a robe on a throne, soaking her feet among shopping bags')),
+          square(art('tumee-05', 'Circles of things to deliver around the TuMee logo')),
+          square(art('tumee-06', 'A burger on wheels flying an American flag')),
+          square(art('tumee-07', 'A hand choosing the middle of three coins')),
+          square(art('tumee-08', 'A donut on wheels among sprinkles')),
+        )],
+      },
     ],
   },
   // First among the personal projects (Patrick, October 31, 2026): its clip is the sharper one.
@@ -523,12 +622,12 @@ export const archive: ArchiveProject[] = [
 /**
  * Left out until their exports are redone in Figma with made-up names and
  * generic faces (October 8, 2026). The Retirement Savings Portal shows the real
- * prospect's name and news photos of real people; the Provisioning System shows
- * a real customer account with contacts and internal notes; Publications shows
- * coworkers' names and faces. The Help Center's ticket page, which names a real
- * customer, is left out of its project for the same reason.
+ * prospect's name and news photos of real people; Publications shows coworkers'
+ * names and faces. The Help Center's ticket page, which names a real customer, is
+ * left out of its project for the same reason. The Provisioning System came back
+ * on December 2, 2026, after that scrub.
  */
-export const hiddenArchiveIds = ['retirement-portal', 'provisioning', 'publications'] as const;
+export const hiddenArchiveIds = ['retirement-portal', 'publications'] as const;
 
 export const findArchiveProject = (id: string) => archive.find(project => project.id === id);
 
