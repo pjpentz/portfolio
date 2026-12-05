@@ -1,13 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useMatches, useNavigationType, type Location } from 'react-router';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { isRouteErrorResponse, Link, Links, Meta, Outlet, PrefetchPageLinks, Scripts, ScrollRestoration, UNSAFE_FrameworkContext, useLocation, useMatches, useNavigation, useNavigationType, useResolvedPath, type Location } from 'react-router';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { flags, footer, footerLinks, profile } from '@portfolio/content';
-import { AfterHoursRoom, DisplayRail, DisplaySettingsProvider, displaySettingsScript, heroOnScreen, LinkProvider, music, PlaybackCoordinator, receiveHero, releaseHero, setSceneStylesheets, SiteFooter, SiteHeader, SiteMenu, type LinkComponent } from '@portfolio/ui';
+import { AfterHoursRoom, DisplayRail, DisplaySettingsProvider, displaySettingsScript, heroOnScreen, LinkProvider, music, PageProgress, PlaybackCoordinator, receiveHero, releaseHero, setSceneStylesheets, SiteFooter, SiteHeader, SiteMenu, type LinkComponent } from '@portfolio/ui';
 import '@portfolio/tokens/fonts.css';
 import '@portfolio/tokens/tokens.css';
 import './site.css';
 import { hasRoomBelow, ROOMS, roomOf } from './after-hours/rooms.ts';
+import { isConstrainedNetwork, prefetchRouteScenes, PROJECT_PAGE } from './route-prefetch.ts';
 import { sceneLists } from './scene-files.ts';
 import { musicLibrary } from './music.ts';
 // Dev only: the studio's options link opens the site in a theme, or as touch (options.ts).
@@ -39,13 +40,82 @@ export const links: Route.LinksFunction = () => [
 ];
 
 /**
- * Portfolio components link through the router, preloading a page's code on
- * hover or focus. Each move between pages runs as a view transition (site.css):
- * the page cross-fades, an opened home card grows into its project's hero and
- * shrinks back on the way home, and the links at the end of a project step the
- * way their arrows point.
+ * Portfolio components link through the router, preloading a page's code and
+ * its lead demo files on hover, focus, or touchstart. Each move between pages
+ * runs as a view transition (site.css): the page cross-fades, an opened home
+ * card grows into its project's hero and shrinks back on the way home, and the
+ * links at the end of a project step the way their arrows point. While the page
+ * a link opens is loading, the link carries data-pending, and the component
+ * holds its pressed look, so a click on a slow connection shows which link
+ * was clicked; if the wait goes on, the bar at the top says it landed
+ * (PageChangeBar).
  */
-const SiteLink: LinkComponent = props => <Link prefetch="intent" viewTransition {...props} />;
+const SiteLink: LinkComponent = ({ onMouseEnter, onFocus, onTouchStart, ...props }) => {
+  const pending = usePendingPage(props.to);
+  const warm = <Event,>(handler?: (event: Event) => void) => (event: Event) => {
+    prefetchRouteScenes(props.to);
+    handler?.(event);
+  };
+  return <Link prefetch="intent" viewTransition data-pending={pending ? '' : undefined} {...props} onMouseEnter={warm(onMouseEnter)} onFocus={warm(onFocus)} onTouchStart={warm(onTouchStart)} />;
+};
+
+const trimSlash = (path: string) => path.replace(/(.)\/+$/, '$1');
+
+/** True while the router is loading the page at `to`. */
+function usePendingPage(to: string): boolean {
+  const next = useNavigation().location?.pathname;
+  const { pathname } = useResolvedPath(to);
+  return next !== undefined && trimSlash(next) === trimSlash(pathname);
+}
+
+/**
+ * Once the first page has loaded and the browser is idle, fetches the project
+ * pages' code and stylesheets (about 4.5 KB, shared by all five), so opening a
+ * project waits on nothing. Hover prefetch alone can lose that race on a slow
+ * connection, and it never fetches the stylesheets the build pulled out of a
+ * page's components, which a page change waits for; the router's manifest lists
+ * them. Not on a project page, which has them already, or under Save-Data.
+ */
+function WarmProjectPages() {
+  const { pathname } = useLocation();
+  const [quiet, setQuiet] = useState(false);
+  const routes = useContext(UNSAFE_FrameworkContext)?.manifest.routes ?? {};
+  const css = Object.values(routes).find(route => `/${route?.path ?? ''}` === PROJECT_PAGE)?.css ?? [];
+  useEffect(() => {
+    if (isConstrainedNetwork()) return;
+    let idle: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const whenIdle = () => {
+      // Safari has no requestIdleCallback.
+      if ('requestIdleCallback' in window) idle = requestIdleCallback(() => setQuiet(true), { timeout: 4000 });
+      else timer = setTimeout(() => setQuiet(true), 1000);
+    };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+    return () => {
+      window.removeEventListener('load', whenIdle);
+      if (idle !== undefined) cancelIdleCallback(idle);
+      clearTimeout(timer);
+    };
+  }, []);
+  if (!quiet || pathname.startsWith('/work/')) return null;
+  return (
+    <>
+      <PrefetchPageLinks page={PROJECT_PAGE} />
+      {css.map(href => <link key={href} rel="prefetch" as="style" href={href} />)}
+    </>
+  );
+}
+
+/**
+ * The bar at the top of the window while a page change waits on its page
+ * (PageProgress): any link to another page of the site, and Back and Forward.
+ * A fast or prefetched page arrives before it shows. Before the page hydrates,
+ * a click is the browser's own page load, with its own indicator.
+ */
+function PageChangeBar() {
+  return <PageProgress pending={useNavigation().state !== 'idle'} />;
+}
 
 /** Footer links without an href yet are left out rather than shipped broken. */
 const footerIcons = footerLinks.flatMap(link => (link.href ? [{ ...link, href: link.href }] : []));
@@ -72,8 +142,10 @@ export function Layout({ children }: { children: ReactNode }) {
             </PlaybackCoordinator>
           </LinkProvider>
         </DisplaySettingsProvider>
+        <PageChangeBar />
         <ScrollRestoration getKey={scrollKey} />
         <PageArrival />
+        <WarmProjectPages />
         <RouteFocus />
         <HistoryTransitions />
         <PageChangeCleanup />

@@ -14,6 +14,7 @@
     "test": "node --test tools/*.test.ts packages/*/test/*.test.ts apps/site/test/*.test.ts && pnpm --filter @portfolio/ui-saywave test",
     "typecheck": "node tools/tokens.ts --check && node tools/check-css.ts && pnpm -r typecheck && tsc -p tools/tsconfig.json",
     "tokens": "node tools/tokens.ts",
+    "demo-timing": "node apps/site/demo-timing.ts",
     "check:css": "node tools/check-css.ts",
     "ref:import": "node tools/focusee-import.ts",
     "ref:frames": "node tools/frames.ts",

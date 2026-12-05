@@ -41,11 +41,11 @@ export function sceneLists(): Promise<SceneLists | null> {
 /** Files fetched or on their way, by URL. A failure is dropped, so the next attempt fetches it again. */
 const files = new Map<string, Promise<void>>();
 
-function fetchFile(url: string): Promise<void> {
+function fetchFile(url: string, priority: 'high' | 'low'): Promise<void> {
   let pending = files.get(url);
   if (!pending) {
     // Reading the body to its end catches a response cut off after its headers.
-    pending = fetch(url).then(async response => {
+    pending = fetch(url, { priority }).then(async response => {
       if (!response.ok) throw new Error(`${url} answered ${response.status}`);
       await response.arrayBuffer();
     });
@@ -55,8 +55,14 @@ function fetchFile(url: string): Promise<void> {
   return pending;
 }
 
-/** Resolves once every file the scene needs is in the cache; rejects if any didn't arrive. */
-export async function prefetchScene(id: string): Promise<void> {
+/**
+ * Resolves once every file the scene needs is in the cache; rejects if any didn't
+ * arrive. `low` for a scene that's only near the screen or on a page not opened
+ * yet: a plain fetch() is high priority, so it would otherwise queue a page
+ * change's own code behind it. A file already on its way keeps the priority it
+ * started with.
+ */
+export async function prefetchScene(id: string, priority: 'high' | 'low' = 'high'): Promise<void> {
   const scene = (await sceneLists())?.[id];
-  if (scene) await Promise.all(scene.files.map(fetchFile));
+  if (scene) await Promise.all(scene.files.map(url => fetchFile(url, priority)));
 }

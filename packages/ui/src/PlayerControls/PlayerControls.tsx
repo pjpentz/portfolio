@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { Corner } from '@portfolio/demo-engine/react';
+import { LOADING_REVEAL, revealPhase, type LoadingPhase } from '../behaviors/loadingReveal.ts';
+import { OUTLINE_ARC } from '../behaviors/outlineArc.ts';
 import '../behaviors/touch-target.css';
 import './player-controls.css';
 
@@ -39,7 +41,7 @@ export function PlayerControls({ playing, paused = !playing, remaining, onToggle
   const revealed = useTouchReveal(button);
   return (
     <div className="player-controls" data-corner={corner} data-paused={paused || undefined} data-revealed={revealed || undefined}>
-      <button ref={button} type="button" className="player-controls-toggle touch-target" onClick={onToggle} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
+      <button ref={button} type="button" className="player-controls-pill player-controls-toggle touch-target" onClick={onToggle} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
         <span className="player-controls-icon" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 12 12" focusable="false">
             {playing ? (
@@ -54,6 +56,41 @@ export function PlayerControls({ playing, paused = !playing, remaining, onToggle
         </span>
         <span className="player-controls-time type-label-sm" aria-hidden="true">{playing ? `${remaining}s` : 'Paused'}</span>
       </button>
+    </div>
+  );
+}
+
+export type PlayerControlsLoadingProps = {
+  /** Whole seconds the demo will open on: what the pill shows once it plays. */
+  seconds: number;
+  /** The corner the pill will sit in. Default bottom-right. */
+  corner?: Corner;
+  /** From useLoadingShimmer. */
+  phase: LoadingPhase;
+  /** True once the demo's opening frame is showing under it. Inside a DemoPlayback the pill stays hidden until then (demo-playback.css). */
+  overStill?: boolean;
+};
+
+/**
+ * PlayerControls over a demo's opening frame while its scene is on its way: the pill, at rest, with
+ * only the time the demo will open on, written as the playing pill writes it
+ * (9s), and an arc going round its outline (outline-arc.css). A pill with a
+ * time says it's a video; the arc says it's coming. It waits the loadingDelay first, so a fast load never shows it, and
+ * works from the prerendered page before any code runs. With reduced motion
+ * the outline holds the arc's colour. It's a picture of the player, not a
+ * control: hidden from assistive tech (the stage's image label already names
+ * the demo), and it never takes a click or a focus. Before the page's code
+ * runs the arc stops after a minute, so a page whose code never arrives
+ * doesn't go round forever; the code keeps it going until the scene draws or
+ * fails.
+ */
+export function PlayerControlsLoading({ seconds, corner = 'bottom-right', phase, overStill = false }: PlayerControlsLoadingProps) {
+  return (
+    <div className={`player-controls-loading ${LOADING_REVEAL}`} data-corner={corner} data-over-still={overStill || undefined} {...revealPhase(phase)} aria-hidden="true">
+      <span className="player-controls-pill">
+        <span className={OUTLINE_ARC} />
+        <span className="player-controls-time type-label-sm">{seconds}s</span>
+      </span>
     </div>
   );
 }

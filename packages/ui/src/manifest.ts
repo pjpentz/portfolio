@@ -20,6 +20,7 @@ import { meta as metadataItem } from './MetadataItem/metadata-item.meta.ts';
 import { meta as outcomes } from './Outcomes/outcomes.meta.ts';
 import { meta as quoteCard } from './QuoteCard/quote-card.meta.ts';
 import { meta as pageIntro } from './PageIntro/page-intro.meta.ts';
+import { meta as pageProgress } from './PageProgress/page-progress.meta.ts';
 import { meta as playerControls } from './PlayerControls/player-controls.meta.ts';
 import { meta as projectCard } from './ProjectCard/project-card.meta.ts';
 import { meta as projectHero } from './ProjectHero/project-hero.meta.ts';
@@ -42,6 +43,6 @@ export const manifest: ManifestGroup[] = [
   { title: 'Controls', components: [button, iconButton, displayControl, tooltip] },
   { title: 'Navigation', components: [link, breadcrumbs, projectNavigationLink] },
   { title: 'Content and media', components: [sectionHeading, metadataItem, mediaFrame, playerControls] },
-  { title: 'Site patterns', components: [siteHeader, siteMenu, sidePanel, siteFooter, displayControls, displayRail, displayOptions, homeHero, about, experienceRow, projectCard, projectIntro, projectHero, highlight, outcomes, quoteCard, storySection, projectPagination, pageIntro, afterHoursRoom] },
+  { title: 'Site patterns', components: [siteHeader, siteMenu, sidePanel, siteFooter, displayControls, displayRail, displayOptions, homeHero, about, experienceRow, projectCard, projectIntro, projectHero, highlight, outcomes, quoteCard, storySection, projectPagination, pageIntro, pageProgress, afterHoursRoom] },
   { title: 'Internal', components: [experienceIndicator] },
 ];

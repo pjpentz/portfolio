@@ -28,7 +28,8 @@ export { CHANNELS, channelName, isChannel, type Channel } from './music/channels
 export { Outcomes, type OutcomesProps } from './Outcomes/Outcomes.tsx';
 export { QuoteCard, type QuoteCardProps } from './QuoteCard/QuoteCard.tsx';
 export { PageIntro, type PageIntroProps } from './PageIntro/PageIntro.tsx';
-export { PlayerControls, type PlayerControlsProps } from './PlayerControls/PlayerControls.tsx';
+export { PageProgress, type PageProgressProps } from './PageProgress/PageProgress.tsx';
+export { PlayerControls, PlayerControlsLoading, type PlayerControlsLoadingProps, type PlayerControlsProps } from './PlayerControls/PlayerControls.tsx';
 export { ProjectCard, receiveHero, releaseHero, type ProjectCardProps } from './ProjectCard/ProjectCard.tsx';
 export { ProjectHero, heroOnScreen, type ProjectHeroProps } from './ProjectHero/ProjectHero.tsx';
 export { ProjectIntro, type ProjectIntroProps } from './ProjectIntro/ProjectIntro.tsx';
@@ -42,9 +43,10 @@ export { SiteMenu, type SiteMenuProps } from './SiteMenu/SiteMenu.tsx';
 export { StorySection, type StorySectionProps } from './StorySection/StorySection.tsx';
 export { Tooltip } from './Tooltip/Tooltip.tsx';
 
-export { DemoPlayback, setSceneStylesheets, useSceneNearView, type DemoPlaybackProps } from './demo/DemoPlayback.tsx';
-export { DemoStill, type DemoStillData, type DemoStillImage, type DemoStillProps } from './demo/DemoStill.tsx';
+export { DemoPlayback, demoTiming, setSceneStylesheets, useSceneNearView, type DemoPlaybackProps, type DemoTiming, type SceneLoad } from './demo/DemoPlayback.tsx';
+export { DemoStill, type DemoStillData, type DemoStillImage, type DemoStillImageSet, type DemoStillProps } from './demo/DemoStill.tsx';
 export { HeroPlayback, type HeroLift, type HeroPlaybackProps } from './demo/HeroPlayback.tsx';
+export { STILL_CARD_WIDTHS, StillStage, stillMoments, stillShot, type StillPlace } from './demo/StillStage.tsx';
 export { VideoPlayback, type VideoPlaybackProps } from './demo/VideoPlayback.tsx';
 export { PlaybackCoordinator, usePlaybackCoordinator } from './demo/PlaybackCoordinator.tsx';
 export { music, GENRES, GENRE_NAMES, type Genre, type Library, type NowPlaying, type RecordedTrack } from './music/music.ts';
@@ -53,6 +55,7 @@ export { Action, LinkProvider, type ActionProps, type LinkComponent } from './be
 export { useTooltip } from './behaviors/useTooltip.ts';
 export { useRadioGroup } from './behaviors/useRadioGroup.ts';
 export { useMediaQuery, useReducedMotion, useCanHover } from './behaviors/useMediaQuery.ts';
+export { LOADING_PULSE } from './behaviors/loadingPulse.ts';
 export * from './settings/displaySettings.ts';
 export { DisplaySettingsProvider, useDisplaySettings, useOptionalDisplaySettings, type DisplaySettingsValue } from './settings/DisplaySettings.tsx';
 export { cx } from './cx.ts';

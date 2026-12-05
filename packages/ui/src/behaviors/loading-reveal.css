@@ -1,0 +1,23 @@
+/* Something that says a load is under way, on the phases useLoadingShimmer
+   gives it: the demos' loading pill (PlayerControlsLoading) and the breathing
+   layer of a demo without one. The prerendered page carries it pending, and
+   the delay shows it if the page's code or the demo is still downloading by
+   then. It fades in, and fades out once leaving. */
+.loading-reveal {
+  animation: loading-reveal-in var(--motion-duration-slow) var(--motion-easing-enter) both;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-exit);
+}
+
+/* Changing only the delay keeps the fade's start, so a pending one the code
+   then turns on carries on rather than fading in again. */
+.loading-reveal[data-pending] { animation-delay: var(--motion-duration-loadingDelay); }
+
+.loading-reveal[data-leaving] {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes loading-reveal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

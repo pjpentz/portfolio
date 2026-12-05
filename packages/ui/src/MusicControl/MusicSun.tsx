@@ -5,6 +5,9 @@ import { easedAccent } from './project-accent.ts';
 import { SUN_FRAGMENT } from './sun-shader.ts';
 import { closeCanvas, colourReader, isDark, onThemeChange, openCanvas, setBands, type Rgb } from './webgl.ts';
 
+/** How far the sun comes up while it waits for the first sound: just over the horizon. */
+const WAITING_RISE = 0.3;
+
 /**
  * The Music button's light while music plays: a sun with the pause inside it, rising
  * on play and setting on a pause (sun-shader.ts says what it draws). The canvas sits
@@ -18,18 +21,21 @@ import { closeCanvas, colourReader, isDark, onThemeChange, openCanvas, setBands,
  * started on the rail's own button rises there, as the hero's does (Patrick,
  * December 1, 2026).
  *
- * With reduced motion the sun is drawn risen and still. Nothing draws off screen, in
+ * Pressed before the first track makes a sound (`waiting`), the sun comes up only a
+ * little and holds low on the horizon, then rises with the music.
+ *
+ * With reduced motion the sun is drawn risen and still, or low while it waits. Nothing draws off screen, in
  * a hidden tab or while the control is put away. The canvas is kept once made, and
  * hidden when there's nothing to show, since tearing a WebGL canvas down flashes.
  */
-export function MusicSun({ on, shown = true }: { on: boolean; shown?: boolean }) {
+export function MusicSun({ on, waiting = false, shown = true }: { on: boolean; waiting?: boolean; shown?: boolean }) {
   const host = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const live = useRef({ on, shown });
-  live.current = { on, shown };
+  const live = useRef({ on, waiting, shown });
+  live.current = { on, waiting, shown };
   /** Something changed: starts the frames again. */
   const wake = useRef<() => void>(() => {});
-  useEffect(() => wake.current(), [on, shown]);
+  useEffect(() => wake.current(), [on, waiting, shown]);
   const [losses, setLosses] = useState(0);
 
   useEffect(() => {
@@ -100,7 +106,7 @@ export function MusicSun({ on, shown = true }: { on: boolean; shown?: boolean })
     const bands = new Array<number>(12).fill(0);
 
     const tick = (now: number) => {
-      const { on: playing, shown: showing } = live.current;
+      const { on: playing, waiting, shown: showing } = live.current;
       if (dead || !visible || document.hidden || !showing) {
         // Put away or off screen it shows nothing, so it never comes back showing an old frame.
         el.style.visibility = 'hidden';
@@ -125,14 +131,16 @@ export function MusicSun({ on, shown = true }: { on: boolean; shown?: boolean })
       const interlude = heard?.interlude ?? { kind: 0, since: -1e9 };
       const weight = interludeWeight(now, interlude);
       const smooth = (x: number) => x * x * (3 - 2 * x);
-      rise = reduce ? 1 : !playing && fade <= 0.003 ? 0 : out >= 0 ? riseAtPause * Math.exp(-out / 0.22) : ease(rise, playing ? 1 : 0, 0.42);
+      const up = waiting ? WAITING_RISE : 1;
+      rise = reduce ? up : !playing && fade <= 0.003 ? 0 : out >= 0 ? riseAtPause * Math.exp(-out / 0.22) : ease(rise, playing ? up : 0, 0.42);
       // A sun the handoff takes away comes back risen, so it no longer rises on its own.
       if (control.hasAttribute('data-sun-away') || control.hasAttribute('data-sun-dark')) {
         rise = 0;
         rising = false;
       }
       if (inRail && playing && !rising) rise = 1;
-      running = (!reduce && playing) || fade !== (playing ? 1 : 0) || hover !== (hovered ? 1 : 0) || (playing && rise < 0.997);
+      // With reduced motion the sun's rise never moves, so it draws once per change (wake) and on the still timer.
+      running = (!reduce && playing) || fade !== (playing ? 1 : 0) || hover !== (hovered ? 1 : 0);
       if (running) frame = requestAnimationFrame(tick);
 
       if (!themed) {

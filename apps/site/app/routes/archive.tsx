@@ -1,9 +1,10 @@
 import { useEffect, useId } from 'react';
 import { useSearchParams } from 'react-router';
 import { ARCHIVE_TABS, archiveFor, archiveThumbs, type ArchiveFilter } from '@portfolio/content';
-import { Action, PageIntro } from '@portfolio/ui';
+import { Action, LOADING_PULSE, PageIntro } from '@portfolio/ui';
 import { rememberArchiveTab } from '../after-hours/archive-return.ts';
 import { archiveUrl } from '../after-hours/media.ts';
+import { useImageLoaded } from '../after-hours/useImageLoaded.ts';
 import '../after-hours/rooms.css';
 import { pageMeta } from '../share.ts';
 import type { MetaArgs } from 'react-router';
@@ -63,9 +64,7 @@ export default function Archive() {
               return (
                 <li key={project.id}>
                   <Action href={`/archive/${project.id}`} className="archive-row">
-                    <span className="archive-thumb" data-fit={thumb?.fit}>
-                      {thumb && <img src={archiveUrl(thumb.file)} alt="" width={thumb.width} height={thumb.height} loading="lazy" decoding="async" />}
-                    </span>
+                    <ArchiveThumb thumb={thumb} />
                     <span className="archive-row-text">
                       <span className="archive-row-title type-body-lg">{project.title}</span>
                       <span className="archive-row-company type-label-md">{project.company}</span>
@@ -79,5 +78,27 @@ export default function Archive() {
         </div>
       </section>
     </main>
+  );
+}
+
+function ArchiveThumb({ thumb }: { thumb: (typeof archiveThumbs)[string] | undefined }) {
+  const src = thumb ? archiveUrl(thumb.file) : '';
+  const img = useImageLoaded(src);
+  return (
+    <span className={`archive-thumb${thumb && img.loading ? ` ${LOADING_PULSE}` : ''}`} data-fit={thumb?.fit}>
+      {thumb && (
+        <img
+          ref={img.ref}
+          src={src}
+          alt=""
+          width={thumb.width}
+          height={thumb.height}
+          loading="lazy"
+          decoding="async"
+          onLoad={img.onLoad}
+          onError={img.onError}
+        />
+      )}
+    </span>
   );
 }

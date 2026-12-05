@@ -5,7 +5,7 @@
    and sets --pressable-border-* when it has a visible border.
 
    Hover only exists on hover-capable pointers; touch gets the pressed state on
-   tap instead. Focus adds the focus/ring on top of whatever state shows.
+   tap instead. A link stays pressed while the page it opens loads (data-pending). Focus adds the focus/ring on top of whatever state shows.
    The base rule has no specificity, so a component's own rules always win.
    Small pressables extend to a 44px touch target (touch-target.css). */
 
@@ -34,7 +34,7 @@
   }
 }
 
-.pressable:active {
+.pressable:is(:active, [data-pending]) {
   border-color: var(--pressable-border-active);
   background: var(--color-surface-pressed);
 }

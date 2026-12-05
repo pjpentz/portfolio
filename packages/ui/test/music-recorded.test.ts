@@ -15,7 +15,7 @@ import { FakeMedia } from './fake-media.ts';
 const CHANNELS = ['lofi', 'ambient', 'chillstep', 'house'] as const satisfies readonly Genre[];
 const LEVEL = 1 / 0.84; // music.ts: a track at the target loudness, under the limiter's ceiling
 
-type Deck = { el: FakeMedia; gain: { gain: FakeParam }; session: object | null };
+type Deck = { el: FakeMedia; gain: { gain: FakeParam }; session: { out: { gain: FakeParam } } | null };
 
 function rig({ length = 60, delay = 0.1, fails = () => false }: { length?: number; delay?: number | ((src: string) => number); fails?: (src: string) => boolean } = {}) {
   const clock = new FakeClock();
@@ -32,7 +32,9 @@ function rig({ length = 60, delay = 0.1, fails = () => false }: { length?: numbe
   /** The decks being heard, by track. */
   const heard = () => decks().filter(deck => deck.el.playing && deck.gain.gain.value > 0.01);
   const gainOf = (pattern: RegExp) => decks().find(deck => pattern.test(deck.el.src))?.gain.gain.value ?? 0;
-  return { clock, music, decks, heard, gainOf };
+  /** The playing session's output level, where its fade-in has got to. */
+  const output = () => decks().find(deck => deck.session)?.session?.out.gain.value ?? 0;
+  return { clock, music, decks, heard, gainOf, output };
 }
 
 test('nothing loads until Music is clicked on', () => {
@@ -43,6 +45,54 @@ test('nothing loads until Music is clicked on', () => {
   clock.advance(1);
   // The decks, readied with silence, and one track.
   assert.equal(FakeMedia.made.filter(el => el.src.endsWith('.m4a')).length, 1);
+});
+
+test('a hover before the first click starts the first track loading, and the click plays that same element sooner', () => {
+  const { clock, music, heard } = rig({ delay: 2 });
+  music.warm();
+  assert.equal(FakeMedia.made.length, 1);
+  const warmed = FakeMedia.made[0];
+  assert.ok(warmed?.src.endsWith('/lofi-a.m4a'));
+  clock.advance(1.5);
+  music.click(true);
+  clock.advance(0.6);
+  assert.equal(heard()[0]?.el, warmed, 'heard 0.6 s after the click, not 2 s');
+  assert.equal(FakeMedia.made.filter(el => el.src.endsWith('.m4a')).length, 1, 'no second download of the track');
+});
+
+test('a warm-up that failed before the click loads the track again, and the click is heard', () => {
+  const { clock, music, heard } = rig({ delay: 0.5 });
+  music.warm();
+  const warmed = FakeMedia.made[0];
+  assert.ok(warmed);
+  // Its fetch failed while the connection was down; it's back by the click.
+  warmed.error = { code: 2 };
+  clock.advance(1);
+  music.click(true);
+  clock.advance(0.6);
+  assert.equal(heard().length, 1, 'heard, not on and silent');
+  assert.equal(music.nowPlaying?.loading, false);
+});
+
+test('warming does nothing once Music has played', () => {
+  const { clock, music } = rig();
+  music.click(true);
+  clock.advance(1);
+  const made = FakeMedia.made.length;
+  music.warm();
+  assert.equal(FakeMedia.made.length, made);
+});
+
+test('a recorded track rises from its first sound, not the click', () => {
+  const FLOOR = 10 ** (-24 / 20), HALFWAY = 10 ** (-12 / 20);
+  const { clock, music, output } = rig({ delay: 3 });
+  music.click(true);
+  clock.advance(2.9);
+  assert.ok(Math.abs(output() - FLOOR) < 1e-3, 'still 24 dB down while it loads');
+  clock.advance(0.1 + 0.5);
+  assert.ok(Math.abs(output() - HALFWAY) < 1e-3, 'halfway up 0.5 s after the first sound');
+  clock.advance(0.5);
+  assert.ok(Math.abs(output() - 1) < 1e-3, 'full 1 s after the first sound');
 });
 
 test('switching channels faster than the fades finish ends with the last one playing', () => {
@@ -209,6 +259,21 @@ test('skip plays the next track in the same channel', () => {
   music.skip();
   clock.advance(2);
   assert.equal(music.nowPlaying?.track.id, 'lofi-a', 'and round again');
+});
+
+// The Music button's loading arc runs while Music is on and the track is loading (MusicControl).
+test('the first song is loading from the click until its first sound, through a track that will not load', () => {
+  const { clock, music, heard } = rig({ delay: 1.5, fails: src => src.endsWith('/lofi-a.m4a') });
+  music.click(true);
+  clock.advance(0.5);
+  assert.equal(music.on, true);
+  assert.equal(music.nowPlaying?.loading, true, 'loading after the click');
+  clock.advance(1.2);
+  assert.equal(music.nowPlaying?.track.id, 'lofi-b', 'the track that failed was skipped');
+  assert.equal(music.nowPlaying?.loading, true, 'and the next is still loading');
+  clock.advance(1.5);
+  assert.equal(heard().length, 1);
+  assert.equal(music.nowPlaying?.loading, false, 'until the first sound');
 });
 
 test('when no track will load, Music turns off, and plays once they load again', () => {

@@ -21,7 +21,8 @@ export function useStageReady(host: RefObject<HTMLElement | null>, overStill = f
   useLayoutEffect(() => {
     const element = host.current;
     if (!element) return;
-    const images = [...element.querySelectorAll('img')];
+    // Skip hidden preload images (e.g. future-frame screenshots) so they don't block the opening frame.
+    const images = [...element.querySelectorAll('img')].filter(image => !image.closest('[hidden]'));
     const fontsLoaded = typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded';
     if (fontsLoaded && images.every(image => image.complete)) {
       setReady(true);

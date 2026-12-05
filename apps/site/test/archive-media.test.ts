@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { archiveMedia } from '../../../content/src/archive-media.ts';
 import { archiveThumbs } from '../../../content/src/archive-thumbs.ts';
+import { photos } from '../../../content/src/photos.ts';
 
 // The page reserves each Archive image's space from the size written in
 // content/src, and places a set's screens by their x and y. A size that differs
@@ -11,10 +12,11 @@ import { archiveThumbs } from '../../../content/src/archive-thumbs.ts';
 // recorded size, so the sizes are checked against the files (December 3, 2026).
 
 const dir = new URL('../../../content/media/archive/', import.meta.url);
+const photosDir = new URL('../../../content/media/photos/web/', import.meta.url);
 
 /** Width and height from an AVIF's `ispe` box or a WebP's header. */
-function encodedSize(file: string): [number, number] {
-  const bytes = readFileSync(new URL(file, dir));
+function encodedSize(file: string, base: URL = dir): [number, number] {
+  const bytes = readFileSync(new URL(file, base));
   if (file.endsWith('.avif')) {
     const at = bytes.indexOf('ispe');
     assert.ok(at > 0, `${file} has no ispe box`);
@@ -47,4 +49,21 @@ test('every screen of a set sits inside the set', () => {
       .map(piece => `${id}: ${piece.file}`);
   });
   assert.deepEqual(outside, []);
+});
+
+test('every Photos web copy matches the dimensions recorded in content/src/photos.ts', () => {
+  const wrong: { file: string; declared: string; encoded: string }[] = [];
+  for (const photo of photos) {
+    const [w, h] = encodedSize(photo.file, photosDir);
+    if (w !== photo.width || h !== photo.height) {
+      wrong.push({ file: photo.file, declared: `${photo.width}x${photo.height}`, encoded: `${w}x${h}` });
+    }
+    if (photo.large) {
+      const [lw] = encodedSize(photo.large.file, photosDir);
+      if (lw !== photo.large.width) {
+        wrong.push({ file: photo.large.file, declared: `${photo.large.width}w`, encoded: `${lw}w` });
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
 });

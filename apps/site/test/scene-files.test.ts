@@ -17,6 +17,17 @@ test("a scene's files are its chunk's and every chunk it imports, code and style
   assert.deepEqual(new Set(scenes.demo?.files), new Set(['/assets/index-a.js', '/assets/shared-b.js', '/assets/jsx-c.js', '/assets/index-a.css', '/assets/shared-b.css']));
 });
 
+test('files already imported by the root layout are left out of scene prefetch lists', () => {
+  const scenes = sceneFiles({
+    '../../scenes/demo/src/index.ts': { file: 'assets/index-a.js', imports: ['_shared.js', '_jsx.js'], css: ['assets/index-a.css'] },
+    '_shared.js': { file: 'assets/shared-b.js', css: ['assets/shared-b.css'] },
+    '_jsx.js': { file: 'assets/jsx-c.js', css: ['assets/root-c.css'] },
+    'app/root.tsx': { file: 'assets/root-d.js', imports: ['_jsx.js'] },
+  });
+  assert.deepEqual(new Set(scenes.demo?.files), new Set(['/assets/index-a.js', '/assets/shared-b.js', '/assets/index-a.css', '/assets/shared-b.css']));
+  assert.deepEqual(new Set(scenes.demo?.css), new Set(['/assets/index-a.css', '/assets/shared-b.css', '/assets/root-c.css']));
+});
+
 // A fresh copy of the page module for each test: it keeps what it fetched for the visit.
 let copy = 0;
 const fresh = async () => (await import(`../app/scene-files.ts?copy=${++copy}`)) as typeof import('../app/scene-files.ts');
@@ -71,4 +82,21 @@ test('a file that answers with an error status counts as failed', async () => {
   const { prefetchScene } = await fresh();
   serve({ '/scene-files.json': [{ status: 200, body: LIST }], '/assets/a.css': [{ status: 500 }] });
   await assert.rejects(prefetchScene('demo'));
+});
+
+test("a link warms its project's hero and first highlight demo, or an Archive page's first demo", async () => {
+  const { archive, projects } = await import('@portfolio/content');
+  const { leadDemos } = await import('../lead-demos.ts');
+  // What vite.config.ts puts in at build time.
+  Object.assign(globalThis, { __LEAD_DEMOS__: leadDemos(projects, archive) });
+  const { PROJECT_PAGE, routeDemoIds } = await import('../app/route-prefetch.ts');
+  for (const project of projects) {
+    const firstHighlight = project.highlights.find(h => h.demo)?.demo;
+    const expected = [project.hero.demo, firstHighlight].filter(Boolean);
+    assert.deepEqual(routeDemoIds(`/work/${project.slug}`), expected, `routeDemoIds for /work/${project.slug}`);
+  }
+  assert.deepEqual(routeDemoIds('/work/mbc/?from=home#top'), ['mbc-hero', 'mbc-scheduling']);
+  assert.deepEqual(routeDemoIds('/archive/offsite-trip-guide/'), ['offsite-guide']);
+  assert.deepEqual(routeDemoIds('/'), []);
+  assert.equal(PROJECT_PAGE, `/work/${projects[0]?.slug}`);
 });

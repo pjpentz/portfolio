@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { DemoStage, useInView, type SceneDefinition } from '@portfolio/demo-engine/react';
+import { DemoStage, openingRemaining, useInView, type Corner, type SceneDefinition } from '@portfolio/demo-engine/react';
 import { motionTokens } from '@portfolio/tokens';
-import { PlayerControls } from '../PlayerControls/PlayerControls.tsx';
+import { LOADING_PULSE } from '../behaviors/loadingPulse.ts';
+import { LOADING_REVEAL, revealPhase, type LoadingPhase } from '../behaviors/loadingReveal.ts';
+import { useMediaQuery } from '../behaviors/useMediaQuery.ts';
+import { PlayerControls, PlayerControlsLoading } from '../PlayerControls/PlayerControls.tsx';
 import { useOptionalDisplaySettings } from '../settings/DisplaySettings.tsx';
 import { DemoStill, type DemoStillProps } from './DemoStill.tsx';
 import { clearHandoff, takeHandoff } from './handoff.ts';
@@ -10,9 +13,35 @@ import { useStageReady } from './useStageReady.ts';
 import '../MediaFrame/media-frame.css';
 import './demo-playback.css';
 
+/**
+ * Loads a scene's code. `priority` is a hint for the download: high for a demo on
+ * screen, low for one that's only near, so it never gets ahead of a page change
+ * or the demo a visitor is looking at.
+ */
+export type SceneLoad = (priority?: 'high' | 'low') => Promise<SceneDefinition>;
+
+/**
+ * What a demo's loading pill needs before its scene's code arrives: the
+ * scene's length, where it starts and the corner its controls sit in
+ * (demoTiming). A site lists them for its demos ahead of time.
+ */
+export type DemoTiming = { duration: number; startTime?: number; corner?: Corner };
+
+/** A scene's DemoTiming. */
+export function demoTiming(scene: SceneDefinition): DemoTiming {
+  return {
+    duration: scene.script.duration,
+    ...(scene.startTime !== undefined && { startTime: scene.startTime }),
+    ...(scene.controlsCorner !== undefined && { corner: scene.controlsCorner }),
+  };
+}
+
+/** The whole seconds a player's pill shows. */
+export const wholeSeconds = (seconds: number) => Math.max(1, Math.ceil(seconds));
+
 export type DemoPlaybackProps = {
   /** Loads the scene's code. Called once, as the demo nears the viewport. */
-  load: () => Promise<SceneDefinition>;
+  load: SceneLoad;
   /** Names the demo in its Play and Pause buttons. */
   label: string;
   /** PlayerControls over the demo. Off inside a ProjectCard, where the demo is decorative. */
@@ -26,60 +55,123 @@ export type DemoPlaybackProps = {
    * at its staticTime, with no clock, no playback slot and no controls.
    */
   frozen?: boolean;
+  /**
+   * The scene's timing, for the loading pill (PlayerControlsLoading) a slow
+   * load shows over the still. Without a still showing the frame breathes
+   * instead, as it does without a timing and for a frozen scene.
+   */
+  timing?: DemoTiming;
 };
 
 /**
- * A coded demo inside a MediaFrame. Prerendered pages ship the empty frame;
- * the scene's code loads when the frame comes within a screen of view, then
- * fades in already in the page's theme. Playback comes from
+ * A coded demo inside a MediaFrame. Prerendered pages ship the frame with its
+ * still; the scene's code loads when the frame comes within a screen of view,
+ * then fades in already in the page's theme. Playback comes from
  * useCoordinatedPlayback: the engine's rules plus the coordinator's limit.
  */
-export function DemoPlayback({ load, label, controls = true, placeholder, still, frozen = false }: DemoPlaybackProps) {
+export function DemoPlayback({ load, label, controls = true, placeholder, still, frozen = false, timing }: DemoPlaybackProps) {
   const host = useRef<HTMLDivElement>(null);
   const [cached] = useState(() => loaded.has(load));
-  const { scene, failed } = useSceneNearView(host, load);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
-  // A still already shows the frame, and a scene that loaded on this visit is there at once.
-  const loading = useLoadingShimmer(host, { enabled: !still && !cached, done: ready || failed });
+  const { scene, failed } = useSceneNearView(host, load);
+  const { visible: stillVisible, onLoad: onStillLoad } = useStillVisible(!!still);
+  // A demo with nothing drawn breathes. Once its still is showing it looks
+  // like the video, so its pill takes over and says the video is on its way.
+  // Only a demo that can show a still has one.
+  const pill = timing && !frozen && still ? timing : undefined;
+  const loading = useLoadingShimmer(host, {
+    enabled: !cached,
+    finished: ready || failed,
+    covered: !pill && stillVisible,
+  });
   return (
     <div ref={host} className="demo-playback" data-player-host data-cached={cached || undefined}>
-      {still && <DemoStill {...still} />}
-      {loading && <span className="demo-playback-loading" data-pending={loading === 'pending' || undefined} data-leaving={loading === 'leaving' || undefined} aria-hidden="true" />}
-      {scene && (frozen ? <Frozen scene={scene} overStill={!!still} onReady={onReady} /> : <Playing scene={scene} label={label} controls={controls} overStill={!!still} onReady={onReady} />)}
-      {failed && !scene && placeholder && !still && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
+      {loading && <DemoLoading phase={loading} seconds={pill && wholeSeconds(openingRemaining(pill.duration, pill.startTime))} corner={pill?.corner} overStill={stillVisible} />}
+      {still && <DemoStill {...still} skip={ready} onLoad={onStillLoad} />}
+      {scene && (frozen ? <Frozen scene={scene} overStill={stillVisible} onReady={onReady} /> : <Playing scene={scene} label={label} controls={controls} overStill={stillVisible} onReady={onReady} />)}
+      {failed && !scene && placeholder && !stillVisible && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
     </div>
   );
 }
 
 /**
- * How long a demo may sit in view without drawing before its frame shows it's
- * still loading. At normal speeds a demo loads a screen ahead and is ready long
- * before this, so the shimmer only ever shows on a slow connection.
+ * A demo still loading. With nothing drawn its frame breathes
+ * (loading-pulse.css); over its still (`overStill`), a demo with a pill
+ * (`seconds`) shows that instead. The prerendered page carries both, and
+ * demo-playback.css picks by whether the page shipped the still, so the right
+ * one shows before the page's code runs. useLoadingShimmer gives the phase.
  */
-const LOADING_DELAY_MS = 1500;
+export function DemoLoading({ phase, seconds, corner, overStill = false }: { phase: LoadingPhase; seconds?: number; corner?: Corner; overStill?: boolean }) {
+  return (
+    <>
+      <span className={`demo-playback-loading ${LOADING_REVEAL} ${LOADING_PULSE}`} {...revealPhase(overStill ? 'leaving' : phase)} aria-hidden="true" />
+      {seconds !== undefined && <PlayerControlsLoading seconds={seconds} corner={corner} phase={phase} overStill={overStill} />}
+    </>
+  );
+}
 
 /**
- * The empty frame's loading shimmer. The prerendered page carries it as
+ * Tracks whether a demo's opening still has loaded and matches the page's active
+ * theme (demo-still.css hides an image still when a visitor overrides the system
+ * theme; a markup still follows the page's theme).
+ */
+export function useStillVisible(hasStill: boolean) {
+  const [stillLoaded, setStillLoaded] = useState<false | 'image' | 'markup'>(false);
+  const onLoad = useCallback(({ followsTheme }: { followsTheme: boolean }) => setStillLoaded(followsTheme ? 'markup' : 'image'), []);
+  const settings = useOptionalDisplaySettings();
+  const systemDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const themed = stillLoaded === 'markup' || !settings || settings.resolvedTheme === (systemDark ? 'dark' : 'light');
+  const visible = hasStill && !!stillLoaded && themed;
+  return { visible, onLoad };
+}
+
+/**
+ * How long a demo may sit in view without drawing before its frame shows it's
+ * still loading: the loadingDelay token, which the CSS reads too. Fast
+ * connections draw stills and scenes well under it, so the pulse never flashes
+ * on Wi-Fi, while slow connections get quick feedback instead of sitting on an
+ * empty card.
+ */
+const LOADING_DELAY_MS = motionTokens.duration.loadingDelay.value;
+
+/**
+ * The empty frame's loading pulse. The prerendered page carries it as
  * 'pending', which CSS shows after LOADING_DELAY_MS, so a slow connection
  * still downloading the page's code shows it too. Once the code runs, a
- * shimmer the CSS has already shown stays 'on'; otherwise it hides, and shows
+ * pulse the CSS has already shown stays 'on'; otherwise it hides, and shows
  * after the frame has been in view for LOADING_DELAY_MS with nothing drawn. It
- * stays on until the scene is ready or the load fails, then is 'leaving' while
- * it fades out under the arriving scene.
+ * stays on until the scene is ready or the load fails (`finished`), or a still
+ * covers it (`covered`), then is 'leaving' while it fades out underneath.
+ * A finished demo stays finished. A still can stop covering it, as when a
+ * visitor picks the other theme and CSS hides an image still: then, with the
+ * scene still on its way, it comes back, at once if it hadn't faded out yet
+ * and otherwise after the same time in view.
  */
-export function useLoadingShimmer(host: RefObject<HTMLDivElement | null>, { enabled, done }: { enabled: boolean; done: boolean }): false | 'pending' | 'on' | 'leaving' {
+export function useLoadingShimmer(
+  host: RefObject<HTMLDivElement | null>,
+  { enabled, finished, covered }: { enabled: boolean; finished: boolean; covered: boolean },
+): false | LoadingPhase {
   const [phase, setPhase] = useState<'pending' | 'idle' | 'on' | 'leaving' | 'gone'>('pending');
+  // A scene that has failed and then arrives isn't `finished` until it's
+  // ready, but nothing should breathe meanwhile: its placeholder or still is up.
+  const [finishedOnce, setFinishedOnce] = useState(false);
+  if (finished && !finishedOnce) setFinishedOnce(true);
+  const done = finished || finishedOnce || covered;
   useEffect(() => {
     // Kept on only if the visitor is looking at it already: its fade has passed
     // the delay and it's on screen. The animation's own clock says so; before
     // the stylesheet arrives there's no animation, and no opacity to trust. One
     // further down hides, so it shows only after its own time in view.
-    const shimmer = host.current?.querySelector(':scope > .demo-playback-loading');
-    const faded = shimmer?.getAnimations?.().some(animation => Number(animation.currentTime ?? 0) >= LOADING_DELAY_MS) ?? false;
-    const box = shimmer?.getBoundingClientRect();
-    const onScreen = !!box && box.bottom > 0 && box.top < window.innerHeight;
-    setPhase(faded && onScreen ? 'on' : 'idle');
+    // A demo carries two, and CSS hides the one that doesn't apply; either
+    // one showing counts.
+    const shimmers = [...(host.current?.querySelectorAll(`:scope > .${LOADING_REVEAL}`) ?? [])];
+    const showing = shimmers.some(shimmer => {
+      const faded = shimmer.getAnimations?.().some(animation => Number(animation.currentTime ?? 0) >= LOADING_DELAY_MS) ?? false;
+      const box = shimmer.getBoundingClientRect();
+      return faded && box.bottom > 0 && box.top < window.innerHeight;
+    });
+    setPhase(showing ? 'on' : 'idle');
   }, [host]);
   const [visible] = useInView(host, { enabled: enabled && phase === 'idle' });
   useEffect(() => {
@@ -89,7 +181,9 @@ export function useLoadingShimmer(host: RefObject<HTMLDivElement | null>, { enab
   }, [phase, enabled, done, visible]);
   useEffect(() => {
     if (phase === 'on' && done) setPhase('leaving');
-    if (phase !== 'leaving') return;
+    if (phase === 'leaving' && !done) setPhase('on');
+    if (phase === 'gone' && !done) setPhase('idle');
+    if (phase !== 'leaving' || !done) return;
     const timer = setTimeout(() => setPhase('gone'), motionTokens.duration.slow.value);
     return () => clearTimeout(timer);
   }, [phase, done]);
@@ -117,7 +211,7 @@ function Playing({ scene, label, controls, overStill, onReady }: { scene: SceneD
         <DemoStage scene={scene} time={playback.time} theme={settings?.resolvedTheme ?? 'light'} hideCursor={playback.resting} />
       </div>
       {controls && (
-        <PlayerControls playing={playback.playing} paused={playback.paused || playback.resting} remaining={Math.max(1, Math.ceil(playback.remaining))} onToggle={playback.toggle} label={label} corner={scene.controlsCorner} />
+        <PlayerControls playing={playback.playing} paused={playback.paused || playback.resting} remaining={wholeSeconds(playback.remaining)} onToggle={playback.toggle} label={label} corner={scene.controlsCorner} />
       )}
     </div>
   );
@@ -209,26 +303,47 @@ export async function restoreFailedStylesheets(sceneId: string): Promise<boolean
   let failed = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].filter(link => link.getAttribute('href') && !hasRules(link));
   if (!failed.length) return true;
   const needs = await sceneStylesheets?.(sceneId).catch(() => undefined);
-  if (needs) failed = failed.filter(link => needs.includes(link.getAttribute('href') ?? ''));
+  if (needs) failed = failed.filter(link => needs.includes((link.getAttribute('href') ?? '').split('#')[0] ?? ''));
   const results = await Promise.all(failed.map(restore));
   return results.every(Boolean);
 }
 
 /** Scenes whose code has loaded, by loader. A second player for the same scene mounts at once. */
-const loaded = new WeakMap<() => Promise<SceneDefinition>, SceneDefinition>();
+const loaded = new WeakMap<SceneLoad, SceneDefinition>();
+
+/**
+ * Demos on screen fetch their code first. While one is fetching, a demo that's
+ * only near the screen waits; once those fetches settle, the waiting ones all
+ * load at once. On a slow phone link the demo a visitor is looking at gets the
+ * whole pipe, and the ones a scroll away still load before the visitor gets
+ * there. A demo holds the others only while it's on screen and fetching code,
+ * never for its images, so one the visitor scrolled past, or a page they left,
+ * holds nothing back.
+ */
+let onScreenFetches = 0;
+const waitingForOnScreen = new Set<() => void>();
+
+function onScreenFetchSettled() {
+  onScreenFetches -= 1;
+  if (onScreenFetches > 0) return;
+  const waiting = [...waitingForOnScreen];
+  waitingForOnScreen.clear();
+  for (const attempt of waiting) attempt();
+}
 
 /** A scene's code and its stylesheets, or a rejection if either didn't arrive. */
-async function loadScene(load: () => Promise<SceneDefinition>): Promise<SceneDefinition> {
-  const scene = await load();
+async function loadScene(load: SceneLoad, priority: 'high' | 'low'): Promise<SceneDefinition> {
+  const scene = await load(priority);
   if (!(await restoreFailedStylesheets(scene.id))) throw new Error('A stylesheet the scene needs failed to load.');
   return scene;
 }
 
 /**
- * Loads the scene once the host is within a screen of the viewport. A scene
- * that already loaded on this visit, such as a home card's hero on its project
- * page, is there from the first render, so a page change can show it right
- * away. A new `load` doesn't reload; give DemoPlayback a key per demo instead.
+ * Loads the scene once the host is within a screen of the viewport, demos on
+ * screen first (above). A scene that already loaded on this visit, such as a
+ * home card's hero on its project page, is there from the first render, so a
+ * page change can show it right away. A new `load` doesn't reload; give
+ * DemoPlayback a key per demo instead.
  *
  * A scene that fails keeps trying while the page is open: after a growing gap
  * while it's near the screen, and at once when it comes back near, the
@@ -236,7 +351,7 @@ async function loadScene(load: () => Promise<SceneDefinition>): Promise<SceneDef
  * failure in a row, so a blip that the quick retry covers never shows the
  * label, and off again once the scene arrives.
  */
-export function useSceneNearView(host: RefObject<HTMLDivElement | null>, load: () => Promise<SceneDefinition>) {
+export function useSceneNearView(host: RefObject<HTMLDivElement | null>, load: SceneLoad) {
   const [scene, setScene] = useState<SceneDefinition | null>(() => loaded.get(load) ?? null);
   const [failed, setFailed] = useState(false);
   const loadRef = useRef(load);
@@ -248,47 +363,94 @@ export function useSceneNearView(host: RefObject<HTMLDivElement | null>, load: (
     if (!element || loaded.has(loadRef.current)) return;
     let alive = true;
     let near = false;
+    let onScreen = false;
     let busy = false;
+    let holding = false;
     let failures = 0;
     let retry: ReturnType<typeof setTimeout> | undefined;
+    const release = () => {
+      if (!holding) return;
+      holding = false;
+      onScreenFetchSettled();
+    };
     const attempt = () => {
+      waitingForOnScreen.delete(attempt);
       if (!alive || busy || !near || document.visibilityState === 'hidden') return;
+      if (!onScreen && onScreenFetches > 0) {
+        waitingForOnScreen.add(attempt);
+        return;
+      }
       busy = true;
       clearTimeout(retry);
+      if (onScreen) {
+        holding = true;
+        onScreenFetches += 1;
+      }
       const current = loadRef.current;
-      loadScene(current).then(
-        next => {
-          loaded.set(current, next);
-          if (!alive) return;
-          stop();
-          setFailed(false);
-          setScene(() => next);
-        },
-        (error: unknown) => {
-          busy = false;
-          if (!alive) return;
-          failures += 1;
-          if (failures === 1) console.error('Demo failed to load; trying again', error);
-          if (failures >= 2) setFailed(true);
-          retry = setTimeout(attempt, RETRY_MS[Math.min(failures, RETRY_MS.length) - 1]);
-        },
-      );
+      loadScene(current, onScreen ? 'high' : 'low')
+        .then(
+          next => {
+            loaded.set(current, next);
+            if (!alive) return;
+            stop();
+            setFailed(false);
+            setScene(() => next);
+          },
+          (error: unknown) => {
+            busy = false;
+            if (!alive) return;
+            failures += 1;
+            if (failures === 1) console.error('Demo failed to load; trying again', error);
+            if (failures >= 2) setFailed(true);
+            retry = setTimeout(attempt, RETRY_MS[Math.min(failures, RETRY_MS.length) - 1]);
+          },
+        )
+        .finally(release);
     };
-    const observer = new IntersectionObserver(entries => {
+    // A quarter of the frame showing counts as on screen, so a card peeking in
+    // at the bottom doesn't go ahead of the hero above it. Made before the near
+    // observer, whose first report would otherwise start the hero as off screen.
+    const screenObserver = new IntersectionObserver(entries => {
+      const latest = entries[entries.length - 1];
+      if (!latest) return;
+      onScreen = latest.isIntersecting && latest.intersectionRatio >= 0.25;
+      if (!onScreen) return release();
+      near = true;
+      // A fetch that started while only near, or that left and came back,
+      // holds the others from the moment it's on screen.
+      if (busy && !holding) {
+        holding = true;
+        onScreenFetches += 1;
+      }
+      attempt();
+    }, { threshold: [0, 0.25] });
+    const nearObserver = new IntersectionObserver(entries => {
       near = entries[entries.length - 1]?.isIntersecting ?? near;
+      if (!near) waitingForOnScreen.delete(attempt);
       attempt();
     }, { rootMargin: '100% 0px' });
     const onVisibility = () => attempt();
     const stop = () => {
       alive = false;
       clearTimeout(retry);
-      observer.disconnect();
+      release();
+      waitingForOnScreen.delete(attempt);
+      screenObserver.disconnect();
+      nearObserver.disconnect();
       window.removeEventListener('online', attempt);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-    observer.observe(element);
+    screenObserver.observe(element);
+    nearObserver.observe(element);
     window.addEventListener('online', attempt);
     document.addEventListener('visibilitychange', onVisibility);
+    // Demos mount in page order, so one already on screen starts before the
+    // ones below it report in.
+    const box = element.getBoundingClientRect();
+    if (box.height > 0 && (Math.min(box.bottom, innerHeight) - Math.max(box.top, 0)) / box.height >= 0.25) {
+      onScreen = near = true;
+      attempt();
+    }
     return stop;
   }, [host]);
   return { scene, failed };

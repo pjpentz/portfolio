@@ -1,11 +1,12 @@
 import { useId, type ReactNode } from 'react';
-import { about, experience, profile, projects, type Project } from '@portfolio/content';
+import { about, experience, profile, projects, type DemoId, type Project } from '@portfolio/content';
 import portrait from '@portfolio/content/media/portrait.jpg';
 import portraitDark from '@portfolio/content/media/portrait-dark.jpg';
 import { About, ExperienceRow, HeroPlayback, ProjectCard, SectionHeading } from '@portfolio/ui';
 import { demos, heroLifts } from './demos.ts';
 import { useSiteOption } from './options.ts';
 import { heroStill } from './hero-stills.ts';
+import { useStillMarkup } from './still-markup/index.tsx';
 
 const momentFiles = import.meta.glob<string>('../../../content/media/moments/*.{avif,jpg,webp}', { eager: true, query: '?url', import: 'default' });
 const moments = about.moments.flatMap(file => momentFiles[`../../../content/media/moments/${file}`] ?? []);
@@ -61,9 +62,18 @@ function yearOf(project: Project) {
   return project.meta.find(item => item.label === 'Year')?.value;
 }
 
-/** A project's hero in its card, when the project has one. The first card's still loads at once. */
+/**
+ * A project's hero in its card, when the project has one. On the page a visit
+ * opens on, every card's still is the scene's own markup (still-markup/),
+ * painted with the page. A card that mounts after a page change shows its
+ * image still, card 1's at high priority and the others eager at low priority.
+ */
 function heroMedia(project: Project) {
-  const demo = project.hero.demo;
-  const first = project === projects[0];
-  return demo ? <HeroPlayback load={demos[demo]} lift={heroLifts[demo]} placeholder={project.cardMedia} still={heroStill(demo, 'card', first)} /> : undefined;
+  return project.hero.demo ? <HeroMedia project={project} demo={project.hero.demo} /> : undefined;
+}
+
+function HeroMedia({ project, demo }: { project: Project; demo: DemoId }) {
+  const markup = useStillMarkup(demo);
+  const image = heroStill(demo, 'card', project === projects[0] ? 'priority' : 'eager');
+  return <HeroPlayback load={demos[demo]} lift={heroLifts[demo]} placeholder={project.cardMedia} still={{ image, markup }} />;
 }

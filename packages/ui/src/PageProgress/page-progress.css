@@ -1,0 +1,78 @@
+/* The bar at the top of the window while a page is slow to arrive
+   (PageProgress.tsx). 2px of the text's own colour, above everything,
+   including the header and an open menu. Nothing shows for the
+   loadingDelay token, then it fades in as it grows: quick at first, slowing to
+   a stop short of the end over pageLoading. When the page arrives it fills the
+   rest and fades, from wherever it had got to. With reduced motion it's a
+   full-width line that fades in and out.
+
+   During a page's view transition it is its own layer, so it never cross-fades
+   with the page: the old picture of it is dropped and the new one is live, so
+   it finishes on top as the page changes underneath. */
+.page-progress {
+  /* Where it had got to when the page arrived, set by PageProgress.tsx. */
+  --page-progress-from: 0;
+  --page-progress-opacity: 1;
+  position: fixed;
+  z-index: 22;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-text-primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.page-progress[data-state] { view-transition-name: page-progress; }
+::view-transition-group(page-progress) { animation: none; }
+::view-transition-old(page-progress) { animation: none; opacity: 0; }
+::view-transition-new(page-progress) { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-progress[data-state='loading'] {
+    animation:
+      page-progress-in var(--motion-duration-fast) var(--motion-easing-standard) var(--motion-duration-loadingDelay) both,
+      page-progress-grow var(--motion-duration-pageLoading) var(--motion-easing-enter) var(--motion-duration-loadingDelay) both;
+  }
+
+  .page-progress[data-state='done'] {
+    animation:
+      page-progress-fill var(--motion-duration-base) var(--motion-easing-standard) both,
+      page-progress-out var(--motion-duration-slow) var(--motion-easing-exit) var(--motion-duration-base) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-progress[data-state] { transform: none; }
+
+  .page-progress[data-state='loading'] {
+    animation: page-progress-in var(--motion-duration-slow) var(--motion-easing-standard) var(--motion-duration-loadingDelay) both;
+  }
+
+  .page-progress[data-state='done'] {
+    animation: page-progress-out var(--motion-duration-slow) var(--motion-easing-exit) both;
+  }
+}
+
+@keyframes page-progress-in {
+  to { opacity: 1; }
+}
+
+/* Most of the way, never all of it: the last stretch is the page's to fill. */
+@keyframes page-progress-grow {
+  to { transform: scaleX(0.9); }
+}
+
+@keyframes page-progress-fill {
+  from { transform: scaleX(var(--page-progress-from)); }
+  to { transform: scaleX(1); }
+}
+
+/* From the opacity it had reached, in case the page came mid-fade-in. */
+@keyframes page-progress-out {
+  from { opacity: var(--page-progress-opacity); }
+  to { opacity: 0; }
+}

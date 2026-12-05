@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { experience, hero } from '@portfolio/content';
+import { experience, hero, projects } from '@portfolio/content';
 import { HomeHero } from '@portfolio/ui';
 import { HomeSections } from '../home-sections.tsx';
+import { cardStills } from '../still-pages.ts';
+import { PageStills } from '../still-markup/index.tsx';
 import type { Route } from './+types/home';
 import './home.css';
 import { pageMeta } from '../share.ts';
@@ -31,6 +33,9 @@ export function meta({ location }: Route.MetaArgs) {
  */
 let firstPage = true;
 
+/** Every card's hero opens on a coded still on the page a visit lands on. */
+const stills = cardStills(projects);
+
 export default function Home({ loaderData }: Route.ComponentProps) {
   const [entering] = useState(() => firstPage);
   useEffect(() => {
@@ -38,8 +43,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   }, []);
   return (
     <main id="content" tabIndex={-1} className={entering ? 'home is-entering' : 'home'}>
-      <HomeHero title={hero.title} subtitle={hero.subtitle} musicSubtitle={hero.musicSubtitle} />
-      <HomeSections duration={loaderData.duration} />
+      <PageStills stills={stills}>
+        <HomeHero title={hero.title} subtitle={hero.subtitle} musicSubtitle={hero.musicSubtitle} />
+        <HomeSections duration={loaderData.duration} />
+      </PageStills>
     </main>
   );
 }

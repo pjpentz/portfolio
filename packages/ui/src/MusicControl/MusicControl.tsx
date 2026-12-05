@@ -1,10 +1,12 @@
 import { motionTokens } from '@portfolio/tokens';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useLoadingDelay } from '../behaviors/useLoadingDelay.ts';
+import { OUTLINE_ARC } from '../behaviors/outlineArc.ts';
 import { useTooltip } from '../behaviors/useTooltip.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { ICONS } from '../Icon/paths.ts';
 import { music } from '../music/music.ts';
-import { useMusic } from '../music/useMusic.ts';
+import { useMusic, useNowPlaying } from '../music/useMusic.ts';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
 import { MusicSun } from './MusicSun.tsx';
 import '../behaviors/pressable.css';
@@ -31,11 +33,18 @@ export type MusicControlProps = {
  * music, a short playlist that loops (the site gives it to the music engine with
  * music.setLibrary). At rest it's a note; while music plays it's pause, inside a sun
  * that rises on the horizon and moves with the music (MusicSun), under a thin frost.
+ * On a slow connection, if the first song hasn't made a sound by the loadingDelay
+ * token, an arc goes round the button until it does.
  *
  * It's one button, so there's nothing to learn and nothing to choose.
  */
 export function MusicControl({ place, shown = true, drawn = true, tooltipSide }: MusicControlProps) {
   const { on } = useMusic();
+  // Pressed, but the first track hasn't made a sound yet: the sun waits low.
+  const nowPlaying = useNowPlaying();
+  const waiting = on && (nowPlaying?.loading ?? false);
+  // Still waiting after the loadingDelay token: the button says the song is loading.
+  const loading = useLoadingDelay(waiting);
   // The sun, once music has played: kept, paused or put away, as long as the control
   // is on the page, since tearing a WebGL canvas down flashes.
   const [played, setPlayed] = useState(on);
@@ -51,10 +60,12 @@ export function MusicControl({ place, shown = true, drawn = true, tooltipSide }:
       place={place}
       on={on}
       lit={on}
+      loading={loading}
       tooltips
       tooltipSide={tooltipSide}
       onToggle={() => music.click(!music.on)}
-      sun={played && drawn && <MusicSun on={on} shown={shown} />}
+      onWarm={() => music.warm()}
+      sun={played && drawn && <MusicSun on={on} waiting={waiting} shown={shown} />}
     />
   );
 }
@@ -64,12 +75,20 @@ export type MusicControlViewProps = {
   on: boolean;
   /** Music is playing: the frame takes the frost, and the sun draws its outline. */
   lit?: boolean;
+  /**
+   * Pressed, and the first song still hasn't made a sound after the loadingDelay
+   * token: an arc in the sun's colour goes round the outline, and the tooltip says
+   * "Loading song" where it would say "Pause".
+   */
+  loading?: boolean;
   /** Show the tooltip; the studio's still states leave it out. */
   tooltips?: boolean;
   /** Where an icon button's tooltip sits; to the right by default, as in the rail. */
   tooltipSide?: 'right' | 'bottom';
   buttonRef?: Ref<HTMLButtonElement>;
   onToggle?: () => void;
+  /** A hover, focus or press on the button, before the click: the music can start fetching. */
+  onWarm?: () => void;
   /** Draws the button hovered, for the studio's states board. */
   hovered?: boolean;
   /** MusicSun, under the frame and reaching past it. */
@@ -79,18 +98,20 @@ export type MusicControlViewProps = {
 /**
  * The control drawn from props, so the studio can show every moment of it still.
  * The frame under the button holds the frost over the sun and the outline over both,
- * so the sun stays crisp at the edge and the icon sits on top.
+ * and the loading arc on the outline, so the sun stays crisp at the edge and the icon
+ * sits on top.
  */
-export function MusicControlView({ place, on, lit = false, tooltips = false, tooltipSide = 'right', buttonRef, onToggle, hovered = false, sun }: MusicControlViewProps) {
+export function MusicControlView({ place, on, lit = false, loading = false, tooltips = false, tooltipSide = 'right', buttonRef, onToggle, onWarm, hovered = false, sun }: MusicControlViewProps) {
   const tip = useTooltip();
   // In the rail the tooltip sits to the right, as Theme's and Typeface's do; in the hero, above.
   const side = place === 'rail' ? tooltipSide : undefined;
   const settling = useSunDown(lit);
   return (
-    <span className="music-control" data-place={place} data-lit={lit || undefined} data-settling={settling || undefined}>
+    <span className="music-control" data-place={place} data-lit={lit || undefined} data-settling={settling || undefined} data-loading={loading || undefined}>
       {sun}
       <span className="music-frame" aria-hidden="true">
         <span className="music-pane" />
+        <span className={`${OUTLINE_ARC} music-arc`} />
       </span>
       <button
         ref={buttonRef}
@@ -100,11 +121,12 @@ export function MusicControlView({ place, on, lit = false, tooltips = false, too
         aria-pressed={on}
         data-state={hovered ? 'hover' : undefined}
         onClick={onToggle}
-        {...tip.triggerProps()}
+        onPointerDown={onWarm}
+        {...tip.triggerProps({ onPointerEnter: onWarm, onFocus: onWarm })}
       >
         {/* The note says what the button is; its tooltip carries the play (Patrick, October 29, 2026). */}
         {on ? <PauseOnSun /> : <Icon name="music" />}
-        {tooltips && <Tooltip label={on ? 'Pause' : 'Play music'} icon={on ? undefined : 'play'} open={tip.open} side={side} />}
+        {tooltips && <Tooltip label={on ? (loading ? 'Loading song' : 'Pause') : 'Play music'} icon={on ? undefined : 'play'} open={tip.open} side={side} />}
       </button>
     </span>
   );

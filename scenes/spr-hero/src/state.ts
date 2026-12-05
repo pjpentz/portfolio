@@ -1,6 +1,6 @@
 import { clamp01, cubicBezier, smooth } from '@portfolio/demo-engine';
 import { motionTokens } from '@portfolio/tokens';
-import { ENTER_SECONDS, RISE_SECONDS, WEEK, WEEKS } from '@portfolio/ui-simplepractice-redesign';
+import { ENTER_SECONDS, RISE_SECONDS, WEEK, WEEKS } from '@portfolio/ui-simplepractice-redesign/hero';
 import { APP, PAGE_AT, SCHEDULE, script, SIDEBAR_AT, SLIDER, SLIDER_SHOWN } from './script.ts';
 
 /** Each pass ends when the old calendar has covered its week again. */

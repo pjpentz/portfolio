@@ -69,8 +69,30 @@ Before writing a component, style or helper, check whether it already exists: in
 - Nothing is copied from another scene; shared parts were extracted and the scene they came from still passes its checks.
 - Every direction in Patrick's brief is built, or the handoff says why not.
 - `spec.md` matches the built timeline. `pnpm typecheck` and `pnpm build` pass.
-- A project hero whose opening frame, framing or look changed has fresh stills: with `pnpm studio` running, `node tools/demo-stills.ts`. Pages show them under the hero until its code loads.
+- The site's stills and timings are current. See "On the site" below.
 - The handoff tells Patrick what differs from the source, what to watch for, and what you could not verify. The agent preview browser can throttle animation to about one frame a second, so real-time playback is usually his to judge; say so.
+
+## On the site: stills, timings and loading
+
+A scene that plays on a site page also shows before its code arrives. Three things have to keep up with it.
+
+**Coded stills.** Patrick calls them the painted stills. On the page a visitor lands on, each demo's opening frame is already in the prerendered HTML. The build draws it as markup from the scene's own World (`apps/site/app/still-markup`), so the work is there at first paint, in the visitor's theme, and the live scene takes over on the same frame. `apps/site/app/still-pages.ts` reads which demos each page opens with from `content/`, so a new hero or highlight gets one without being listed. The markup follows code changes by itself. Two things it can't draw come from `node tools/demo-stills.ts`, run with `pnpm studio` going: a picture of each `<canvas>` in the opening frame, and each product web font cut down to the characters the stills use. The same tool draws each project hero's image stills. Run it again whenever a demo's opening frame, framing or text changes, a canvas in it changes, or a page gains or loses a demo. The build still passes when one of these is out of date, so read its warnings. A missing canvas picture drops that coded still to its image still, or to none. A font subset missing a character shows that text in a fallback font until the full font loads. Either warning means running the tool again before handoff.
+
+Coded stills help only the page a visitor lands on. After a link inside the site, the page's code draws the page, so heroes show their image stills and highlights breathe gray until their scene arrives.
+
+**The 10 KB budget.** A coded still may add 10 KB to its page, compressed (`STILL_BUDGET` in `still-pages.ts`). Past that the build leaves the still out and says why. A hero then opens on its image still, and a highlight breathes gray until its scene arrives. Try to bring it under first, since a still that ships is the better first paint. If it can't come under, add the demo to `SKIPPED` with its measured size and the reason, so the build stays quiet. Nine demos are there now: whole apps, charts drawn as hundreds of SVG shapes, and screenshots the build would inline.
+
+**Timings.** The loading pill shows the time the player will open on, from `apps/site/app/demo-timing.ts`. Change a scene's length, `startTime` or controls corner and `pnpm build` stops until you run `pnpm demo-timing`.
+
+The loading states need no work per scene, and a scene shouldn't add its own. Nothing shows before the `loadingDelay` token, 350 ms, so a normal connection never sees them. After it:
+
+- a demo with a still showing gets the loading pill in its controls' corner, holding only its time, with an arc going round the outline;
+- a demo with nothing drawn breathes gray, with no pill, and so does a frozen figure, which has no time to show;
+- a Home card never shows the pill, because it has no player once it plays. A card with nothing drawn breathes.
+
+After `pnpm build`, `apps/site/head-order.ts` moves each page's stylesheets ahead of its script preloads, because first paint waits on the stylesheets. `tools/check-build.ts` fails a page that has a stylesheet after a script. A new page needs nothing from you.
+
+To see a page on a slow connection, run `node tools/perf-check.ts --profiles slow3g --routes <path>` after `pnpm build`. It prints when the still shows and which kind it is, when the frame breathed or the pill showed, and when the live scene was ready.
 
 ## When to stop and ask
 

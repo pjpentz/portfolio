@@ -52,3 +52,122 @@
 @media (prefers-color-scheme: light) {
   :root[data-theme='dark'] .demo-still { display: none; }
 }
+
+/* A still as markup (StillStage): the scene's own World, framed by the same
+   sums as the image above, with --still-u as card pixels per world pixel. The
+   camera needs that scale as a plain number for scale() and for the look's
+   --demo-unscale, which keeps hairlines and shadows at their on-screen size as
+   the live stage does. tan(atan2(length, 1px)) turns the length into that
+   number; registered, it's worked out once, on the stage, against the frame's
+   size. */
+@property --still-length {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px; /* allow-literal: one world pixel at 100% */
+}
+@property --still-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px; /* allow-literal: no frame yet */
+}
+@property --still-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px; /* allow-literal: no frame yet */
+}
+@property --still-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --still-card {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Off screen, the browser skips laying out and painting a still: a page can
+   carry a dozen, and only the ones in view need drawing at the first paint. */
+.still-markup {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  content-visibility: auto;
+  pointer-events: none;
+}
+
+/* Where a frame differs between light and dark, or with reduced motion, the
+   build keeps one copy of what's shared and both versions of what isn't, each
+   marked with the setting it belongs to. The page's theme, a visitor's own
+   pick first, and the system's motion setting hide the other. */
+:root[data-theme='light'] .still-markup [data-still-only~='dark'],
+:root[data-theme='dark'] .still-markup [data-still-only~='light'] {
+  display: none !important;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .still-markup [data-still-only~='dark'] { display: none !important; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .still-markup [data-still-only~='light'] { display: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .still-markup [data-still-only~='reduced'] { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .still-markup [data-still-only~='motion'] { display: none !important; }
+}
+
+.still-stage {
+  /* The shot, set on each stage by StillStage; these are placeholders. */
+  --still-rx: 0;
+  --still-ry: 0;
+  --still-rw: 1;
+  --still-rh: 1;
+  --still-cap: 1;
+  --still-pad: 0;
+  --still-ax: 0.5;
+  --still-ay: 0.5;
+  --still-dw: 1;
+  --still-pad-px: calc(var(--still-pad) * 1px); /* allow-literal: converts the shot's padding, in card pixels, to a length */
+  /* The card's size, worked out here once rather than wherever it's used. */
+  --still-width: 100cqw;
+  --still-height: 100cqh;
+  --still-length: min(
+    calc(var(--still-cap) * 1px), /* allow-literal: the shot's zoom as card pixels per world pixel */
+    calc((var(--still-width) - 2 * var(--still-pad-px)) / var(--still-rw)),
+    calc((var(--still-height) - 2 * var(--still-pad-px)) / var(--still-rh))
+  );
+  --still-scale: tan(atan2(var(--still-length), 1px)); /* allow-literal: the scale as a number */
+  /* The card's width over the scene's design width, at most 1, as DemoStage sets it. */
+  --still-card: min(1, tan(atan2(var(--still-width), calc(var(--still-dw) * 1px)))); /* allow-literal: the design width as a length */
+  --demo-scale: var(--still-scale);
+  --demo-unscale: calc(1 / var(--still-scale));
+  --demo-card-scale: var(--still-card);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.still-camera {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  /* At rest DemoStage puts the camera on whole device pixels, which keeps text as sharp as the real UI. */
+  transform:
+    translate(
+      round(calc(var(--still-pad-px) + (var(--still-width) - 2 * var(--still-pad-px) - var(--still-rw) * var(--still-length)) * var(--still-ax) - var(--still-rx) * var(--still-length)), var(--still-device-pixel)),
+      round(calc(var(--still-pad-px) + (var(--still-height) - 2 * var(--still-pad-px) - var(--still-rh) * var(--still-length)) * var(--still-ay) - var(--still-ry) * var(--still-length)), var(--still-device-pixel))
+    )
+    scale(var(--still-scale));
+}
+
+.still-markup { --still-device-pixel: 1px; } /* allow-literal: one device pixel on a 1x screen */
+@media (resolution >= 2x) {
+  .still-markup { --still-device-pixel: 0.5px; } /* allow-literal: one device pixel on a 2x screen */
+}
+@media (resolution >= 3x) {
+  .still-markup { --still-device-pixel: calc(1px / 3); } /* allow-literal: one device pixel on a 3x screen */
+}

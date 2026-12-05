@@ -38,8 +38,8 @@ type Options = {
  */
 export function usePlayback({ duration, startTime = 0, staticTime, autoplay = true, loop = true, initiallyPaused = false, rate = 1, hold = false }: Options) {
   const ref = useRef<HTMLDivElement>(null);
-  // `intro` is true from `startTime` until the first loop ends.
-  const [clock, setClock] = useState({ time: startTime, intro: startTime > 0 });
+  const leadIn = hasLeadIn(duration, startTime);
+  const [clock, setClock] = useState({ time: startTime, intro: leadIn });
   const { time } = clock;
   const [paused, setPaused] = useState(initiallyPaused);
   const [visible, setVisible] = useInView(ref, { enabled: autoplay, initial: !autoplay });
@@ -97,7 +97,7 @@ export function usePlayback({ duration, startTime = 0, staticTime, autoplay = tr
   return {
     ref,
     time,
-    /** Seconds until the loop ends; during the opening, until the first full loop ends. */
+    /** Seconds until the loop ends; during the opening, until the first full loop ends (openingRemaining). */
     remaining: duration - time + (clock.intro ? duration : 0),
     playing,
     paused,
@@ -109,7 +109,7 @@ export function usePlayback({ duration, startTime = 0, staticTime, autoplay = tr
     pause,
     toggle: () => (playing ? pause() : play()),
     replay: () => {
-      setClock({ time: startTime, intro: startTime > 0 });
+      setClock({ time: startTime, intro: leadIn });
       play();
     },
     /** Jump to a time and hold there. */
@@ -118,4 +118,16 @@ export function usePlayback({ duration, startTime = 0, staticTime, autoplay = tr
       setPaused(true);
     },
   };
+}
+
+/**
+ * Only a lead-in near the end of the timeline (past the halfway mark, such as
+ * gummygrab-capture's return beat) adds a full loop to `remaining`; scenes
+ * whose opening pose sits right near 0 simply count down their single loop.
+ */
+const hasLeadIn = (duration: number, startTime: number) => startTime > duration / 2;
+
+/** The seconds usePlayback's `remaining` opens on, for a player that shows them before its scene arrives. */
+export function openingRemaining(duration: number, startTime = 0): number {
+  return duration - startTime + (hasLeadIn(duration, startTime) ? duration : 0);
 }

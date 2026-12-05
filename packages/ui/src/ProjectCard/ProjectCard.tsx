@@ -28,7 +28,8 @@ export type ProjectCardProps = {
  * video. The name takes the body type of About and Experience; the info is
  * metadata, in the mono of Experience's dates and the project page's details. Hover and
  * keyboard focus lift the hero a little and bring in an up-right arrow beside the
- * name; touch has no hover, so there the arrow never shows. A press dips the card.
+ * name; touch has no hover, so there the arrow never shows. A press dips the card,
+ * and it stays dipped while the project's page loads.
  * One focus stop, one name.
  */
 export function ProjectCard({ href, label, media, placeholder, info, date, icon = 'arrow-up-right' }: ProjectCardProps) {

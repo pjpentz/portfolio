@@ -113,14 +113,16 @@ function Rail() {
   );
 }
 
-type Frame = { id: string; title: string; note: string; on: boolean; rail?: boolean; hovered?: boolean };
+type Frame = { id: string; title: string; note: string; on: boolean; rail?: boolean; hovered?: boolean; loading?: boolean };
 
 const FRAMES: Frame[] = [
   { id: 'rest', title: 'At rest', note: 'Theme, Typeface and Music: three plain buttons. Nothing plays until Music is pressed.', on: false },
   { id: 'rest-hover', title: 'Hovering Music', note: 'The note stays the note; the tooltip says “Play music” with a small play.', on: false, hovered: true },
+  { id: 'loading', title: 'Loading the first song', note: 'On a slow connection, from 350 ms after the press until the first sound: an arc in the sun’s colour goes round the outline, and the tooltip says “Loading song”.', on: true, loading: true },
   { id: 'playing', title: 'Playing', note: 'Pause where the note was, on frosted glass over the light (live above).', on: true },
   { id: 'playing-hover', title: 'Hovering pause', note: 'Over the light, the light gathers under it instead of a fill.', on: true, hovered: true },
   { id: 'rail-rest', title: 'Rail, nothing playing', note: 'Theme, Typeface and Music, stacked.', on: false, rail: true },
+  { id: 'rail-loading', title: 'Rail, loading', note: 'The same arc round the icon button.', on: true, rail: true, loading: true },
   { id: 'rail-playing', title: 'Rail, playing', note: 'Pause, with an outline while the light is up.', on: true, rail: true },
 ];
 
@@ -129,7 +131,7 @@ function StatesBoard() {
   return (
     <div className="ms-states">
       {FRAMES.map(frame => {
-        const music = <MusicControlView place={frame.rail ? 'rail' : 'hero'} on={frame.on} lit={frame.on} hovered={frame.hovered} />;
+        const music = <MusicControlView place={frame.rail ? 'rail' : 'hero'} on={frame.on} lit={frame.on} loading={frame.loading} hovered={frame.hovered} />;
         return (
           <figure key={frame.id} className="ms-frame">
             <div className="ms-stage" data-rail={frame.rail || undefined} data-closed="" inert>

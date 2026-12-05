@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Breadcrumbs, Button, DisplayControl, FileIcon, Icon, ICON_NAMES, IconButton, Link, PlayerControls, ProjectNavigationLink, Tooltip } from '@portfolio/ui';
+import { Breadcrumbs, Button, DisplayControl, FileIcon, Icon, ICON_NAMES, IconButton, Link, PlayerControls, PlayerControlsLoading, ProjectNavigationLink, Tooltip } from '@portfolio/ui';
 import { componentSectionId, cx } from './data.ts';
 import { Item } from './inspect.tsx';
 import { Section } from './sections.tsx';
@@ -74,6 +74,9 @@ export function ComponentSections() {
           </Tile>
           <Tile name="PlayerControls" label="Paused" code="<PlayerControls playing={false}>" surface="card">
             <div className="ds-player" data-player-host><PlayerControls playing={false} remaining={12} label="the paused example" onToggle={() => {}} /></div>
+          </Tile>
+          <Tile name="PlayerControls" label="Loading" code="<PlayerControlsLoading>" surface="card">
+            <div className="ds-player"><PlayerControlsLoading seconds={12} phase="on" /></div>
           </Tile>
         </Group>
       </Section>

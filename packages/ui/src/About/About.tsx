@@ -48,12 +48,12 @@ export function About({ bio, portrait, moments = [], linkedinHref, resumeHref }:
       <div className="about-content">
         <div className="about-profile">
           <div className="about-portrait" data-moment={moment.on || undefined} onPointerEnter={show} onPointerLeave={hide}>
-            <img className="about-portrait-image" data-theme-only={portrait.darkSrc ? 'light' : undefined} src={portrait.src} alt={portrait.alt} width={112} height={112} loading="lazy" decoding="async" />
+            <img className="about-portrait-image" data-theme-only={portrait.darkSrc ? 'light' : undefined} src={portrait.src} alt={portrait.alt} width={112} height={112} loading="lazy" fetchPriority="low" decoding="async" />
             {portrait.darkSrc && (
-              <img className="about-portrait-image" data-theme-only="dark" src={portrait.darkSrc} alt={portrait.alt} width={112} height={112} loading="lazy" decoding="async" />
+              <img className="about-portrait-image" data-theme-only="dark" src={portrait.darkSrc} alt={portrait.alt} width={112} height={112} loading="lazy" fetchPriority="low" decoding="async" />
             )}
             {moments.length > 0 && (
-              <img className="about-portrait-moment" src={moments[moment.index]} alt="" aria-hidden="true" width={112} height={112} decoding="async" />
+              <img className="about-portrait-moment" src={moments[moment.index]} alt="" aria-hidden="true" width={112} height={112} loading="lazy" fetchPriority="low" decoding="async" />
             )}
           </div>
           <div className="about-bio type-body-lg">

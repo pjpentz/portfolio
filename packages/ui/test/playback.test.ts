@@ -132,3 +132,18 @@ test('reduced motion shows still frames until Play, then keeps the limit', async
   await press('A');
   assert.deepEqual(await playing(), { buttons: 'AB', clocks: 'AB' });
 });
+
+test('early startTime counts down a single loop; only a late lead-in adds a full loop', async () => {
+  let earlyRemaining = 0;
+  let lateRemaining = 0;
+  function Probe() {
+    const early = useCoordinatedPlayback({ duration: 20, startTime: 0.3, staticTime: 0.3 });
+    const late = useCoordinatedPlayback({ duration: 20, startTime: 17, staticTime: 17 });
+    earlyRemaining = early.remaining;
+    lateRemaining = late.remaining;
+    return h('div', null, h('div', { ref: early.ref }), h('div', { ref: late.ref }));
+  }
+  await act(async () => root.render(h(PlaybackCoordinator, { limit: 2, children: h(Probe) })));
+  assert.equal(Math.ceil(earlyRemaining), 20, 'early startTime counts down one loop, not double');
+  assert.equal(Math.ceil(lateRemaining), 23, 'late lead-in counts down the lead-in plus one full loop');
+});

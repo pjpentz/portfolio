@@ -28,8 +28,9 @@
   .link:hover .link-label { text-decoration-line: underline; }
 }
 
-.link:active { color: var(--color-text-primary); }
-.link:active .link-label { text-decoration-line: underline; }
+/* Pressed, and held while the page it opens loads (data-pending). */
+.link:is(:active, [data-pending]) { color: var(--color-text-primary); }
+.link:is(:active, [data-pending]) .link-label { text-decoration-line: underline; }
 
 .link:focus-visible {
   outline: 2px solid transparent;

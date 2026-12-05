@@ -1,6 +1,6 @@
 import { useDemo } from '@portfolio/demo-engine/react';
 import { AppWindow } from '@portfolio/demo-kit';
-import { AppShell, Calendar, DEFAULT_APPEARANCE, Entering, SidebarView } from '@portfolio/ui-simplepractice-redesign';
+import { AppShell, Calendar, DEFAULT_APPEARANCE, Entering, SidebarView } from '@portfolio/ui-simplepractice-redesign/hero';
 import { OldCalendar } from './OldCalendar.tsx';
 import { APP, HANDLE_Y, WINDOW } from './script.ts';
 import { sceneState } from './state.ts';
