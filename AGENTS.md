@@ -21,7 +21,9 @@ Patrick Pentz's new portfolio. The site is a craft object: code, layout, perform
 | A second opinion from Neon 4, through Antigravity | `agy -p "$(cat <prompt>)" --model gemini-4-neon-high --sandbox --print-timeout 0`; the `review-loop` skill has the steps |
 | Import FocuSee logs | `node tools/focusee-import.ts <project.focusee> <out.json>` |
 | Frame sheets | `node tools/frames.ts <video> <outDir> [reference.json]` |
-| Capture the project heroes' opening frames, shown until a hero's code loads | `node tools/demo-stills.ts` with `pnpm studio` running; again whenever a hero's opening changes |
+| Capture what a page shows until its demos' code loads: the heroes' image stills, and the coded stills' canvases and fonts | `node tools/demo-stills.ts` with `pnpm studio` running; again whenever a demo's opening frame or text changes, or a page gains or loses a demo |
+| Update the loading pills' times when the build says a scene's length, start or controls corner changed | `pnpm demo-timing` |
+| Measure page loads on throttled connections | `node tools/perf-check.ts` after `pnpm build`; its header lists the options |
 | Make the Archive list's thumbnails, again whenever a project's lead image or `thumbnail` changes | `node tools/archive-thumbs.ts` |
 | Export a scene's screenshots as AVIF | `node tools/images.ts <manifest.json>`, for example `scenes/gummygrab-board/images.json` |
 | Sync Saywave's overlay and visualizer code into `products/saywave` | `node tools/saywave-sync.ts <saywave repo>` (see `products/saywave/README.md`) |
@@ -43,6 +45,7 @@ Patrick Pentz's new portfolio. The site is a craft object: code, layout, perform
 | Music, the third display control | `packages/ui/src/MusicControl`, the engine in `packages/ui/src/music`, the studio's `?view=music` |
 | Page copy, project data, the portrait | `content/` (start at its README) |
 | A demo on a site page | `apps/site/app/demos.ts`, then `packages/ui/src/demo` |
+| A demo's coded still, loading pill or breathing frame, or what to rerun after changing a demo | "On the site" in the `coded-product-demo` skill, then "Slow connections" in `docs/architecture.md` |
 | New or revised demo scene | The `coded-product-demo` skill (`.claude/skills/coded-product-demo/`), then `scenes/gummygrab-capture` as the reference scene |
 | A product's UI: components, icons, colors | `products/<product>`, for example `products/gummygrab` |
 | Portfolio colors, type, spacing, layout, shadows | `packages/tokens` (generated from Figma); see them at `pnpm studio` → Design system (`?view=system`). Patrick's guide: `docs/studio-and-design-system.md` |

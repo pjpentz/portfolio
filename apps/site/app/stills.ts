@@ -239,5 +239,46 @@ export const stillData: Record<string, DemoStillData> = {
         }
       }
     }
+  },
+  "offsite-guide": {
+    "moments": {
+      "card": "0.2",
+      "page": "0.2",
+      "reduced": "0.2"
+    },
+    "frames": {
+      "0.2": {
+        "shot": {
+          "rect": {
+            "x": 48,
+            "y": 10,
+            "width": 800,
+            "height": 600
+          },
+          "scale": 1,
+          "pad": 0,
+          "align": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "crop": {
+          "x": 0,
+          "y": -26,
+          "width": 896,
+          "height": 672
+        },
+        "files": {
+          "light": {
+            "small": "offsite-guide-200ms-light-small.avif",
+            "large": "offsite-guide-200ms-light-large.avif"
+          },
+          "dark": {
+            "small": "offsite-guide-200ms-dark-small.avif",
+            "large": "offsite-guide-200ms-dark-large.avif"
+          }
+        }
+      }
+    }
   }
 };

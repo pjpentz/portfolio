@@ -42,6 +42,10 @@
   .project-navigation-link:hover .project-navigation-link-title { text-decoration: underline; }
 }
 
+/* While the page it opens loads, it keeps the hover's look, on touch too. */
+.project-navigation-link[data-pending] .project-navigation-link-label { color: var(--color-text-primary); }
+.project-navigation-link[data-pending] .project-navigation-link-title { text-decoration: underline; }
+
 .project-navigation-link:focus-visible {
   outline: 2px solid transparent;
   background: var(--color-surface-page);

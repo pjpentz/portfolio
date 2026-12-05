@@ -67,7 +67,7 @@
   transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.site-menu-link:active .site-menu-tile { background: transparent; }
+.site-menu-link:is(:active, [data-pending]) .site-menu-tile { background: transparent; }
 
 @media (hover: hover) {
   .site-menu-link:hover .site-menu-tile { background: transparent; }

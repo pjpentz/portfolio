@@ -1,14 +1,18 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import { lazy, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { motionTokens } from '@portfolio/tokens';
+import { OptionalEffect } from '../behaviors/OptionalEffect.tsx';
 import { useMediaQuery, useReducedMotion } from '../behaviors/useMediaQuery.ts';
 import { DisplayControls } from '../DisplayControls/DisplayControls.tsx';
 import { music } from '../music/music.ts';
 import { useMusic, useNowPlaying } from '../music/useMusic.ts';
 import { useOptionalDisplaySettings } from '../settings/DisplaySettings.tsx';
-import { HeroPalms } from './HeroPalms.tsx';
 import { createPluck, type Pluck } from './pluck.ts';
 import '../behaviors/visually-hidden.css';
 import './home-hero.css';
+
+// The palms' WebGL code loads on the first Music press, on screens wide enough for palms.
+const loadPalms = () => import('./HeroPalms.tsx');
+const HeroPalms = lazy(() => loadPalms().then(module => ({ default: module.HeroPalms })));
 
 export type HomeHeroProps = {
   /** The primary statement. Line breaks (\n) set each phrase on its own line. */
@@ -48,6 +52,8 @@ export function HomeHero({ title, subtitle, musicSubtitle = subtitle, controls =
   const [heard, setHeard] = useState(on);
   useEffect(() => { if (on) setHeard(true); }, [on]);
   const palmsFit = useMediaQuery('(min-width: 600px)');
+  // Start their download on the press, while a recorded track is still loading.
+  useEffect(() => { if (musicOn && palmsFit) loadPalms().catch(() => {}); }, [musicOn, palmsFit]);
   const ringing = useRef(on);
   ringing.current = on;
   const pluck = useRef<Pluck | null>(null);
@@ -94,7 +100,7 @@ export function HomeHero({ title, subtitle, musicSubtitle = subtitle, controls =
 
   return (
     <div className="home-hero">
-      {heard && palmsFit && <HeroPalms on={on} />}
+      {heard && palmsFit && <OptionalEffect><HeroPalms on={on} /></OptionalEffect>}
       <div ref={wrap} className="home-hero-type" onPointerMove={move} onPointerLeave={() => pluck.current?.leave()}>
         <h1 className="home-hero-headline type-display">{words(false)}</h1>
         {/* The light: a copy of the type in the music's colour, shown only inside the band that sweeps across. */}

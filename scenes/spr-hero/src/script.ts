@@ -1,5 +1,5 @@
 import { timeline, type Point, type Rect, type Shots } from '@portfolio/demo-engine';
-import { EVENT_WIDTH, eventX, RISE_SECONDS, STEP_SECONDS, WEEKS } from '@portfolio/ui-simplepractice-redesign';
+import { EVENT_WIDTH, eventX, RISE_SECONDS, STEP_SECONDS, WEEKS } from '@portfolio/ui-simplepractice-redesign/hero';
 
 // World units are real UI pixels: both calendars at 1440 × 900 in a plain
 // window, as in the other SimplePractice videos. The app carries its own frame.

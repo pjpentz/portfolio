@@ -48,3 +48,17 @@ test('a build without scene-files.json fails', () => {
   assert.ok(checkBuild(dir).some(p => p.startsWith('scene-files.json is missing')));
   rmSync(dir, { recursive: true });
 });
+
+test('a page that names a stylesheet after a script fails', () => {
+  const head = (links: string) => `<html><head>${links}</head><body><link rel="stylesheet" href="/late.css"/></body></html>`;
+  const dir = build({ 'scene-files.json': '{}', 'index.html': head('<link rel="stylesheet" href="/a.css"/><link rel="modulepreload" href="/a.js"/>'), 'work/index.html': head('<link rel="modulepreload" href="/a.js"/><link rel="stylesheet" href="/a.css"/>'), ...songs });
+  assert.deepEqual(checkBuild(dir), [`${join('work', 'index.html')} names a stylesheet after a script in its head: a slow connection would paint later (apps/site/head-order.ts).`]);
+  rmSync(dir, { recursive: true });
+});
+
+test('a page that points at a file on the build machine fails', () => {
+  const dir = build({ 'scene-files.json': '{}', 'work/index.html': '<img src="file:///Users/someone/site/build/server/assets/x.avif">', ...songs });
+  assert.equal(checkBuild(dir).length, 1);
+  assert.match(checkBuild(dir)[0] ?? '', /file on the machine that built it/);
+  rmSync(dir, { recursive: true });
+});

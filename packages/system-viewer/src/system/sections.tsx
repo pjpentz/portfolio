@@ -265,7 +265,7 @@ export function MotionSection({ table }: { table: boolean }) {
             </div>
           </Sub>
           {timings.length > 0 && (
-            <Sub title="Stagger and smoothing">
+            <Sub title="Stagger, smoothing and delay">
               <div className="ds-list">
                 {timings.map(m => (
                   <Item key={m.name} target={{ kind: 'motion', name: m.name }} label={m.name} className="ds-value-row">

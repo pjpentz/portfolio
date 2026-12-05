@@ -83,18 +83,7 @@ export function DemoStage({ scene, time, theme = 'light', hideCursor = false, me
   // Whole device pixels at rest keep 100% text as sharp as the real UI.
   const view = camera.moving ? camera.view : snap(camera.view);
 
-  const context: DemoContextValue = {
-    t: time,
-    script: scene.script,
-    probing: false,
-    theme,
-    cursor,
-    cursorAt: at => (path ? cursorPosition(path, at) : null),
-    hovered: name => hovered.includes(name),
-    rectOf: name => (layout?.length ? (snapshotAt(layout, time).targets[name]?.rect ?? null) : null),
-    hoverAmount: (name, fadeIn = 0.12, fadeOut = fadeIn) => hoverAmount(spansOf(name), time, fadeIn, fadeOut),
-    pressed: name => scene.script.pressed(name, time),
-  };
+  const context = contextAt(scene, time, theme, layout, path, cursor, hovered, spansOf);
 
   const cursors = scene.cursors ?? macCursors;
   const image = cursors[shape] ?? cursors.arrow;
@@ -168,6 +157,47 @@ export function DemoStage({ scene, time, theme = 'light', hideCursor = false, me
       {probe.pending && <Probe key={probe.key} scene={scene} onMeasure={next => { setMeasured({ scene, layout: next }); probe.done(); }} />}
     </div>
   );
+}
+
+/** What the World reads from useDemo() at `time`: DemoStage's and a still's alike. */
+function contextAt(
+  scene: SceneDefinition,
+  time: number,
+  theme: Theme,
+  layout: Layout | null,
+  path: CursorPath | null,
+  cursor: Point | null,
+  hovered: string[],
+  spansOf: (name: string) => HoverSpan[],
+): DemoContextValue {
+  return {
+    t: time,
+    script: scene.script,
+    probing: false,
+    theme,
+    cursor,
+    cursorAt: at => (path ? cursorPosition(path, at) : null),
+    hovered: name => hovered.includes(name),
+    rectOf: name => (layout?.length ? (snapshotAt(layout, time).targets[name]?.rect ?? null) : null),
+    hoverAmount: (name, fadeIn = 0.12, fadeOut = fadeIn) => hoverAmount(spansOf(name), time, fadeIn, fadeOut),
+    pressed: name => scene.script.pressed(name, time),
+  };
+}
+
+/**
+ * The context DemoStage would give the World at `time`, for a frame drawn once
+ * without a browser, such as a still prerendered into a page. It follows the
+ * scene's saved layout, so hover and pressed states match the live stage; a
+ * scene that measures in the browser has no cursor here.
+ */
+export function stillContext(scene: SceneDefinition, time: number, theme: Theme): DemoContextValue {
+  const layout = scene.layout?.length ? scene.layout : null;
+  const path = layout ? buildCursorPath(scene.script, layout, scene.cursorStart) : null;
+  const cursor = path ? cursorPosition(path, time) : null;
+  const hovered = layout && path ? hoveredAt(layout, path, time) : NONE;
+  const spans = new Map<string, HoverSpan[]>();
+  if (layout && path) for (const span of hoverSpans(scene.script, layout, path, 60, false)) spans.set(span.target, [...(spans.get(span.target) ?? []), span]);
+  return contextAt(scene, time, theme, layout, path, cursor, hovered, name => spans.get(name) ?? []);
 }
 
 function snap(view: View): View {

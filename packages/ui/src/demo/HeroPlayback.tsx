@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { DemoStage, useInView, useTabVisible, type SceneDefinition } from '@portfolio/demo-engine/react';
 import { useReducedMotion } from '../behaviors/useMediaQuery.ts';
 import { useOptionalDisplaySettings } from '../settings/DisplaySettings.tsx';
-import { useSceneNearView } from './DemoPlayback.tsx';
+import { DemoLoading, useLoadingShimmer, useSceneNearView, useStillVisible, type SceneLoad } from './DemoPlayback.tsx';
 import { DemoStill, type DemoStillProps } from './DemoStill.tsx';
 import { HeroClock, type ClockRequest, type RestWindow } from './heroClock.ts';
 import { handOff } from './handoff.ts';
@@ -18,7 +18,7 @@ export type HeroLift = 'full' | 'subtle';
 
 export type HeroPlaybackProps = {
   /** Loads the scene's code, as the card nears the viewport. */
-  load: () => Promise<SceneDefinition>;
+  load: SceneLoad;
   lift?: HeroLift;
   /** Shown in the frame if the scene's code fails to load. */
   placeholder?: string;
@@ -38,17 +38,28 @@ const NO_WINDOWS: readonly RestWindow[] = [];
  */
 export function HeroPlayback({ load, lift = 'subtle', placeholder, still }: HeroPlaybackProps) {
   const host = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
   const { scene, failed } = useSceneNearView(host, load);
+  const { visible: stillVisible, onLoad: onStillLoad } = useStillVisible(!!still);
+  // A card has no player, so it never shows the loading pill: its still is
+  // enough, and a card with nothing drawn yet breathes until one arrives.
+  const loading = useLoadingShimmer(host, {
+    enabled: true,
+    finished: ready || failed,
+    covered: stillVisible,
+  });
   return (
     <div ref={host} className="hero-playback" data-lift={lift}>
-      {still && <DemoStill {...still} />}
-      {scene && <Playing scene={scene} host={host} overStill={!!still} />}
-      {failed && !scene && placeholder && !still && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
+      {loading && <DemoLoading phase={loading} />}
+      {still && <DemoStill {...still} skip={ready} onLoad={onStillLoad} />}
+      {scene && <Playing scene={scene} host={host} overStill={stillVisible} onReady={onReady} />}
+      {failed && !scene && placeholder && !stillVisible && <span className="media-frame-placeholder type-label-sm">{placeholder}</span>}
     </div>
   );
 }
 
-function Playing({ scene, host, overStill }: { scene: SceneDefinition; host: RefObject<HTMLDivElement | null>; overStill: boolean }) {
+function Playing({ scene, host, overStill, onReady }: { scene: SceneDefinition; host: RefObject<HTMLDivElement | null>; overStill: boolean; onReady: () => void }) {
   const settings = useOptionalDisplaySettings();
   const reduced = useReducedMotion() || forcedReducedMotion();
   const [visible] = useInView(host);
@@ -56,6 +67,9 @@ function Playing({ scene, host, overStill }: { scene: SceneDefinition; host: Ref
   const stage = useRef<HTMLDivElement>(null);
   // Hidden on its first frame until its images and fonts are in, so the still stays up meanwhile.
   const ready = useStageReady(stage, overStill);
+  useEffect(() => {
+    if (ready) onReady();
+  }, [ready, onReady]);
   const live = visible && tabVisible && !reduced && ready;
   // Leaving the screen, hiding the tab or reduced motion stops it at once:
   // nobody is watching it stop. Opening the card holds its frame (below), and

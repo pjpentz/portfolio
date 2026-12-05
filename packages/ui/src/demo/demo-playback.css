@@ -52,71 +52,27 @@
   :root[data-theme='dark'] .video-playback-system-poster { display: none; }
 }
 
-/* A demo still loading after a second and a half (useLoadingShimmer): a quiet
-   band of light crosses the empty frame, under where the scene will fade in.
-   The prerendered page carries it pending, and the delay shows it if the
-   page's code is still downloading by then. It fades in, and fades out under
-   the arriving scene. The band is a step lighter than the card in either theme. */
+/* A demo with nothing drawn, still loading after a short beat (DemoLoading):
+   the whole card breathes with the shared loading pulse (loading-pulse.css)
+   until the still or scene arrives. loading-reveal.css does the waiting and
+   the fade out, so the pulse inside it starts at once, and stops once it has
+   faded out under a still. */
 .demo-playback-loading {
-  --demo-playback-band: var(--color-surface-page);
+  --loading-pulse-delay: 0s;
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  animation: demo-playback-loading-in var(--motion-duration-slow) var(--motion-easing-enter) both;
-  transition: opacity var(--motion-duration-slow) var(--motion-easing-exit);
 }
 
-/* Changing only the delay keeps the fade's start, so a pending shimmer the
-   code then turns on carries on rather than fading in again. */
-.demo-playback-loading[data-pending] { animation-delay: 1.5s; } /* allow-literal: LOADING_DELAY_MS in DemoPlayback.tsx, a wait rather than a motion */
+.demo-playback-loading[data-leaving]::before { animation-play-state: paused; }
 
-@media (prefers-color-scheme: dark) {
-  .demo-playback-loading { --demo-playback-band: color-mix(in oklab, var(--color-surface-card), var(--color-surface-pressed)); }
-}
-[data-theme='light'] .demo-playback-loading { --demo-playback-band: var(--color-surface-page); }
-[data-theme='dark'] .demo-playback-loading { --demo-playback-band: color-mix(in oklab, var(--color-surface-card), var(--color-surface-pressed)); }
+/* A frame the page shipped already drawn (a coded still, DemoStill) has
+   nothing to wait for, so its card never breathes, even before the page's
+   code runs and can say so. */
+.demo-playback-loading:has(~ .still-markup > .still-frame) { display: none; }
 
-.demo-playback-loading::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 25%, var(--demo-playback-band) 50%, transparent 75%);
-  transform: translateX(-100%);
-}
-
-.demo-playback-loading[data-leaving] {
-  animation: none;
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .demo-playback-loading::before {
-    animation: demo-playback-shimmer var(--motion-duration-shimmer) var(--motion-easing-standard) infinite;
-  }
-}
-
-/* Reduced motion: no band crossing; the frame brightens a step and dims again instead. */
-@media (prefers-reduced-motion: reduce) {
-  .demo-playback-loading::before {
-    background: var(--demo-playback-band);
-    transform: none;
-    animation: demo-playback-breathe var(--motion-duration-shimmer) var(--motion-easing-standard) infinite alternate;
-  }
-}
-
-@keyframes demo-playback-loading-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Crosses in the first 70% of each cycle and rests for the rest. */
-@keyframes demo-playback-shimmer {
-  from { transform: translateX(-100%); }
-  70%, to { transform: translateX(100%); }
-}
-
-@keyframes demo-playback-breathe {
-  from { opacity: 0; }
-  to { opacity: 0.6; }
-}
+/* The loading pill (PlayerControlsLoading) says a video is coming, which only
+   reads over a frame of it. So it shows over a still: one the page shipped
+   drawn, before the page's code runs, or one the code says is showing. */
+.demo-playback > .player-controls-loading:not([data-over-still]):not(:has(~ .still-markup > .still-frame)) { display: none; }

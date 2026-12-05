@@ -104,6 +104,11 @@
 }
 
 .ms-stage .music-menu { animation: none; }
+/* The loading arc, held still a third of the way round, so the board shows it as a still. */
+.ms-stage .music-control[data-loading] .music-arc::before {
+  animation-play-state: paused;
+  animation-delay: calc(var(--motion-duration-songLoading) / -3);
+}
 
 /* A closed control needs only its row. */
 .ms-stage[data-closed] { height: 120px; }

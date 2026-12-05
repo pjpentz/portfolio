@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon as SpIcon, type IconName as SpIconName } from '@portfolio/ui-simplepractice';
-import { Icon, type IconName } from '@portfolio/ui-simplepractice-redesign';
+import { Icon, type IconName } from '@portfolio/ui-simplepractice-redesign/hero';
 
 /*
  SimplePractice's calendar as it shipped in April 2026, recreated from

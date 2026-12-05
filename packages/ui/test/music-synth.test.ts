@@ -163,16 +163,16 @@ const near = (actual: number, expected: number, what: string) => assert.ok(Math.
 const FLOOR = 10 ** (-24 / 20);
 const HALFWAY = 10 ** (-12 / 20);
 
-test('the music rises from 24 dB down over 2 s, evenly in decibels, and fades out over 0.3 s with its tails following over the next 0.3 s', () => {
+test('the music rises from 24 dB down over 1 s, evenly in decibels, and fades out over 0.3 s with its tails following over the next 0.3 s', () => {
   const { rig, s, ctx } = playing('lofi', 0);
   const on = ctx.currentTime;
   near(s.bus.gain.value, LEVEL, 'the track at Music on');
   near(s.out.gain.value, FLOOR, 'the output at Music on');
-  rig.clock.advance(1);
-  near(s.out.gain.value, HALFWAY, 'the output 1 s after Music on');
-  rig.clock.advance(1);
-  near(s.out.gain.value, 1, 'the output 2 s after Music on');
-  rig.clock.advance(2);
+  rig.clock.advance(0.5);
+  near(s.out.gain.value, HALFWAY, 'the output 0.5 s after Music on');
+  rig.clock.advance(0.5);
+  near(s.out.gain.value, 1, 'the output 1 s after Music on');
+  rig.clock.advance(3);
   rig.step({ name: 'click', gap: 0 });
   const off = ctx.currentTime;
   assert.ok(off > on);
@@ -188,7 +188,7 @@ test('the music rises from 24 dB down over 2 s, evenly in decibels, and fades ou
 
 test('turning Music off during the fade-in holds the output where it got to, then fades it', () => {
   const { rig, s } = playing('lofi', 0);
-  rig.clock.advance(0.5);
+  rig.clock.advance(0.25);
   const reached = s.out.gain.value;
   assert.ok(reached > FLOOR && reached < HALFWAY, 'a quarter of the way up');
   rig.step({ name: 'click', gap: 0 });

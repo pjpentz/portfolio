@@ -32,6 +32,12 @@
   }
 }
 
+/* While the page it opens loads, it keeps the hover's look, on touch too. */
+.breadcrumbs-link[data-pending] {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
 .breadcrumbs-link:focus-visible {
   outline: 2px solid transparent;
   background: var(--color-surface-page);

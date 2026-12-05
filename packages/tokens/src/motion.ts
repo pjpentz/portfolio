@@ -9,10 +9,11 @@
 
 /**
  * Milliseconds. `timing` marks a value that isn't how long one thing moves: the
- * gap between items in a stagger, or a time constant that smooths a value toward
- * its target. The design system page lists those apart from the duration scale.
+ * gap between items in a stagger, a time constant that smooths a value toward
+ * its target, or a wait before something shows. The design system page lists
+ * those apart from the duration scale.
  */
-export type Duration = { value: number; description: string; timing?: 'stagger' | 'smoothing' };
+export type Duration = { value: number; description: string; timing?: 'stagger' | 'smoothing' | 'delay' };
 /** A cubic Bézier curve: the four numbers of cubic-bezier(). Motion accepts the array as `ease`. */
 export type Easing = { value: readonly [number, number, number, number]; description: string };
 /**
@@ -39,7 +40,7 @@ export const motionTokens = {
     slow: { value: 320, description: 'Content entering the page, such as expanded experience details.' },
     settle: { value: 500, description: 'Something new rolling into place after a setting changes: a display control\'s new icon, the headline\'s new words.' },
     load: { value: 1000, description: 'A chart\'s data loading into place, such as a bar growing, eased with coast as charting libraries do. The MBC videos\' charts load over the same second.' },
-    shimmer: { value: 3000, description: 'A demo still loading after a second and a half in view: one quiet band of light drifting across its empty frame, then a pause, repeated until the demo arrives.' },
+    breathe: { value: 1800, description: 'A card still loading: its surface breathes gently up and down, once per breath, until the still, scene or image arrives.' },
     sweep: { value: 1400, description: 'A light passing once across the home headline when music starts.' },
     roomLightIn: { value: 750, description: 'After hours: the soft light under the pointer coming up as the pointer enters the room.' },
     roomLightOut: { value: 2400, description: 'After hours: the soft light under the pointer fading after the pointer leaves the room.' },
@@ -47,6 +48,10 @@ export const motionTokens = {
     sunDown: { value: 500, description: 'The music\'s sun going down when music pauses. The Music button\'s hover waits this long after a pause, so the pointer still on it doesn\'t cover the sun.' },
     letterLeave: { value: 14, timing: 'stagger', description: 'The gap between letters leaving one after another as the headline\'s words roll out.' },
     letterArrive: { value: 26, timing: 'stagger', description: 'The gap between letters rising in one after another as the headline\'s new words roll in, so they read as one wave.' },
+    loadingDelay: { value: 350, timing: 'delay', description: 'How long anything loading waits before it shows: a demo, before its loading pill appears; a card with nothing drawn yet, before it breathes; a page change, before the bar at the top of the window appears; or the first song after a press on Music, before an arc goes round its button. Fast connections finish well within it, so loading never flashes on Wi-Fi.' },
+    pageLoading: { value: 10000, description: 'The bar at the top of the window travelling while a page is slow to arrive. Eased with enter, it covers most of its way in the first two seconds, then slows to a stop short of the end, so it never finishes or loops before the page does.' },
+    songLoading: { value: 1600, description: 'One lap of the arc that goes round the Music button while the first song is on its way.' },
+    demoLoading: { value: 1600, description: 'One lap of the arc that goes round a demo\'s loading pill while the scene is on its way.' },
     giggle: { value: 640, description: 'Lab: a tickled letter giggling (Literal headline, Cupcake).' },
     scramble: { value: 1300, description: 'Lab: "Product" shuffling into an anagram and solving itself (Literal headline). Its steps are keyframe offsets within it.' },
   },
@@ -55,6 +60,7 @@ export const motionTokens = {
     enter: { value: [0.16, 1, 0.3, 1], description: 'Elements arriving. Fast start, long settle.' },
     exit: { value: [0.4, 0, 1, 1], description: 'Elements leaving. Gentle start, quick finish.' },
     coast: { value: [0.33, 1, 0.68, 1], description: 'A long travel that leaves at speed and coasts to a stop, such as the light sweeping across the headline.' },
+    linear: { value: [0, 0, 1, 1], description: 'An even speed, for something going round and round, such as the arc on the Music button while a song loads, or in a demo\'s loading pill.' },
     decelerate: { value: [0, 0, 0.58, 1], description: 'Quick, then slowing: a letter rising into a hop, or a giggle dying away. Exit is its mirror for the fall.' },
   },
   spring: {

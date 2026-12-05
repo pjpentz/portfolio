@@ -528,7 +528,7 @@
   --motion-duration-slow: 320ms;
   --motion-duration-settle: 500ms;
   --motion-duration-load: 1000ms;
-  --motion-duration-shimmer: 3000ms;
+  --motion-duration-breathe: 1800ms;
   --motion-duration-sweep: 1400ms;
   --motion-duration-roomLightIn: 750ms;
   --motion-duration-roomLightOut: 2400ms;
@@ -536,11 +536,16 @@
   --motion-duration-sunDown: 500ms;
   --motion-duration-letterLeave: 14ms;
   --motion-duration-letterArrive: 26ms;
+  --motion-duration-loadingDelay: 350ms;
+  --motion-duration-pageLoading: 10000ms;
+  --motion-duration-songLoading: 1600ms;
+  --motion-duration-demoLoading: 1600ms;
   --motion-duration-giggle: 640ms;
   --motion-duration-scramble: 1300ms;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
   --motion-easing-coast: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-easing-linear: cubic-bezier(0, 0, 1, 1);
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.58, 1);
 }

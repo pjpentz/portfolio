@@ -1,0 +1,53 @@
+/* An arc going round a control's outline while what it starts is on its way:
+   the Music button's first song, a demo's loading pill. Put the class on an
+   empty element inside the control's frame, which it fills, taking the
+   frame's radius.
+
+   The ring is the frame's outline, cut out of the arc's layer with a mask (any
+   opaque colour does for a mask), and the arc is a turning cone of colour
+   behind it. With reduced motion the whole outline takes the colour and holds
+   it.
+
+   --outline-arc-color: the arc's colour. Default: the page's text colour.
+   --outline-arc-lap: one lap. Default: the songLoading token.
+   --outline-arc-laps: how many laps before it stops. Default: no end.
+   --outline-arc-play: paused holds the arc where it is. Default: running. */
+.outline-arc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--stroke-default);
+  border-radius: inherit;
+  pointer-events: none;
+  mask: linear-gradient(var(--color-text-primary) 0 0) content-box exclude, linear-gradient(var(--color-text-primary) 0 0);
+}
+
+/* Square and wider than the control, so it covers every corner as it turns. */
+.outline-arc::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  aspect-ratio: 1;
+  margin: -150% 0 0 -150%;
+  background: conic-gradient(transparent 0turn 0.6turn, var(--outline-arc-color, var(--color-text-primary)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outline-arc::before {
+    animation-name: outline-arc-lap;
+    animation-duration: var(--outline-arc-lap, var(--motion-duration-songLoading));
+    animation-timing-function: var(--motion-easing-linear);
+    animation-iteration-count: var(--outline-arc-laps, infinite);
+    animation-play-state: var(--outline-arc-play, running);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-arc::before { background: var(--outline-arc-color, var(--color-text-primary)); }
+}
+
+@keyframes outline-arc-lap {
+  to { transform: rotate(1turn); }
+}

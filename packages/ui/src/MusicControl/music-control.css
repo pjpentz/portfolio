@@ -3,6 +3,9 @@
 
 .music-control {
   --music-frame-border: var(--color-border-subtle);
+  /* The sun's colour: the music's accent, or the project's in view once the sun
+     has drawn (MusicSun sets it on the element). */
+  --music-tint: var(--music-accent);
   /* The frost is the page's colour over the sun, thicker at the top, where the pause sits. */
   --music-frost-top: 38%;
   --music-frost-bottom: 0%;
@@ -87,6 +90,25 @@
   z-index: 2;
   border: var(--stroke-default) solid var(--music-frame-border);
   transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Pressed, and the first song still on its way after the loadingDelay token
+   (data-loading): an arc in the sun's colour goes round the outline
+   (outline-arc.css) until the first sound, a pause or a track that won't load
+   ends it. It says why the sun holds low. It comes in and goes out with a
+   fade, and the arc stops where it is as it fades, so it never jumps. */
+.music-arc {
+  --outline-arc-color: var(--music-tint);
+  --outline-arc-play: paused;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+}
+
+.music-control[data-loading] .music-arc {
+  --outline-arc-play: running;
+  opacity: 1;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-enter);
 }
 
 /* The button, plain on the frame, its hover fill inside a clear 1 px border so the

@@ -80,7 +80,7 @@ export const variablesIn = (section: SectionId) => collections.flatMap(c => c.va
  * Motion tokens, written in code rather than Figma (packages/tokens/src/motion.ts).
  * The page shows the ones the site uses: "Lab" tokens tune a dev-only lab, and the
  * headline's string tuning belongs to that one simulation. Durations marked with a
- * `timing`, staggers and time constants, are listed apart from the scale. CSS names
+ * `timing`, staggers, time constants and waits, are listed apart from the scale. CSS names
  * follow tools/tokens.ts: --motion-<group>-<name>. Springs exist only for Motion in code.
  */
 export type MotionToken = {

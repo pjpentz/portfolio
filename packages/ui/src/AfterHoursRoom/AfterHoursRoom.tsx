@@ -1,9 +1,12 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent } from 'react';
+import { lazy, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent } from 'react';
 import { Action } from '../behaviors/Action.tsx';
+import { OptionalEffect } from '../behaviors/OptionalEffect.tsx';
 import { setRoomInView } from '../behaviors/useChrome.ts';
 import { ArchiveBox, Camera, SlotMachineArt } from './RoomObjects.tsx';
-import { RoomLight } from './RoomLight.tsx';
 import './after-hours-room.css';
+
+// The light follows a mouse or pen, on Motion. Its code loads once the room comes within a screen.
+const RoomLight = lazy(() => import('./RoomLight.tsx').then(module => ({ default: module.RoomLight })));
 
 export type AfterHoursRoomId = 'archive' | 'side-projects' | 'photos';
 
@@ -27,6 +30,22 @@ export function AfterHoursRoom({ rooms, current }: AfterHoursRoomProps) {
   const headingId = useId();
   const edge = useRef<HTMLSpanElement>(null);
   const room = useRef<HTMLElement>(null);
+  // The light, only where a mouse or pen can move it. Where the room sticks under the
+  // page it's inside the window from the start, so watch the edge above it instead.
+  const [lightReady, setLightReady] = useState(false);
+  useEffect(() => {
+    const el = edge.current;
+    if (!el || lightReady) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(any-pointer: fine)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setLightReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '100% 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [lightReady]);
   // Each object plays the next of its hover scenes after every hover.
   const [turns, setTurns] = useState<Record<AfterHoursRoomId, number>>({ archive: 0, 'side-projects': 0, photos: 0 });
 
@@ -75,7 +94,7 @@ export function AfterHoursRoom({ rooms, current }: AfterHoursRoomProps) {
     <>
       <span ref={edge} className="after-hours-edge" aria-hidden="true" />
       <section ref={room} className="after-hours" data-theme="dark" aria-labelledby={headingId} onFocus={uncover}>
-        <RoomLight room={room} />
+        {lightReady && <OptionalEffect><RoomLight room={room} /></OptionalEffect>}
         <div className="after-hours-inner">
           <h2 id={headingId} className="after-hours-title type-mono-sm">After hours</h2>
           <ul className="after-hours-rooms" role="list" style={{ '--rooms': rooms.length } as CSSProperties}>

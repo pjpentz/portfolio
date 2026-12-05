@@ -142,6 +142,121 @@ test('once loaded, it stops listening', async () => {
   assert.equal(counter.calls, 1);
 });
 
+/** Three demos in page order, each with a load the test finishes by hand. */
+function threeDemos() {
+  const order: string[] = [];
+  const finish = new Map<string, (scene: unknown) => void>();
+  const fail = new Map<string, (error: Error) => void>();
+  const loads = Object.fromEntries(['a', 'b', 'c'].map(id => [id, (() => {
+    order.push(id);
+    return new Promise((resolve, reject) => {
+      finish.set(id, resolve);
+      fail.set(id, reject);
+    });
+  }) as unknown as Load])) as Record<'a' | 'b' | 'c', Load>;
+  function Page() {
+    const a = useRef<HTMLDivElement>(null);
+    const b = useRef<HTMLDivElement>(null);
+    const c = useRef<HTMLDivElement>(null);
+    useSceneNearView(a, loads.a as never);
+    useSceneNearView(b, loads.b as never);
+    useSceneNearView(c, loads.c as never);
+    return h('div', null, h('div', { ref: a, 'data-id': 'a' }), h('div', { ref: b, 'data-id': 'b' }), h('div', { ref: c, 'data-id': 'c' }));
+  }
+  const share = (id: string, value: number) => act(async () => setShare(container.querySelector(`[data-id="${id}"]`) as Element, value));
+  return { order, finish, fail, Page, share };
+}
+
+test('demos near the screen wait while the one on screen fetches its code, then load together', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await page.share('c', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a'], 'the near demos wait');
+  await act(async () => page.finish.get('a')?.({ id: 'a' }));
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b', 'c'], 'both start as soon as the code on screen arrives');
+});
+
+test('a waiting demo scrolled onto the screen starts at once', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a']);
+  await page.share('a', 0);
+  await page.share('b', 1);
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b'], 'on screen, it no longer waits for the demo scrolled past');
+});
+
+test('a demo scrolled away mid-fetch stops holding the others', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a']);
+  await page.share('a', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b'], 'a is only near now, so b goes too');
+});
+
+test('a demo that started near and scrolls on screen mid-fetch holds the others', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a'], 'nothing on screen is fetching, so the near demo starts');
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a'], 'on screen now, a holds b back');
+  await act(async () => page.finish.get('a')?.({ id: 'a' }));
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b']);
+});
+
+test('a demo that leaves and comes back mid-fetch holds the others again', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await page.share('a', 0.1);
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a'], 'back on screen, a holds b back');
+  await act(async () => page.finish.get('a')?.({ id: 'a' }));
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b']);
+});
+
+test('a failed fetch on screen lets the waiting demos go', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await page.share('b', 0.1);
+  await settle();
+  assert.deepEqual(page.order, ['a']);
+  await act(async () => page.fail.get('a')?.(new Error('offline')));
+  await settle();
+  assert.deepEqual(page.order, ['a', 'b']);
+});
+
+test('a demo far from the screen loads nothing', async () => {
+  const page = threeDemos();
+  await act(async () => root.render(h(page.Page)));
+  await page.share('a', 1);
+  await act(async () => page.finish.get('a')?.({ id: 'a' }));
+  await settle();
+  await act(async () => mock.timers.tick(5000));
+  await settle();
+  assert.deepEqual(page.order, ['a'], 'b and c never came near');
+});
+
 const { restoreFailedStylesheets, setSceneStylesheets } = await import('../src/demo/DemoPlayback.tsx');
 const HREF = '/assets/scene-AbCd1234.css';
 

@@ -1,0 +1,45 @@
+/* The one loading state for cards: demos, Archive images and Photos. Put
+   the class on a positioned element while it loads. Its ::before fills it and
+   breathes gently up and down, and with reduced motion settles on a quiet
+   tint instead. It waits --motion-duration-loadingDelay first, so a fast load
+   never flashes. Set --loading-pulse-delay to 0s where something else
+   already waits, as the demos' loader does. */
+.loading-pulse {
+  --loading-pulse-color: color-mix(in oklab, var(--color-surface-pressed), var(--color-border-strong));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .loading-pulse { --loading-pulse-color: var(--color-surface-pressed); }
+}
+[data-theme='dark'] .loading-pulse { --loading-pulse-color: var(--color-surface-pressed); }
+
+.loading-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--loading-pulse-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-pulse::before {
+    animation: loading-pulse-breathe var(--motion-duration-breathe) var(--motion-easing-standard) var(--loading-pulse-delay, var(--motion-duration-loadingDelay)) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-pulse::before {
+    animation: loading-pulse-tint var(--motion-duration-slow) var(--motion-easing-enter) var(--loading-pulse-delay, var(--motion-duration-loadingDelay)) both;
+  }
+}
+
+@keyframes loading-pulse-breathe {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes loading-pulse-tint {
+  from { opacity: 0; }
+  to { opacity: 0.45; }
+}

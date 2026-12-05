@@ -5,7 +5,9 @@ import './visually-hidden.css';
  * Buttons and links share a look but not a behavior. An action with an href is
  * a link (Enter activates it); without one it's a button (Enter or Space).
  * Internal links go through the host's router link, which the site provides
- * with <LinkProvider>; components never import a router themselves.
+ * with <LinkProvider>; components never import a router themselves. The host's
+ * link sets data-pending while the page it opens is loading, and each component
+ * holds its pressed look then, so a click on a slow connection shows it landed.
  */
 
 export type LinkComponent = ComponentType<{ to: string; className?: string; children?: ReactNode; ref?: Ref<HTMLAnchorElement> } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>>;

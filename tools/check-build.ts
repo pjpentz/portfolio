@@ -8,9 +8,13 @@
 //   live in docs/private, never in content/src, which ships in the JavaScript.
 // - Music: exactly the playlist's songs (content/src/playlist.ts). The other
 //   tracks are for the studio.
+// - Each page's stylesheets come before its scripts in the head
+//   (apps/site/head-order.ts), so a slow connection paints sooner.
+// - No page points at a file:// URL from the machine that built it.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stylesheetAfterScripts } from '../apps/site/head-order.ts';
 import { playlist } from '../content/src/playlist.ts';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -42,6 +46,8 @@ export function checkBuild(dir: string): string[] {
     for (const marker of PRIVATE_MARKERS) {
       if (text.includes(marker.text)) problems.push(`${relative(dir, file)} has "${marker.text}": ${marker.why}.`);
     }
+    if (extname(file) === '.html' && stylesheetAfterScripts(text)) problems.push(`${relative(dir, file)} names a stylesheet after a script in its head: a slow connection would paint later (apps/site/head-order.ts).`);
+    if (extname(file) === '.html' && text.includes('file://')) problems.push(`${relative(dir, file)} points at a file on the machine that built it, which no visitor can load (a coded still's image? apps/site/app/still-markup/render.tsx).`);
   }
   if (!all.some(path => path === join(dir, 'scene-files.json'))) problems.push('scene-files.json is missing: demos would run without fetching their files first (apps/site/scene-files.ts).');
   if (all.some(path => path.includes(`${join(dir, '.vite')}`))) problems.push("Vite's manifest (.vite) ships; scene-files.ts should delete it.");
@@ -59,5 +65,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`The site build has ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n${problems.map(p => `  ${p}`).join('\n')}`);
     process.exit(1);
   }
-  console.log('Build check: no private notes, and only the playlist\'s music.');
+  console.log('Build check: no private notes, only the playlist\'s music, stylesheets ahead of scripts, and no build-machine files.');
 }

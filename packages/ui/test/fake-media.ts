@@ -3,7 +3,7 @@ import type { FakeClock } from './fake-clock.ts';
 /**
  * Just enough of an audio element for music.ts's recorded tracks, on a fake clock. A
  * track's length comes from `lengths` by its URL. It's ready `delay` seconds after
- * it's asked to load (with preload "auto") or to play, and then plays in step with
+ * it's given a source or asked to load (with preload other than "none") or to play, and then plays in step with
  * the clock. It makes no sound; tests read the decks instead. A source `fails` for
  * fires "error" when it would have started, as one that can't be fetched does.
  */
@@ -54,6 +54,11 @@ export class FakeMedia extends EventTarget {
   set src(value: string) {
     this.url = value;
     this.reset();
+    if (this.url && this.preload !== 'none') this.readyAt = FakeMedia.clock.now + FakeMedia.delay(this.url);
+  }
+
+  getAttribute(name: string) {
+    return name === 'src' && this.url ? this.url : null;
   }
 
   removeAttribute(name: string) {
@@ -66,7 +71,8 @@ export class FakeMedia extends EventTarget {
   }
 
   play() {
-    if (!this.url) return Promise.reject(new Error('NotSupportedError'));
+    // An element whose load failed stays failed until it's given a source again.
+    if (!this.url || this.error) return Promise.reject(new Error('NotSupportedError'));
     const clock = FakeMedia.clock, generation = this.generation;
     this.paused = false;
     if (this.readyAt === Infinity) this.readyAt = clock.now + FakeMedia.delay(this.url);

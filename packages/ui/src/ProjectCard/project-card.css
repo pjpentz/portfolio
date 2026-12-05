@@ -10,7 +10,8 @@
 }
 
 /* A press dips the card a touch, so a tap is felt before the page grows it into
-   the hero. With reduced motion it dims instead. */
+   the hero, and it holds there while the page loads (data-pending), so the
+   clicked card stays marked. With reduced motion it dims instead. */
 .project-card-media {
   border: var(--stroke-default) solid var(--color-border-invisible);
   transition:
@@ -18,7 +19,7 @@
     opacity var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.project-card:active .project-card-media { transform: scale(0.99); }
+.project-card:is(:active, [data-pending]) .project-card-media { transform: scale(0.99); }
 
 /* Under the card: the name in the text's own colour, and the info a step quieter
    and a little apart from it, evened into two lines if it ever runs long. */
@@ -89,7 +90,7 @@
 @media (prefers-reduced-motion: reduce) {
   .project-card .project-card-name .icon { transform: none; }
 
-  .project-card:active .project-card-media {
+  .project-card:is(:active, [data-pending]) .project-card-media {
     opacity: 0.88;
     transform: none;
   }

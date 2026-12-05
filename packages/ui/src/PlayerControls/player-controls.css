@@ -1,18 +1,23 @@
-/* Hidden at rest; the states below show it. Hidden, it lets a tap through to
-   the demo, which is what shows it on a phone. */
-.player-controls {
+/* The pill sits in a corner of the demo: bottom right unless the scene picks
+   another its content stays clear of. */
+.player-controls,
+.player-controls-loading {
   position: absolute;
   right: var(--space-16);
   bottom: var(--space-16);
   z-index: 3;
+}
+
+:is(.player-controls, .player-controls-loading)[data-corner^='top'] { top: var(--space-16); bottom: auto; }
+:is(.player-controls, .player-controls-loading)[data-corner$='left'] { right: auto; left: var(--space-16); }
+
+/* Hidden at rest; the states below show it. Hidden, it lets a tap through to
+   the demo, which is what shows it on a phone. */
+.player-controls {
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
 }
-
-/* A scene can move the pill to a corner its content stays clear of. */
-.player-controls[data-corner^='top'] { top: var(--space-16); bottom: auto; }
-.player-controls[data-corner$='left'] { right: auto; left: var(--space-16); }
 
 @media (hover: hover) {
   [data-player-host]:hover .player-controls { opacity: 1; pointer-events: auto; }
@@ -26,28 +31,24 @@
   pointer-events: auto;
 }
 
-/* The pill is the button: the play or pause icon, then the time left. Its
-   surface is drawn on ::before, under the backdrop blur. */
-.player-controls-toggle {
+/* The pill: an icon, then the time; the loading pill holds only the time.
+   Its surface is drawn on ::before, under the backdrop blur. The button and
+   the loading pill share it. */
+.player-controls-pill {
   isolation: isolate;
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-4);
   height: 32px;
-  margin: 0;
   padding: 0 var(--space-16) 0 var(--space-4);
-  border: 0;
   border-radius: var(--radius-full);
-  background: transparent;
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.player-controls-toggle::before {
+.player-controls-pill::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -62,6 +63,15 @@
   -webkit-backdrop-filter: blur(4px);
 }
 
+/* The pill is the button that plays and pauses. */
+.player-controls-toggle {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .player-controls-toggle:focus-visible {
   outline: 2px solid transparent;
   box-shadow: var(--focus-ring);
@@ -74,3 +84,16 @@
   width: 24px;
   height: 24px;
 }
+
+/* Loading (PlayerControlsLoading): shown at rest after the loadingDelay
+   (loading-reveal.css), never a click target. Only the demo's length, so its
+   padding is even, and an arc goes round the outline (outline-arc.css); before
+   the page's code runs it stops after about a minute. */
+.player-controls-loading { pointer-events: none; }
+
+.player-controls-loading .player-controls-pill {
+  --outline-arc-lap: var(--motion-duration-demoLoading);
+  padding: 0 var(--space-12);
+}
+
+.player-controls-loading[data-pending] .player-controls-pill { --outline-arc-laps: 40; }

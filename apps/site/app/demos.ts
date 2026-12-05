@@ -1,14 +1,15 @@
 import type { DemoId } from '@portfolio/content';
 import type { SceneDefinition } from '@portfolio/demo-engine/react';
-import type { HeroLift } from '@portfolio/ui';
+import type { HeroLift, SceneLoad } from '@portfolio/ui';
 import { prefetchScene } from './scene-files.ts';
 
 /**
  * Each demo id in content/ mapped to its scene package. Dynamic imports keep a
  * scene's code in its own chunk, loaded when the demo nears the viewport, once
- * its files are in the cache (prefetchScene).
+ * its files are in the cache (prefetchScene). The prerender loads them all to
+ * draw the stills (still-markup/render.tsx).
  */
-const loaders: Record<DemoId, () => Promise<SceneDefinition>> = {
+export const sceneLoaders: Record<DemoId, () => Promise<SceneDefinition>> = {
   'saywave-hero': () => import('@portfolio/scene-saywave-hero').then(module => module.saywaveHero),
   'mbc-hero': () => import('@portfolio/scene-mbc-hero').then(module => module.mbcHero),
   'gummygrab-hero': () => import('@portfolio/scene-gummygrab-hero').then(module => module.gummygrabHero),
@@ -37,8 +38,8 @@ const loaders: Record<DemoId, () => Promise<SceneDefinition>> = {
 };
 
 export const demos = Object.fromEntries(
-  Object.entries(loaders).map(([id, load]) => [id, () => prefetchScene(id).then(load)]),
-) as Record<DemoId, () => Promise<SceneDefinition>>;
+  Object.entries(sceneLoaders).map(([id, load]): [string, SceneLoad] => [id, priority => prefetchScene(id, priority).then(load)]),
+) as Record<DemoId, SceneLoad>;
 
 /**
  * How far a hero lifts on its home card's hover. Only the Saywave pill, small on

@@ -34,7 +34,8 @@
 // about −17 LUFS, a little under a video at the same system volume, so it's
 // comfortable at whatever level the visitor already listens. It rises from 24 dB
 // down over FADE_IN, evenly in decibels, so it's heard at once and never starts
-// loud. A pluck lands about 4 LU over the music. Plucks reach the speakers on
+// loud. A recorded track rises from its first sound, not the click, so one that
+// took a while to load still comes in gently. A pluck lands about 4 LU over the music. Plucks reach the speakers on
 // their own path, past the music's compressor, and the music doesn't dip under
 // them, so hovering the headline never makes the music quieter. A limiter after
 // both catches the rare peak.
@@ -75,8 +76,12 @@ export const TRACKS: Record<Genre, Track> = {
   house: { bpm: 120, voice: 'synth', chords: [[47, 50, 54, 57], [43, 47, 50, 54], [50, 54, 57, 61], [45, 49, 52, 57]] },
 };
 const LEVEL = 0.5;
-/** Seconds: the music rises from FADE_FLOOR to full over this when it starts. */
-const FADE_IN = 2;
+/**
+ * Seconds: the music rises from FADE_FLOOR to full over this when it starts. One,
+ * down from two (December 3, 2026): it reaches full sooner, and with the rise now
+ * at a track's first sound, a slow start no longer ends the rise in silence.
+ */
+const FADE_IN = 1;
 /** Seconds: the same rise when it takes over from music still sounding, as on a genre change. */
 const CROSSFADE_IN = 0.6;
 /** Where a fade-in starts: 24 dB down, quiet but heard from the click. */
@@ -160,6 +165,8 @@ type Recorded = {
   stopped: boolean;
   /** Set at the session's first sound. */
   heard: boolean;
+  /** Seconds the session takes to rise from FADE_FLOOR, from its first sound. */
+  rise: number;
   failures: number;
 };
 
@@ -337,6 +344,16 @@ export class Synth implements MusicAudio<Genre, Session> {
 
   now() { return this.ctx.currentTime; }
 
+  /** An audio element warmed before the first click (Music.warm), for resume() to make the first deck. */
+  private adopted: HTMLAudioElement | null = null;
+  /** The deck made from it, until the first track plays. */
+  private warmDeck: Deck | null = null;
+
+  /** Takes an audio element already fetching the first track's start; resume() makes it the first deck. */
+  adopt(el: HTMLAudioElement) {
+    this.adopted = el;
+  }
+
   /** Wakes the audio thread. With recorded tracks to play, it also readies the decks while there's a click to ready them with. */
   resume() {
     // A refusal (a closed context, a media key with no click behind it) leaves Music
@@ -344,8 +361,13 @@ export class Synth implements MusicAudio<Genre, Session> {
     this.ctx.resume().catch(() => {});
     if (Object.keys(this.library).length === 0 || typeof Audio === 'undefined') return;
     while (this.decks.length < DECKS) {
-      const deck = this.deck();
-      deck.el.src = silence();
+      const warmed = this.adopted;
+      this.adopted = null;
+      const deck = this.deck(warmed ?? undefined);
+      // The warmed deck plays its own track, at no level, until play() lends it; it
+      // needs the click as much as the others do.
+      if (warmed) this.warmDeck = deck;
+      else deck.el.src = silence();
       deck.el.play().then(() => { if (!deck.session) deck.el.pause(); }, () => { /* a track took it over first */ });
     }
   }
@@ -365,7 +387,9 @@ export class Synth implements MusicAudio<Genre, Session> {
     this.sounding.add(s);
     s.bus.gain.setValueAtTime(s.recorded ? 1 : LEVEL, now);
     s.out.gain.setValueAtTime(FADE_FLOOR, now);
-    s.out.gain.exponentialRampToValueAtTime(1, now + seconds);
+    // Recorded tracks rise from their first sound (play()), synthesized music from now.
+    if (s.recorded) s.recorded.rise = seconds;
+    else s.out.gain.exponentialRampToValueAtTime(1, now + seconds);
     s.start = s.nextBar = now + 0.06;
     s.echo.delayTime.setValueAtTime(beatOf(genre) * 0.75, now);
     if (s.recorded) {
@@ -466,7 +490,7 @@ export class Synth implements MusicAudio<Genre, Session> {
     // from it as each ends; releasing the session takes it off the LFO.
     const wobble = this.gain(0);
     this.lfo.connect(wobble);
-    const recorded = tracks.length > 0 ? { tracks, index: 0, deck: null, next: null, leaving: new Set<Deck>(), stopped: false, heard: false, failures: 0 } : null;
+    const recorded = tracks.length > 0 ? { tracks, index: 0, deck: null, next: null, leaving: new Set<Deck>(), stopped: false, heard: false, rise: FADE_IN, failures: 0 } : null;
     return { genre, out, plucks, bus, drums, pump, verb, echo, wobble, bed: null, hiss: null, nodes, voices: new Set(), start: 0, nextBar: 0, bar: 0, recorded };
   }
 
@@ -494,7 +518,13 @@ export class Synth implements MusicAudio<Genre, Session> {
     const level = 10 ** ((TARGET_LUFS - (track.lufs ?? ASSUMED_LUFS)) / 20) / CEILING;
     const token = this.lend(deck, s), gain = deck.gain.gain;
     if (over === 0) gain.setValueAtTime(level, this.ctx.currentTime);
-    if (!ready) deck.el.src = source(track, time > 0 ? time : track.start ?? 0);
+    // A deck warmed before the first click already holds this track's start: setting
+    // its source again would throw away what it has fetched. Not if that fetch failed:
+    // its error came before the deck listened, so a fresh load is the only way on.
+    const src = source(track, time > 0 ? time : track.start ?? 0);
+    const warm = deck === this.warmDeck && !deck.el.error && deck.el.getAttribute('src') === src;
+    this.warmDeck = null;
+    if (!ready && !warm) deck.el.src = src;
     recorded.deck = deck;
     recorded.index = i;
     this.onTrack({ genre: s.genre, track, index: i, loading: !recorded.heard });
@@ -504,9 +534,14 @@ export class Synth implements MusicAudio<Genre, Session> {
       // Only the session's current track: a channel fading out, or a track already
       // skipped past, starting late must not take over what's shown as playing.
       if (deck.token !== token || recorded.stopped || recorded.deck !== deck) return;
+      const now = this.ctx.currentTime;
+      if (!recorded.heard) {
+        s.out.gain.cancelScheduledValues(now);
+        s.out.gain.setValueAtTime(FADE_FLOOR, now);
+        s.out.gain.exponentialRampToValueAtTime(1, now + recorded.rise);
+      }
       recorded.heard = true;
       recorded.failures = 0;
-      const now = this.ctx.currentTime;
       if (over > 0) {
         gain.cancelScheduledValues(now);
         gain.setValueAtTime(0, now);
@@ -621,11 +656,12 @@ export class Synth implements MusicAudio<Genre, Session> {
 
   /**
    * An audio element wired into the graph for good: its source can only be made once.
-   * It preloads nothing: a track starts loading when it's played, and streams.
+   * It preloads nothing: a track starts loading when it's played, and streams. One
+   * warmed before the first click (`warmed`) keeps what it has fetched.
    */
-  private deck(): Deck {
-    const el = new Audio();
-    el.preload = 'none';
+  private deck(warmed?: HTMLAudioElement): Deck {
+    const el = warmed ?? new Audio();
+    if (!warmed) el.preload = 'none';
     const gain = this.gain(0);
     this.ctx.createMediaElementSource(el).connect(gain);
     const deck: Deck = { el, gain, session: null, token: 0, until: 0, starting: null };
@@ -1080,6 +1116,27 @@ export class Music extends MusicLifecycle<Genre, Session, Synth> {
   private library: Library = {};
   private heard: NowPlaying | null = null;
   private readonly trackListeners = new Set<() => void>();
+  /** An audio element fetching the first track's start, made by warm() before the first click. */
+  private warmed: HTMLAudioElement | null = null;
+
+  /**
+   * Starts fetching the start of the track Music plays first, on a hover, focus or
+   * press of its button, so the first click waits less for sound. The element that
+   * fetches is the one that plays: the sound takes it over when the click makes it
+   * (Synth.adopt), since a browser's media pipeline may not reuse a separate fetch.
+   * Only before the first play, and not with Save-Data on.
+   */
+  warm() {
+    if (this.audio || this.warmed || typeof Audio === 'undefined') return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+    const track = this.library[this.chosen]?.[0];
+    if (!track) return;
+    const el = new Audio();
+    el.preload = 'metadata';
+    el.src = source(track, track.start ?? 0);
+    this.warmed = el;
+  }
 
   /** A pluck from the headline (Synth.pluck). Silent unless Music is on. */
   pluck(line: number, strength: number, x: number) {
@@ -1139,6 +1196,8 @@ export class Music extends MusicLifecycle<Genre, Session, Synth> {
 
   protected made(audio: Synth) {
     audio.library = this.library;
+    if (this.warmed) audio.adopt(this.warmed);
+    this.warmed = null;
     audio.onGiveUp = () => this.stop();
     audio.onTrack = playing => {
       this.heard = playing;
