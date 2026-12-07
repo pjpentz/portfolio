@@ -1,6 +1,6 @@
 import { slopTools, type SlopTool } from '@portfolio/content';
 import { PageIntro, PlaybackCoordinator, VideoPlayback } from '@portfolio/ui';
-import { slopUrl } from '../after-hours/media.ts';
+import { slopUrl } from '../after-hours/slop-media.ts';
 import '../after-hours/rooms.css';
 import '../after-hours/slop.css';
 import { pageMeta } from '../share.ts';

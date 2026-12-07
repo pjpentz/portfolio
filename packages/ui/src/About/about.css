@@ -130,7 +130,8 @@
   .about-bio p:last-child { margin-bottom: var(--space-12); }
   /* A smaller box in layout, never on screen, so the bio sets each row's height
      and its 32px line pitch holds, wherever the label's baseline rounds. */
-  .about-links > * { grid-column: 3; justify-self: start; margin-block: calc(-1 * var(--space-4)); }
+  /* .about scopes it past the Link's own margin, whichever stylesheet loads last. */
+  .about .about-links > * { grid-column: 3; justify-self: start; margin-block: calc(-1 * var(--space-4)); }
   .about-links > :first-child { grid-row: 1; }
   .about-links > :nth-child(2) { grid-row: 2; }
 }

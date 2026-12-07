@@ -41,6 +41,4 @@ export const experience = {
   ) satisfies Role[],
 };
 
-export const footer = {
-  credit: 'Vibe coded with care',
-};
+export { footer } from './profile.ts';

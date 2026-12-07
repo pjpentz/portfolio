@@ -1,4 +1,4 @@
-import { playlist } from '@portfolio/content';
+import { playlist } from '@portfolio/content/playlist';
 import type { Library } from '@portfolio/ui';
 
 // The playlist's music files, as built URLs. Nothing here loads them: an audio

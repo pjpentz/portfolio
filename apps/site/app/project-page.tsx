@@ -26,7 +26,7 @@ export function ProjectPage({ slug, hrefFor = path => path }: { slug: ProjectSlu
   return (
     // The Music button's sun takes the project's colour on its page (MusicControl's project-accent.ts reads it).
     <main id="content" tabIndex={-1} className="project" data-music-project="" style={{ '--music-project-color': project.musicColor } as CSSProperties}>
-      <PageStills stills={projectStills(project)}>
+      <PageStills stills={projectStills(project)} hasDemos>
         <ProjectHero
           intro={
             <ProjectIntro

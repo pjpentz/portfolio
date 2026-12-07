@@ -6,7 +6,8 @@ import { runFrames, setShare, setTabHidden } from './dom.ts';
 
 const { act, createElement: h } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { PlaybackCoordinator, useCoordinatedPlayback } = await import('../src/demo/PlaybackCoordinator.tsx');
+const { PlaybackCoordinator } = await import('../src/demo/PlaybackCoordinator.tsx');
+const { useCoordinatedPlayback } = await import('../src/demo/useCoordinatedPlayback.ts');
 const { PlayerControls } = await import('../src/PlayerControls/PlayerControls.tsx');
 
 const NAMES = ['A', 'B', 'C'];

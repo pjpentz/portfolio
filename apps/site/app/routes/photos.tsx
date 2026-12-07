@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { photos, type Photo } from '@portfolio/content';
 import { LOADING_PULSE, PageIntro } from '@portfolio/ui';
-import { photoUrl } from '../after-hours/media.ts';
+import { photoUrl } from '../after-hours/photo-media.ts';
 import { useImageLoaded } from '../after-hours/useImageLoaded.ts';
 import '../after-hours/rooms.css';
 import { pageMeta } from '../share.ts';

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { onScreen } from '../behaviors/onScreen.ts';
 import { cx } from '../cx.ts';
 import './project-hero.css';
 
@@ -22,8 +21,4 @@ export function ProjectHero({ intro, media, width = 'hero' }: ProjectHeroProps) 
   );
 }
 
-/** Whether the hero media is on screen, so going back home can shrink it into its card (receiveHero). */
-export function heroOnScreen() {
-  const frame = document.querySelector('.project-hero-media > .media-frame');
-  return frame !== null && onScreen(frame);
-}
+export { heroOnScreen } from '../behaviors/heroTransition.ts';

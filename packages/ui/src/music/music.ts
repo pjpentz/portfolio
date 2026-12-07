@@ -205,8 +205,8 @@ export class Synth implements MusicAudio<Genre, Session> {
   private readonly bins: Uint8Array<ArrayBuffer>;
   private readonly scope: AnalyserNode; // a finer, quicker reading for the music's visual (analysis.ts)
   private readonly lfo: OscillatorNode; // the tape wobble's
-  private readonly noise: AudioBuffer;
-  private readonly room: AudioBuffer; // the reverb's impulse, made once
+  private noiseBuf: AudioBuffer | null = null; // created on first synthesized percussion hit
+  private roomBuf: AudioBuffer | null = null; // the reverb's impulse, created on first synth session or pluck
   private readonly beds = new Map<string, AudioBuffer>(); // the noise bed and the vinyl hiss, made once
   private readonly plucks = new Map<string, AudioBuffer>();
   private readonly direct: GainNode; // recorded tracks, past the music's compressor
@@ -276,11 +276,17 @@ export class Synth implements MusicAudio<Genre, Session> {
     this.scope.maxDecibels = -10;
     this.master.connect(this.scope);
     this.direct.connect(this.scope);
-    this.room = this.impulse(3.4);
     this.lfo = ctx.createOscillator();
     this.lfo.frequency.value = 0.55;
     this.lfo.start();
-    this.noise = this.whiteNoise(2);
+  }
+
+  private getRoom() {
+    return (this.roomBuf ??= this.impulse(3.4));
+  }
+
+  private getNoise() {
+    return (this.noiseBuf ??= this.whiteNoise(2));
   }
 
   /** Low, middle and high energy, 0–1, for the lab's icons. The music's own visuals read the finer spectrum (analysis.ts). */
@@ -332,6 +338,7 @@ export class Synth implements MusicAudio<Genre, Session> {
     const midi = tones[i] ?? 62, vel = 0.35 + 0.65 * Math.min(1, strength);
     const pan = ctx.createStereoPanner();
     pan.pan.value = (x - 0.5) * 0.8;
+    if (!s.verb.buffer) s.verb.buffer = this.getRoom();
     pan.connect(s.plucks);
     pan.connect(s.verb);
     if (track.voice === 'keys') this.keys(s, now, midi, vel * 1.4, 0.9, pan);
@@ -474,12 +481,12 @@ export class Synth implements MusicAudio<Genre, Session> {
     const bus = keep(this.gain(0, out));
     const pump = keep(this.gain(1, bus));
     const grit = keep(ctx.createWaveShaper());
-    grit.curve = Float32Array.from({ length: 1024 }, (_, i) => Math.tanh(((i / 1023) * 2 - 1) * 1.6));
+    grit.curve = gritCurve();
     const drumTone = keep(this.filter('lowpass', 7000));
     const drums = keep(ctx.createGain());
     drums.connect(grit).connect(drumTone).connect(bus);
     const verb = keep(ctx.createConvolver());
-    verb.buffer = this.room;
+    if (tracks.length === 0) verb.buffer = this.getRoom();
     verb.connect(keep(this.gain(0.32, out)));
     // An echo a dotted eighth long, darkening as it repeats.
     const echo = keep(ctx.createDelay(2));
@@ -877,7 +884,7 @@ export class Synth implements MusicAudio<Genre, Session> {
 
   private noiseHit(s: Session, t: number, type: BiquadFilterType, freq: number, q: number, level: number, decay: number, send?: AudioNode) {
     const src = this.source(s), f = this.filter(type, freq), amp = this.gain(0);
-    src.buffer = this.noise;
+    src.buffer = this.getNoise();
     f.Q.value = q;
     amp.gain.setValueAtTime(0, t);
     amp.gain.linearRampToValueAtTime(level, t + 0.004);
@@ -1080,6 +1087,12 @@ export class Synth implements MusicAudio<Genre, Session> {
     }
     return buf;
   }
+}
+
+/** Soft saturation curve for synthesized drums, computed once on first use. */
+let gritData: Float32Array<ArrayBuffer> | null = null;
+function gritCurve() {
+  return (gritData ??= Float32Array.from({ length: 1024 }, (_, i) => Math.tanh(((i / 1023) * 2 - 1) * 1.6)));
 }
 
 /** A track's URL, starting `from` seconds in. */

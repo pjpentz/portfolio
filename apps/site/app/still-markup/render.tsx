@@ -104,6 +104,8 @@ function drawCoded({ demo, place, frozen }: PageStill): Drawn {
       const html = renderToStaticMarkup(<StillStage scene={scene} time={time} theme={name} />)
         // React lists the frame's images as preloads; the still's images wait until it's in view.
         .replace(/<link rel="preload"[^>]*>/g, '')
+        // Hidden image-preload containers are for future frames of a live scene, not a frozen still.
+        .replace(/<div hidden="">(?:<img\b[^>]*>)*<\/div>/g, '')
         .replace(/<img(?![^>]*\sloading=)/g, '<img loading="lazy"')
         .replace(/<canvas(?=[\s>])/g, () => {
           const key = `${demo}-${ms}-${index}`;
