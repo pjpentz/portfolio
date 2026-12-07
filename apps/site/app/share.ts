@@ -1,5 +1,5 @@
 import type { MetaDescriptor } from 'react-router';
-import { profile } from '@portfolio/content';
+import { profile } from '@portfolio/content/profile';
 
 /**
  * A page's title and description, with what link previews and search engines read:

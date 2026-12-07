@@ -27,7 +27,7 @@ const KEEP: { __html: string } = { __html: '' };
  * browser the block is whatever the page shipped: empty after a page change,
  * where the demos show their image stills, or nothing.
  */
-export function PageStills({ stills, children }: { stills: readonly PageStill[]; children: ReactNode }) {
+export function PageStills({ stills, hasDemos = false, children }: { stills: readonly PageStill[]; hasDemos?: boolean; children: ReactNode }) {
   // The prerender holds the page until the drawing code has loaded, once.
   const build = drawing && use(drawing);
   const linked = useLinkedStylesheets();
@@ -35,6 +35,7 @@ export function PageStills({ stills, children }: { stills: readonly PageStill[];
   const css = build ? { __html: build.pageStyles(stills, linked, pageKey(pathname)) } : KEEP;
   return (
     <Stills.Provider value={{ stills, build }}>
+      {import.meta.env.PROD && (hasDemos || stills.length > 0) && <link rel="preload" href="/scene-files.json" as="fetch" crossOrigin="anonymous" />}
       <style data-stills="" suppressHydrationWarning dangerouslySetInnerHTML={css} />
       {children}
     </Stills.Provider>

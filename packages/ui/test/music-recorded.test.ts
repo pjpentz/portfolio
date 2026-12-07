@@ -300,3 +300,28 @@ test('a track freed before it starts leaves nothing waiting on its deck', () => 
   clock.advance(RELEASE + 1);
   assert.equal(decks().reduce((sum, deck) => sum + deck.el.waiting, 0), 0);
 });
+
+test('recorded playback defers reverb impulse and noise buffers until a headline pluck needs reverb', () => {
+  const clock = new FakeClock();
+  const ctx = new FakeAudioContext(clock);
+  let buffers = 0;
+  const orig = ctx.createBuffer.bind(ctx);
+  ctx.createBuffer = (channels, length, sampleRate) => {
+    buffers += 1;
+    return orig(channels, length, sampleRate);
+  };
+  FakeMedia.clock = clock;
+  FakeMedia.delay = () => 0.1;
+  FakeMedia.fails = () => false;
+  FakeMedia.made = [];
+  FakeMedia.lengths = { '/lofi-a.m4a': 60 };
+  const music = new Music(() => new Synth(ctx as unknown as AudioContext), clock, 'lofi');
+  music.setLibrary({ lofi: [{ id: 'lofi-a', title: 'a', src: '/lofi-a.m4a', lufs: -17 }] });
+  music.click(true);
+  clock.advance(1);
+  assert.equal(buffers, 0, 'opening recorded music builds no synth noise or reverb impulse');
+  music.pluck(0, 0.8, 0.5);
+  assert.equal(buffers, 1, 'the first pluck builds the reverb impulse once');
+  music.pluck(1, 0.8, 0.5);
+  assert.equal(buffers, 1, 'later plucks reuse the cached impulse');
+});

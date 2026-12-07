@@ -123,3 +123,18 @@ test('without an image, a page reached inside the site shows no still', async ()
   await act(async () => root.render(h(DemoStill, { markup: {} })));
   assert.equal(container.innerHTML, '');
 });
+
+test('a prerendered priority image still emits responsive image preloads, and a lazy or coded still does not', () => {
+  const priorityHtml = renderToString(h(DemoStill, { image: still }));
+  assert.ok(priorityHtml.includes('rel="preload"'), 'priority still preloads its responsive sources');
+  assert.ok(priorityHtml.includes('as="image"'));
+  assert.ok(priorityHtml.includes('fetchPriority="high"') || priorityHtml.includes('fetchpriority="high"'));
+  assert.ok(priorityHtml.includes('/s-l-s.avif'));
+  assert.ok(priorityHtml.includes('/s-d-l.avif'));
+
+  const lazyHtml = renderToString(h(DemoStill, { image: { motion: still.motion, reduced: still.reduced } }));
+  assert.ok(!lazyHtml.includes('rel="preload"'), 'lazy still does not emit preload links');
+
+  const codedHtml = renderToString(h(DemoStill, { image: still, markup: { html: frameHtml } }));
+  assert.ok(!codedHtml.includes('rel="preload"'), 'coded still does not preload fallback image');
+});

@@ -79,7 +79,7 @@ export function DemoStill({ markup, image, onLoad, skip }: DemoStillProps) {
   const prerendered = useSyncExternalStore(noSubscribe, () => false, () => true);
   const [withPage] = useState(prerendered);
   if (markup && withPage) return <StillMarkup html={markup.html} onLoad={onLoad} />;
-  return image ? <StillImage {...image} onLoad={onLoad} skip={skip} /> : null;
+  return image ? <StillImage {...image} preload={Boolean(image.priority && withPage)} onLoad={onLoad} skip={skip} /> : null;
 }
 
 const noSubscribe = () => () => {};
@@ -105,7 +105,7 @@ function StillMarkup({ html, onLoad }: { html?: string; onLoad?: DemoStillProps[
   return <div ref={holder} className="still-markup" aria-hidden="true" inert suppressHydrationWarning dangerouslySetInnerHTML={html === undefined ? KEEP : { __html: html }} />;
 }
 
-function StillImage({ motion, reduced, priority = false, eager = false, onLoad, skip = false }: DemoStillImageSet & Pick<DemoStillProps, 'onLoad' | 'skip'>) {
+function StillImage({ motion, reduced, priority = false, eager = false, preload = false, onLoad, skip = false }: DemoStillImageSet & Pick<DemoStillProps, 'onLoad' | 'skip'> & { preload?: boolean }) {
   if (!samePlace(motion, reduced)) throw new Error('A still and its reduced-motion still must share one frame.');
   const immediate = priority || eager;
   const holder = useRef<HTMLDivElement>(null);
@@ -150,12 +150,16 @@ function StillImage({ motion, reduced, priority = false, eager = false, onLoad, 
       window.removeEventListener('online', again);
     };
   }, [broken]);
+  const sources = stillSources({ motion, reduced });
   return (
     <div ref={holder} className="demo-still" aria-hidden="true">
+      {preload && sources.map(({ media, src }) => (
+        <link key={media} rel="preload" as="image" href={src} media={media} fetchPriority="high" />
+      ))}
       {shown && (
         /* A new picture each attempt, so the browser asks for its file again. */
         <picture key={attempt}>
-          {stillSources({ motion, reduced }).map(({ media, src }) => (
+          {sources.map(({ media, src }) => (
             <source key={media} media={media} srcSet={src} />
           ))}
           <img

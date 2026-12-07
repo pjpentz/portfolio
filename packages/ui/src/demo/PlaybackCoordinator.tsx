@@ -1,5 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
-import { usePlayback } from '@portfolio/demo-engine/react';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { mayPlay, moveToFront, setWanting, type PlaybackQueue } from './playbackQueue.ts';
 
 type Coordinator = {
@@ -33,30 +32,3 @@ export function PlaybackCoordinator({ children, limit = 2 }: { children: ReactNo
 
 /** Outside a coordinator every demo may play. */
 export const usePlaybackCoordinator = () => useContext(PlaybackContext);
-
-/**
- * One demo's playback: the engine's rules (in view, visible tab, reduced
- * motion) plus the coordinator's limit. `toggle` is the demo's Play and Pause.
- */
-export function useCoordinatedPlayback({ duration, startTime, staticTime, hold = false }: { duration: number; startTime?: number; staticTime: number; hold?: boolean }) {
-  const id = useId();
-  const { want, prioritize, allowed } = usePlaybackCoordinator();
-  const playback = usePlayback({ duration, startTime, staticTime, hold: hold || !allowed(id) });
-  const wants = playback.visible && !playback.paused;
-  useEffect(() => {
-    want(id, wants);
-  }, [want, id, wants]);
-  // Leaving the queue is separate from wanting to play. A cleanup on `wants`
-  // would run as Play flips it to true and drop the place Play just took.
-  useEffect(() => () => want(id, false), [want, id]);
-  const { playing, pause, play } = playback;
-  const toggle = useCallback(() => {
-    if (playing) pause();
-    else {
-      // Takes a place inside the limit; the demo it displaces holds.
-      prioritize(id);
-      play();
-    }
-  }, [playing, pause, play, prioritize, id]);
-  return { ...playback, toggle };
-}

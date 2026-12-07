@@ -1,5 +1,5 @@
-export { profile, footerLinks, figmaShared } from './profile.ts';
-export { hero, about, experience, footer, type Role } from './home.ts';
+export { profile, footer, footerLinks, figmaShared } from './profile.ts';
+export { hero, about, experience, type Role } from './home.ts';
 export { projects, findProject, neighbors, type Project, type Media, type DemoId, type Neighbor } from './projects.ts';
 export { projectSlugs, type ProjectSlug } from './paths.ts';
 export { mbcOutcomes } from './mbc-outcomes.ts';

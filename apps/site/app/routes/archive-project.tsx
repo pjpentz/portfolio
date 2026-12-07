@@ -6,7 +6,7 @@ import { heroStill } from '../hero-stills.ts';
 import { PageStills, useStillMarkup } from '../still-markup/index.tsx';
 import { archiveStills } from '../still-pages.ts';
 import { archiveHref } from '../after-hours/archive-return.ts';
-import { archiveUrl } from '../after-hours/media.ts';
+import { archiveUrl } from '../after-hours/archive-media.ts';
 import { useImageLoaded, useImagesLoaded } from '../after-hours/useImageLoaded.ts';
 import type { ComponentProps } from 'react';
 import { useMatches, type MetaFunction } from 'react-router';

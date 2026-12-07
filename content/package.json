@@ -8,6 +8,8 @@
     ".": "./src/index.ts",
     "./paths": "./src/paths.ts",
     "./flags": "./src/flags.ts",
+    "./profile": "./src/profile.ts",
+    "./playlist": "./src/playlist.ts",
     "./archive": "./src/archive.ts",
     "./media/*": "./media/*"
   },

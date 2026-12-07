@@ -98,16 +98,17 @@
 }
 .ds-tool:hover { background: var(--ds-raised); color: var(--color-icon-primary); }
 .ds-tool[aria-expanded='true'], .ds-tool[aria-pressed='true'] { background: var(--ds-raised); color: var(--color-icon-primary); box-shadow: inset 0 0 0 var(--stroke-default) var(--color-border-subtle); } /* allow-literal: a hairline inside the box, drawn from the stroke and border tokens */
-.ds-aa { font-family: var(--font-display-family); }
+/* .system scopes these past the shared type and tooltip rules, whichever stylesheet loads last. */
+.system .ds-aa { font-family: var(--font-display-family); }
 /* The shared tooltip, over the menus below the toolbar. */
 .ds-tool .tooltip { z-index: 40; }
 /* In the sidebar the first button sits at the window's left edge, so its tooltip lines up with the button's left side. */
 @media (min-width: 768px) {
-  .ds-toolbar > .ds-tool:first-child .tooltip { left: 0; transform: translate(0, calc(-1 * var(--space-2))); }
-  .ds-toolbar > .ds-tool:first-child .tooltip[data-open] { transform: none; }
+  .system .ds-toolbar > .ds-tool:first-child .tooltip { left: 0; transform: translate(0, calc(-1 * var(--space-2))); }
+  .system .ds-toolbar > .ds-tool:first-child .tooltip[data-open] { transform: none; }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
-  .ds-toolbar > .ds-tool:first-child .tooltip { transform: none; }
+  .system .ds-toolbar > .ds-tool:first-child .tooltip { transform: none; }
 }
 
 .ds-menu-anchor { position: relative; }
@@ -467,10 +468,10 @@ dialog.ds-inspector::backdrop { background: color-mix(in srgb, var(--color-text-
   .ds-nav-brand { margin-right: auto; }
   .ds-nav .ds-nav-more { display: grid; }
   /* It sits at the screen's edge, so its tooltip lines up with the button's right side. */
-  .ds-nav-more .tooltip { left: auto; right: 0; transform: translate(0, calc(-1 * var(--space-2))); }
-  .ds-nav-more .tooltip[data-open] { transform: none; }
+  .system .ds-nav-more .tooltip { left: auto; right: 0; transform: translate(0, calc(-1 * var(--space-2))); }
+  .system .ds-nav-more .tooltip[data-open] { transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .ds-nav-more .tooltip { transform: none; }
+    .system .ds-nav-more .tooltip { transform: none; }
   }
   .ds-nav-sections { display: none; }
   /* Open, the sections drop down like the Typeface menu. */

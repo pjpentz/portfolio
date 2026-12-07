@@ -41,6 +41,10 @@ export const figmaShared = true;
  * - designSystem: the design system page.
  * The labels read as actions (Patrick, December 1, 2026).
  */
+export const footer = {
+  credit: 'Vibe coded with care',
+};
+
 export const footerLinks: { icon: 'github' | 'figma' | 'pencil-ruler'; label: string; href: string | null }[] = [
   { icon: 'github', label: 'View source on GitHub', href: 'https://github.com/pjpentz/portfolio' },
   { icon: 'figma', label: 'View Figma file', href: figmaShared ? 'https://www.figma.com/design/iipnETDrCJcyuCbHCO3yN9/My-design-portfolio' : null },

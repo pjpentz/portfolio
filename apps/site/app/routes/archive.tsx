@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import { ARCHIVE_TABS, archiveFor, archiveThumbs, type ArchiveFilter } from '@portfolio/content';
 import { Action, LOADING_PULSE, PageIntro } from '@portfolio/ui';
 import { rememberArchiveTab } from '../after-hours/archive-return.ts';
-import { archiveUrl } from '../after-hours/media.ts';
+import { archiveThumbUrl } from '../after-hours/archive-thumbs-media.ts';
 import { useImageLoaded } from '../after-hours/useImageLoaded.ts';
 import '../after-hours/rooms.css';
 import { pageMeta } from '../share.ts';
@@ -59,12 +59,12 @@ export default function Archive() {
         </div>
         <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`}>
           <ul role="list" className="archive-rows">
-            {rows.map(project => {
+            {rows.map((project, index) => {
               const thumb = archiveThumbs[project.id];
               return (
                 <li key={project.id}>
                   <Action href={`/archive/${project.id}`} className="archive-row">
-                    <ArchiveThumb thumb={thumb} />
+                    <ArchiveThumb thumb={thumb} eager={index < 6} priority={index < 6} />
                     <span className="archive-row-text">
                       <span className="archive-row-title type-body-lg">{project.title}</span>
                       <span className="archive-row-company type-label-md">{project.company}</span>
@@ -81,8 +81,8 @@ export default function Archive() {
   );
 }
 
-function ArchiveThumb({ thumb }: { thumb: (typeof archiveThumbs)[string] | undefined }) {
-  const src = thumb ? archiveUrl(thumb.file) : '';
+function ArchiveThumb({ thumb, eager, priority }: { thumb: (typeof archiveThumbs)[string] | undefined; eager: boolean; priority: boolean }) {
+  const src = thumb ? archiveThumbUrl(thumb.file) : '';
   const img = useImageLoaded(src);
   return (
     <span className={`archive-thumb${thumb && img.loading ? ` ${LOADING_PULSE}` : ''}`} data-fit={thumb?.fit}>
@@ -93,7 +93,9 @@ function ArchiveThumb({ thumb }: { thumb: (typeof archiveThumbs)[string] | undef
           alt=""
           width={thumb.width}
           height={thumb.height}
-          loading="lazy"
+          // Load the visible top rows immediately so above-the-fold thumbnails don't wait for layout.
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           onLoad={img.onLoad}
           onError={img.onError}

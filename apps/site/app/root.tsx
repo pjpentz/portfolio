@@ -2,7 +2,8 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNod
 import { isRouteErrorResponse, Link, Links, Meta, Outlet, PrefetchPageLinks, Scripts, ScrollRestoration, UNSAFE_FrameworkContext, useLocation, useMatches, useNavigation, useNavigationType, useResolvedPath, type Location } from 'react-router';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { flags, footer, footerLinks, profile } from '@portfolio/content';
+import { flags } from '@portfolio/content/flags';
+import { footer, footerLinks, profile } from '@portfolio/content/profile';
 import { AfterHoursRoom, DisplayRail, DisplaySettingsProvider, displaySettingsScript, heroOnScreen, LinkProvider, music, PageProgress, PlaybackCoordinator, receiveHero, releaseHero, setSceneStylesheets, SiteFooter, SiteHeader, SiteMenu, type LinkComponent } from '@portfolio/ui';
 import '@portfolio/tokens/fonts.css';
 import '@portfolio/tokens/tokens.css';
@@ -33,10 +34,6 @@ export const links: Route.LinksFunction = () => [
   // text draws in Inter from the first paint rather than swapping from a fallback.
   // Every typeface but Editorial uses it; it's the same file the stylesheet names.
   { rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
-  // The list of each demo's files (app/scene-files.ts), fetched with the page rather
-  // than when the first demo nears the screen, so no demo waits a round trip for it.
-  // A built site only: the dev server has none.
-  ...(import.meta.env.PROD ? [{ rel: 'preload', href: '/scene-files.json', as: 'fetch', crossOrigin: 'anonymous' } as const] : []),
 ];
 
 /**

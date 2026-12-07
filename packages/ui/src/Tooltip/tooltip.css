@@ -123,7 +123,9 @@
   .tooltip.is-inline { transform: none; }
 }
 
-/* With a small icon before the words: the icon at 12 px, centred on the words. */
+/* With an icon before the words, centred on them. The icon stays at the icon size
+   (16 px), as it has shipped; set here as well as on .icon so the size doesn't depend
+   on which stylesheet loads last. */
 .tooltip.has-icon {
   display: inline-flex;
   align-items: center;
@@ -131,7 +133,7 @@
 }
 
 .tooltip-icon {
-  width: var(--space-12);
-  height: var(--space-12);
+  width: var(--size-icon);
+  height: var(--size-icon);
   flex: none;
 }

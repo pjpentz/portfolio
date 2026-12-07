@@ -266,8 +266,9 @@
 .archive-gallery[data-look='screen'] { gap: var(--space-24); }
 .archive-gallery > .archive-figure-caption { grid-column: 1 / -1; margin: 0; }
 /* A credit is small print: smaller than a label and at the body's weight, so it
-   reads as a note rather than a heading (Patrick, December 1, 2026). */
-.archive-gallery-credit { font-weight: var(--font-body-style); }
+   reads as a note rather than a heading (Patrick, December 1, 2026).
+   Both classes, so it outranks the type style whichever stylesheet loads last. */
+.archive-figure-caption.archive-gallery-credit { font-weight: var(--font-body-style); }
 /* Two across, an odd set would leave one photo beside an empty cell: the first spans the row instead. */
 @media (max-width: 639px) {
   .archive-gallery[data-look='screen'] { gap: var(--space-16); }
