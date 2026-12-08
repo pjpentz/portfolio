@@ -1,0 +1,57 @@
+/* macOS Terminal in its default profiles: Basic in light (black on white),
+   Basic's dark look at night. SF Mono's place is taken by Geist Mono, which
+   the site already loads. */
+
+.demo-stage {
+  --kit-term-bg: #ffffff;
+  --kit-term-bar: #ececec;
+  --kit-term-ink: #1d1d1f;
+  --kit-term-muted: #6e6e73;
+}
+
+.demo-stage[data-theme='dark'] {
+  --kit-term-bg: #1e1e1e;
+  --kit-term-bar: #2b2b2b;
+  --kit-term-ink: #e6e6e6;
+  --kit-term-muted: #98989d;
+}
+
+.kit-term {
+  display: flex;
+  flex-direction: column;
+  background: var(--kit-term-bg);
+  color: var(--kit-term-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kit-term-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--kit-term-bar);
+  border-bottom: 1px solid var(--demo-window-edge);
+}
+.kit-term-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kit-term-muted);
+}
+
+.kit-term-body {
+  flex: 1;
+  padding: 8px 10px;
+  overflow: hidden;
+  font-family: 'Geist Mono', 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: pre;
+}
+.kit-term-prompt { color: var(--kit-term-muted); }

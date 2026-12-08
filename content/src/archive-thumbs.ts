@@ -5,6 +5,7 @@ import type { ArchiveThumbFit } from './archive.ts';
 /** Each project's thumbnail in the Archive list, by project id: its file in content/media/archive, size and fit. */
 export const archiveThumbs: Record<string, { file: string; width: number; height: number; fit: ArchiveThumbFit }> = {
   'offsite-trip-guide': { file: 'thumbs/offsite-trip-guide.webp', width: 120, height: 192, fit: 'phone' },
+  'maxdiff-survey': { file: 'thumbs/maxdiff-survey.webp', width: 224, height: 192, fit: 'top' },
   'year-in-review': { file: 'thumbs/year-in-review.avif', width: 224, height: 139, fit: 'contain' },
   'notifications': { file: 'thumbs/notifications.avif', width: 224, height: 192, fit: 'top' },
   'professional-website': { file: 'thumbs/professional-website.avif', width: 224, height: 140, fit: 'contain' },

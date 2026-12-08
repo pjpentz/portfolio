@@ -1,0 +1,88 @@
+/* The survey's colors, from its Tailwind v4 classes (max-diff-survey-tool,
+   src/components). The tool only ever had a light look; the dark set is new
+   design work that keeps its hierarchy: gray page, raised card, green for
+   Most, red for Least, blue for the next step. Both sit on the demo stage,
+   whose data-theme picks the set. */
+
+.demo-stage {
+  --md-font: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --md-page: oklch(98.5% 0.002 247.839);        /* gray-50 */
+  --md-surface: oklch(100% 0 0);                 /* white */
+  --md-line: oklch(92.8% 0.006 264.531);         /* gray-200 */
+  --md-line-strong: oklch(87.2% 0.01 258.338);   /* gray-300 */
+  --md-ink: oklch(21% 0.034 264.665);            /* gray-900 */
+  --md-ink-2: oklch(37.3% 0.034 259.733);        /* gray-700 */
+  --md-ink-3: oklch(44.6% 0.03 256.802);         /* gray-600 */
+  --md-ink-4: oklch(55.1% 0.027 264.364);        /* gray-500 */
+  --md-icon: oklch(70.7% 0.022 261.325);         /* gray-400 */
+  --md-chip: oklch(98.5% 0.002 247.839);         /* gray-50 */
+  --md-option: oklch(98.5% 0.002 247.839);       /* gray-50 */
+  --md-option-off: oklch(96.7% 0.003 264.542);   /* gray-100 */
+  --md-option-off-ink: oklch(70.7% 0.022 261.325);
+  --md-track: oklch(92.8% 0.006 264.531);        /* gray-200 */
+  --md-blue: oklch(54.6% 0.245 262.881);         /* blue-600 */
+  --md-blue-hover: oklch(48.8% 0.243 264.376);   /* blue-700 */
+  --md-on-blue: oklch(100% 0 0);
+  --md-off: oklch(92.8% 0.006 264.531);          /* gray-200, Next before both picks */
+  --md-off-ink: oklch(70.7% 0.022 261.325);      /* gray-400 */
+
+  --md-most-hover: oklch(98.2% 0.018 155.826);   /* green-50 */
+  --md-most-hover-line: oklch(92.5% 0.084 155.995); /* green-200 */
+  --md-most-bg: oklch(96.2% 0.044 156.743);      /* green-100 */
+  --md-most-line: oklch(87.1% 0.15 154.449);     /* green-300 */
+  --md-most-ring: oklch(72.3% 0.219 149.579);    /* green-500 */
+  --md-most-ink: oklch(52.7% 0.154 150.069);     /* green-700 */
+  --md-most-icon: oklch(62.7% 0.194 149.214);    /* green-600 */
+
+  --md-least-hover: oklch(97.1% 0.013 17.38);    /* red-50 */
+  --md-least-hover-line: oklch(88.5% 0.062 18.334); /* red-200 */
+  --md-least-bg: oklch(93.6% 0.032 17.717);      /* red-100 */
+  --md-least-line: oklch(80.8% 0.114 19.571);    /* red-300 */
+  --md-least-ring: oklch(63.7% 0.237 25.331);    /* red-500 */
+  --md-least-ink: oklch(50.5% 0.213 27.518);     /* red-700 */
+  --md-least-icon: oklch(57.7% 0.245 27.325);    /* red-600 */
+
+  --md-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.demo-stage[data-theme='dark'] {
+  /* Neutral grays, like the Terminal and the sheets beside it, rather than
+     Tailwind's blue-tinted gray. Picks are tints of the light set's green and
+     red over the card, with the same solid ring. */
+  --md-page: oklch(14.5% 0 0);                   /* neutral-950 */
+  --md-surface: oklch(20.5% 0 0);                /* neutral-900 */
+  --md-line: oklch(26.9% 0 0);                   /* neutral-800 */
+  --md-line-strong: oklch(37.1% 0 0);            /* neutral-700 */
+  --md-ink: oklch(98.5% 0 0);                    /* neutral-50 */
+  --md-ink-2: oklch(87% 0 0);                    /* neutral-300 */
+  --md-ink-3: oklch(70.8% 0 0);                  /* neutral-400 */
+  --md-ink-4: oklch(70.8% 0 0);
+  --md-icon: oklch(55.6% 0 0);                   /* neutral-500 */
+  --md-chip: oklch(17.5% 0 0);
+  --md-option: oklch(23.5% 0 0);
+  --md-option-off: oklch(18.5% 0 0);
+  --md-option-off-ink: oklch(43.9% 0 0);         /* neutral-600 */
+  --md-track: oklch(26.9% 0 0);
+  --md-blue: oklch(54.6% 0.245 262.881);
+  --md-blue-hover: oklch(62.3% 0.214 259.815);   /* blue-500: lighter on hover at night */
+  --md-off: oklch(31% 0 0);                      /* Next before both picks, a step above the lines */
+  --md-off-ink: oklch(70.8% 0 0);
+
+  --md-most-hover: color-mix(in oklab, oklch(72.3% 0.219 149.579) 7%, oklch(20.5% 0 0));
+  --md-most-hover-line: color-mix(in oklab, oklch(72.3% 0.219 149.579) 30%, oklch(20.5% 0 0));
+  --md-most-bg: color-mix(in oklab, oklch(72.3% 0.219 149.579) 15%, oklch(20.5% 0 0));
+  --md-most-line: color-mix(in oklab, oklch(72.3% 0.219 149.579) 45%, oklch(20.5% 0 0));
+  --md-most-ring: oklch(72.3% 0.219 149.579);    /* green-500 */
+  --md-most-ink: oklch(87.1% 0.15 154.449);      /* green-300 */
+  --md-most-icon: oklch(79.2% 0.209 151.711);    /* green-400 */
+
+  --md-least-hover: color-mix(in oklab, oklch(63.7% 0.237 25.331) 7%, oklch(20.5% 0 0));
+  --md-least-hover-line: color-mix(in oklab, oklch(63.7% 0.237 25.331) 30%, oklch(20.5% 0 0));
+  --md-least-bg: color-mix(in oklab, oklch(63.7% 0.237 25.331) 15%, oklch(20.5% 0 0));
+  --md-least-line: color-mix(in oklab, oklch(63.7% 0.237 25.331) 45%, oklch(20.5% 0 0));
+  --md-least-ring: oklch(63.7% 0.237 25.331);    /* red-500 */
+  --md-least-ink: oklch(80.8% 0.114 19.571);     /* red-300 */
+  --md-least-icon: oklch(70.4% 0.191 22.216);    /* red-400 */
+
+  --md-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+}

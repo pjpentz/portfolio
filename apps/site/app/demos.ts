@@ -35,6 +35,10 @@ export const sceneLoaders: Record<DemoId, () => Promise<SceneDefinition>> = {
   'offsite-team': () => import('@portfolio/scene-offsite-team').then(module => module.offsiteTeam),
   'offsite-guide': () => import('@portfolio/scene-offsite-guide').then(module => module.offsiteGuide),
   'offsite-eggs': () => import('@portfolio/scene-offsite-eggs').then(module => module.offsiteEggs),
+  'maxdiff-survey': () => import('@portfolio/scene-maxdiff-survey').then(module => module.maxdiffSurvey),
+  'maxdiff-export': () => import('@portfolio/scene-maxdiff-export').then(module => module.maxdiffExport),
+  'maxdiff-answers': () => import('@portfolio/scene-maxdiff-answers').then(module => module.maxdiffAnswers),
+  'maxdiff-results': () => import('@portfolio/scene-maxdiff-results').then(module => module.maxdiffResults),
 };
 
 export const demos = Object.fromEntries(

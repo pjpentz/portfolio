@@ -280,5 +280,78 @@ export const stillData: Record<string, DemoStillData> = {
         }
       }
     }
+  },
+  "maxdiff-survey": {
+    "moments": {
+      "card": "6.38",
+      "page": "0",
+      "reduced": "0"
+    },
+    "frames": {
+      "0": {
+        "shot": {
+          "rect": {
+            "x": -40,
+            "y": -65.5,
+            "width": 960,
+            "height": 720
+          },
+          "scale": 1,
+          "pad": 0,
+          "align": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "crop": {
+          "x": -41,
+          "y": -66,
+          "width": 962,
+          "height": 721
+        },
+        "files": {
+          "light": {
+            "small": "maxdiff-survey-0ms-light-small.avif",
+            "large": "maxdiff-survey-0ms-light-large.avif"
+          },
+          "dark": {
+            "small": "maxdiff-survey-0ms-dark-small.avif",
+            "large": "maxdiff-survey-0ms-dark-large.avif"
+          }
+        }
+      },
+      "6.38": {
+        "shot": {
+          "rect": {
+            "x": 80,
+            "y": 105,
+            "width": 720,
+            "height": 738
+          },
+          "scale": 1,
+          "pad": 0,
+          "align": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "crop": {
+          "x": -53,
+          "y": 104,
+          "width": 986,
+          "height": 740
+        },
+        "files": {
+          "light": {
+            "small": "maxdiff-survey-6380ms-light-small.avif",
+            "large": "maxdiff-survey-6380ms-light-large.avif"
+          },
+          "dark": {
+            "small": "maxdiff-survey-6380ms-dark-small.avif",
+            "large": "maxdiff-survey-6380ms-dark-large.avif"
+          }
+        }
+      }
+    }
   }
 };

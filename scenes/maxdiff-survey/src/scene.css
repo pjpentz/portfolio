@@ -1,0 +1,3 @@
+/* The survey video's world: the page sits on the card like an app window. */
+.mds-scene .mds-world { position: relative; }
+.mds-scene .mds-rest { position: absolute; width: 24px; height: 24px; }

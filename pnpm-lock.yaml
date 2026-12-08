@@ -35,6 +35,18 @@ importers:
       '@portfolio/scene-gummygrab-split':
         specifier: workspace:*
         version: link:../../scenes/gummygrab-split
+      '@portfolio/scene-maxdiff-answers':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-answers
+      '@portfolio/scene-maxdiff-export':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-export
+      '@portfolio/scene-maxdiff-results':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-results
+      '@portfolio/scene-maxdiff-survey':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-survey
       '@portfolio/scene-mbc-hero':
         specifier: workspace:*
         version: link:../../scenes/mbc-hero
@@ -165,6 +177,18 @@ importers:
       '@portfolio/scene-gummygrab-split':
         specifier: workspace:*
         version: link:../../scenes/gummygrab-split
+      '@portfolio/scene-maxdiff-answers':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-answers
+      '@portfolio/scene-maxdiff-export':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-export
+      '@portfolio/scene-maxdiff-results':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-results
+      '@portfolio/scene-maxdiff-survey':
+        specifier: workspace:*
+        version: link:../../scenes/maxdiff-survey
       '@portfolio/scene-mbc-hero':
         specifier: workspace:*
         version: link:../../scenes/mbc-hero
@@ -384,6 +408,19 @@ importers:
         specifier: ^19.0.0
         version: 19.3.0
 
+  products/maxdiff:
+    dependencies:
+      '@portfolio/demo-engine':
+        specifier: workspace:*
+        version: link:../../packages/demo-engine
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+
   products/offsite:
     dependencies:
       '@portfolio/demo-engine':
@@ -513,6 +550,82 @@ importers:
       '@portfolio/ui-gummygrab':
         specifier: workspace:*
         version: link:../../products/gummygrab
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+
+  scenes/maxdiff-answers:
+    dependencies:
+      '@portfolio/demo-engine':
+        specifier: workspace:*
+        version: link:../../packages/demo-engine
+      '@portfolio/demo-kit':
+        specifier: workspace:*
+        version: link:../../packages/demo-kit
+      '@portfolio/ui-maxdiff':
+        specifier: workspace:*
+        version: link:../../products/maxdiff
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+
+  scenes/maxdiff-export:
+    dependencies:
+      '@portfolio/demo-engine':
+        specifier: workspace:*
+        version: link:../../packages/demo-engine
+      '@portfolio/demo-kit':
+        specifier: workspace:*
+        version: link:../../packages/demo-kit
+      '@portfolio/ui-maxdiff':
+        specifier: workspace:*
+        version: link:../../products/maxdiff
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+
+  scenes/maxdiff-results:
+    dependencies:
+      '@portfolio/demo-engine':
+        specifier: workspace:*
+        version: link:../../packages/demo-engine
+      '@portfolio/demo-kit':
+        specifier: workspace:*
+        version: link:../../packages/demo-kit
+      '@portfolio/ui-maxdiff':
+        specifier: workspace:*
+        version: link:../../products/maxdiff
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+
+  scenes/maxdiff-survey:
+    dependencies:
+      '@portfolio/demo-engine':
+        specifier: workspace:*
+        version: link:../../packages/demo-engine
+      '@portfolio/demo-kit':
+        specifier: workspace:*
+        version: link:../../packages/demo-kit
+      '@portfolio/ui-maxdiff':
+        specifier: workspace:*
+        version: link:../../products/maxdiff
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
