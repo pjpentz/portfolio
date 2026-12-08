@@ -165,7 +165,7 @@ export const archive: ArchiveProject[] = [
     title: 'MaxDiff survey',
     company: 'SimplePractice',
     year: '2025',
-    line: 'A survey I built to find which metrics practice owners care most about, taken by 122 customers',
+    line: 'A survey I built to find which metrics practice owners care most about',
     tab: 'product',
     // The first question with both picks made, drawn from the studio on a
     // see-through background.
