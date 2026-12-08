@@ -1,0 +1,119 @@
+/* The survey's desktop layout, ported from its Tailwind classes at real size
+   (max-diff-survey-tool, src/components). Radii follow its shadcn theme: lg is
+   10 px, md is 8 px. Every value is the product's own. */
+
+.md-page {
+  box-sizing: border-box;
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-page);
+  color: var(--md-ink);
+  font-family: var(--md-font);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.md-page *, .md-page *::before, .md-page *::after { box-sizing: border-box; }
+
+/* The header: white, a line below, the title centred (py-4, text-base, medium). */
+.md-header {
+  flex: none;
+  padding: 16px 0;
+  background: var(--md-surface);
+  border-bottom: 1px solid var(--md-line);
+  text-align: center;
+  font-weight: 500;
+}
+
+.md-body { position: relative; flex: 1; }
+.md-screen { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; padding: 32px 16px; }
+
+.md-card {
+  width: 100%;
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: 10px;
+  padding: 32px;
+  box-shadow: var(--md-shadow);
+}
+
+/* Welcome (max-w-lg). */
+.md-welcome { max-width: 512px; text-align: center; }
+.md-welcome-title { max-width: 384px; margin: 0 auto 16px; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--md-ink); }
+.md-welcome-copy { margin-bottom: 16px; text-align: left; }
+.md-welcome-copy p { margin: 0 0 16px; color: var(--md-ink-2); line-height: 1.625; }
+.md-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: 8px;
+  background: var(--md-chip);
+  color: var(--md-ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+.md-time svg { color: var(--md-ink-3); }
+
+.md-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--md-blue);
+  color: var(--md-on-blue);
+  font-weight: 500;
+}
+.md-button.is-hover { background: var(--md-blue-hover); }
+.md-button.is-off { background: var(--md-off); color: var(--md-off-ink); }
+.md-start { width: 100%; }
+
+/* Question (max-w-2xl). */
+.md-question { max-width: 672px; }
+.md-legend { margin: 0 0 24px; text-align: center; font-size: 20px; line-height: 28px; color: var(--md-ink); }
+.md-legend b { font-weight: 600; }
+.md-items { margin-bottom: 32px; }
+.md-row { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 16px 0; }
+.md-row + .md-row { border-top: 1px solid var(--md-line); }
+
+.md-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 2px solid var(--md-line);
+  border-radius: 10px;
+  background: var(--md-option);
+  color: var(--md-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.md-pick svg { color: var(--md-icon); }
+.md-pick.is-off { background: var(--md-option-off); color: var(--md-option-off-ink); }
+.md-most.is-hover { background: var(--md-most-hover); border-color: var(--md-most-hover-line); color: var(--md-most-ink); box-shadow: var(--md-shadow); }
+.md-least.is-hover { background: var(--md-least-hover); border-color: var(--md-least-hover-line); color: var(--md-least-ink); box-shadow: var(--md-shadow); }
+/* Picked: the tinted fill, its line, a 2 px ring outside it, and the filled icon. */
+.md-most.is-on { background: var(--md-most-bg); border-color: var(--md-most-line); color: var(--md-most-ink); box-shadow: var(--md-shadow), 0 0 0 2px var(--md-most-ring); }
+.md-most.is-on svg { color: var(--md-most-icon); }
+.md-least.is-on { background: var(--md-least-bg); border-color: var(--md-least-line); color: var(--md-least-ink); box-shadow: var(--md-shadow), 0 0 0 2px var(--md-least-ring); }
+.md-least.is-on svg { color: var(--md-least-icon); }
+
+.md-item { padding: 16px; }
+.md-item-label { font-weight: 600; color: var(--md-ink); }
+.md-item-copy { margin: 0; font-size: 14px; line-height: 1.625; color: var(--md-ink-3); }
+
+.md-footer { display: flex; align-items: center; justify-content: space-between; }
+.md-progress { display: flex; flex-direction: column; gap: 8px; }
+.md-count { font-size: 12px; line-height: 16px; color: var(--md-ink-4); }
+.md-track { position: relative; min-width: 300px; height: 8px; border-radius: 999px; background: var(--md-track); overflow: hidden; }
+.md-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--md-blue); }
+.md-next { margin-left: 24px; }

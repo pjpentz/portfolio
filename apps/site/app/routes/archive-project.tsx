@@ -232,13 +232,13 @@ function Gallery({ photos, columns, caption, credit }: { photos: ArchiveImage[];
  * page a visit opens on, its still is the scene's own markup; after a page
  * change a lead demo shows a priority image still like Select Work heroes.
  */
-function Demo({ demo, label, lead }: ArchiveDemo & { lead: boolean }) {
+function Demo({ demo, label, frozen, lead }: ArchiveDemo & { lead: boolean }) {
   const load = demos[demo];
   const markup = useStillMarkup(demo);
   const image = lead ? heroStill(demo, 'page', 'priority') : undefined;
   return (
     <MediaFrame placeholder={label}>
-      <DemoPlayback key={demo} load={load} label={label} placeholder={label} still={image || markup ? { image, markup } : undefined} timing={demoTimings[demo]} />
+      <DemoPlayback key={demo} load={load} label={label} placeholder={label} frozen={frozen} still={image || markup ? { image, markup } : undefined} timing={demoTimings[demo]} />
     </MediaFrame>
   );
 }

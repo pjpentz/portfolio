@@ -1,0 +1,68 @@
+/* A plain spreadsheet, as an imported CSV looks: Arial at 13 px, light
+   gridlines, gray column letters and row numbers. Light and dark. */
+
+.demo-stage {
+  --kit-sheet-bg: #ffffff;
+  --kit-sheet-ink: #1f1f1f;
+  --kit-sheet-grid: #e1e3e1;
+  --kit-sheet-head: #f8f9fa;
+  --kit-sheet-head-ink: #5f6368;
+  --kit-sheet-gutter: 40px;
+}
+
+.demo-stage[data-theme='dark'] {
+  --kit-sheet-bg: #1f1f1f;
+  --kit-sheet-ink: #e3e3e3;
+  --kit-sheet-grid: #3c3c3c;
+  --kit-sheet-head: #282828;
+  --kit-sheet-head-ink: #a3a3a3;
+}
+
+.kit-sheet {
+  position: absolute;
+  display: grid;
+  grid-auto-rows: 26px;
+  overflow: hidden;
+  background: var(--kit-sheet-bg);
+  color: var(--kit-sheet-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 26px;
+  border-radius: var(--demo-panel-radius);
+  box-shadow: var(--demo-float-shadow);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kit-sheet > span {
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 1px solid var(--kit-sheet-grid);
+  border-bottom: 1px solid var(--kit-sheet-grid);
+}
+
+.kit-sheet-cell { padding: 0 6px; }
+.kit-sheet-corner, .kit-sheet-letter, .kit-sheet-number {
+  background: var(--kit-sheet-head);
+  color: var(--kit-sheet-head-ink);
+  font-size: 11px;
+  text-align: center;
+}
+.kit-sheet-letter { border-bottom-color: var(--kit-sheet-grid); }
+
+/* The last rows fade out inside the sheet, which keeps its edges and shadow:
+   a wash of the sheet's own color, clear at the top of those rows and solid
+   just before its bottom edge. */
+.kit-sheet-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--kit-sheet-fade) * 26px);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--kit-sheet-bg) 60%, transparent) 45%,
+    var(--kit-sheet-bg) 85%
+  );
+}

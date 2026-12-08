@@ -23,8 +23,12 @@ export type ArchiveImage = {
   shape?: 'square';
 };
 
-/** A coded scene from the site's demo registry, played on its 4:3 card like a project's highlight. */
-export type ArchiveDemo = { demo: DemoId; label: string };
+/**
+ * A coded scene from the site's demo registry, played on its 4:3 card like a
+ * project's highlight. `frozen` holds it on one frame, for a figure such as a
+ * spreadsheet, with no Play button.
+ */
+export type ArchiveDemo = { demo: DemoId; label: string; frozen?: boolean };
 
 export type ArchiveBlock =
   | { images: ArchiveImage[] }
@@ -148,6 +152,29 @@ export const archive: ArchiveProject[] = [
     sections: [
       { blocks: [{ demo: 'offsite-guide', label: 'Offsite trip guide on a phone' }] },
       { title: 'Easter eggs', blocks: [{ demo: 'offsite-eggs', label: 'Easter eggs' }] },
+    ],
+  },
+  {
+    // The MaxDiff survey Patrick built to rank sixteen practice metrics for
+    // Analytics (December 8, 2026). A coded replica of the survey leads, then
+    // the export script's run and the two sheets it wrote. The respondents
+    // sheet stays off the page: it holds customers' contact details and
+    // comments. Numbers are the final export of January 3, 2026, 122 completed
+    // surveys. scenes/maxdiff-survey/spec.md.
+    id: 'maxdiff-survey',
+    title: 'MaxDiff survey',
+    company: 'SimplePractice',
+    year: '2025',
+    line: 'A survey I built to find which metrics practice owners care most about, taken by 122 customers',
+    tab: 'product',
+    // The first question with both picks made, drawn from the studio on a
+    // see-through background.
+    thumbnail: { from: 'sources/maxdiff-question.png', fit: 'top' },
+    sections: [
+      { blocks: [{ demo: 'maxdiff-survey', label: 'MaxDiff survey' }] },
+      { title: 'Collecting the results', blocks: [{ demo: 'maxdiff-export', label: 'The export script in a terminal', frozen: true }] },
+      { title: 'Answers', blocks: [{ demo: 'maxdiff-answers', label: 'Answers sheet', frozen: true }] },
+      { title: 'Results', blocks: [{ demo: 'maxdiff-results', label: 'Results sheet', frozen: true }] },
     ],
   },
   {

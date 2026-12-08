@@ -89,5 +89,20 @@ export const demoTimings: Record<DemoId, DemoTiming> = {
   "offsite-eggs": {
     "duration": 31.73,
     "startTime": 0.3
+  },
+  "maxdiff-survey": {
+    "duration": 9.9
+  },
+  "maxdiff-export": {
+    "duration": 1,
+    "startTime": 0.5
+  },
+  "maxdiff-answers": {
+    "duration": 1,
+    "startTime": 0.5
+  },
+  "maxdiff-results": {
+    "duration": 1,
+    "startTime": 0.5
   }
 };

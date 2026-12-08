@@ -35,6 +35,10 @@ import { offsiteSimHero } from '@portfolio/scene-offsite-sim-hero';
 import { offsiteEggs } from '@portfolio/scene-offsite-eggs';
 import { offsiteReports } from '@portfolio/scene-offsite-reports';
 import { offsiteTeam } from '@portfolio/scene-offsite-team';
+import { maxdiffAnswers } from '@portfolio/scene-maxdiff-answers';
+import { maxdiffExport } from '@portfolio/scene-maxdiff-export';
+import { maxdiffResults } from '@portfolio/scene-maxdiff-results';
+import { maxdiffSurvey } from '@portfolio/scene-maxdiff-survey';
 
 import type { Reference } from '../../../tools/reference-format.ts';
 
@@ -83,4 +87,9 @@ export const scenes: StudioScene[] = [
   { scene: offsiteEggs },
   { scene: offsiteReports },
   { scene: offsiteTeam },
+  // MaxDiff survey (Archive): directed from the survey tool's code and its real exports.
+  { scene: maxdiffSurvey },
+  { scene: maxdiffExport },
+  { scene: maxdiffAnswers },
+  { scene: maxdiffResults },
 ];

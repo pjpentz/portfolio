@@ -2,7 +2,7 @@
 // Demo ids name coded scenes; the site maps each id to its scene package.
 import type { ProjectSlug } from './paths.ts';
 
-export type DemoId = 'saywave-hero' | 'mbc-hero' | 'gummygrab-hero' | 'gummygrab-capture' | 'gummygrab-board' | 'gummygrab-split' | 'mbc-scheduling' | 'mbc-scoring' | 'mbc-progress' | 'mbc-system' | 'saywave-visualizers' | 'saywave-transform' | 'saywave-review' | 'saywave-onboarding' | 'spr-hero' | 'spr-branding' | 'spr-navigation' | 'spr-theming' | 'offsite-sim-hero' | 'offsite-reports' | 'offsite-build' | 'offsite-board' | 'offsite-team' | 'offsite-guide' | 'offsite-eggs';
+export type DemoId = 'saywave-hero' | 'mbc-hero' | 'gummygrab-hero' | 'gummygrab-capture' | 'gummygrab-board' | 'gummygrab-split' | 'mbc-scheduling' | 'mbc-scoring' | 'mbc-progress' | 'mbc-system' | 'saywave-visualizers' | 'saywave-transform' | 'saywave-review' | 'saywave-onboarding' | 'spr-hero' | 'spr-branding' | 'spr-navigation' | 'spr-theming' | 'offsite-sim-hero' | 'offsite-reports' | 'offsite-build' | 'offsite-board' | 'offsite-team' | 'offsite-guide' | 'offsite-eggs' | 'maxdiff-survey' | 'maxdiff-export' | 'maxdiff-answers' | 'maxdiff-results';
 
 export type Media = {
   /** A coded demo, once its scene exists. */

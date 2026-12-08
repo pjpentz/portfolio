@@ -42,7 +42,7 @@ export const projectStills = (project: Project): PageStill[] => [project.hero, .
 
 /** An Archive project: each demo among its sections. */
 export const archiveStills = (project: ArchiveProject): PageStill[] =>
-  project.sections.flatMap(section => section.blocks.flatMap(block => ('demo' in block ? still(block.demo, 'page') : [])));
+  project.sections.flatMap(section => section.blocks.flatMap(block => ('demo' in block ? still(block.demo, 'page', block.frozen) : [])));
 
 /** Every prerendered page with demos, by path. Archive pages only while After hours is on. */
 export function stillPages(projects: readonly Project[], archive: readonly ArchiveProject[], afterHours: boolean): Map<string, PageStill[]> {
