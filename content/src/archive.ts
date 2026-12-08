@@ -168,8 +168,9 @@ export const archive: ArchiveProject[] = [
     line: 'A survey I built to find which metrics practice owners care most about',
     tab: 'product',
     // The first question with both picks made, drawn from the studio on a
-    // see-through background.
-    thumbnail: { from: 'sources/maxdiff-question.png', fit: 'top' },
+    // see-through background. The whole card, centred and uncut (Patrick,
+    // December 8, 2026).
+    thumbnail: { from: 'sources/maxdiff-question.png' },
     sections: [
       { blocks: [{ demo: 'maxdiff-survey', label: 'MaxDiff survey' }] },
       { title: 'Collecting the results', blocks: [{ demo: 'maxdiff-export', label: 'The export script in a terminal', frozen: true }] },
