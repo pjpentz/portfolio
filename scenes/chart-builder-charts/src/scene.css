@@ -1,0 +1,3 @@
+/* The charts still: four chart cards in a grid on the card. */
+.cbc-scene .cbc-world { position: relative; }
+.cbc-scene .cbc-grid { position: absolute; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

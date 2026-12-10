@@ -11,6 +11,9 @@
   "dependencies": {
     "@portfolio/content": "workspace:*",
     "@portfolio/demo-engine": "workspace:*",
+    "@portfolio/scene-chart-builder": "workspace:*",
+    "@portfolio/scene-chart-builder-charts": "workspace:*",
+    "@portfolio/scene-chart-builder-columns": "workspace:*",
     "@portfolio/scene-gummygrab-board": "workspace:*",
     "@portfolio/scene-gummygrab-capture": "workspace:*",
     "@portfolio/scene-gummygrab-hero": "workspace:*",

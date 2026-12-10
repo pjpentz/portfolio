@@ -39,6 +39,9 @@ import { maxdiffAnswers } from '@portfolio/scene-maxdiff-answers';
 import { maxdiffExport } from '@portfolio/scene-maxdiff-export';
 import { maxdiffResults } from '@portfolio/scene-maxdiff-results';
 import { maxdiffSurvey } from '@portfolio/scene-maxdiff-survey';
+import { chartBuilder } from '@portfolio/scene-chart-builder';
+import { chartBuilderCharts } from '@portfolio/scene-chart-builder-charts';
+import { chartBuilderColumns } from '@portfolio/scene-chart-builder-columns';
 
 import type { Reference } from '../../../tools/reference-format.ts';
 
@@ -92,4 +95,8 @@ export const scenes: StudioScene[] = [
   { scene: maxdiffExport },
   { scene: maxdiffAnswers },
   { scene: maxdiffResults },
+  // Chart builder (Archive): directed from the tool's code and Patrick's saved views.
+  { scene: chartBuilder },
+  { scene: chartBuilderColumns },
+  { scene: chartBuilderCharts },
 ];
