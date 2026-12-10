@@ -1,0 +1,130 @@
+/* The chart builder's colors, from its compiled Tailwind v4 classes and its
+   own overrides (insight-builder, src/index.css and src/styles/globals.css):
+   Tailwind's blue-tinted grays, SimplePractice's blues in place of Tailwind's,
+   and Recharts colors set in code. The tool only ever had a light look; the
+   dark set is new design work on neutral grays that keeps its hierarchy: a
+   white page and cards become dark ones, blue stays the action color, and
+   chart lines lighten enough to read. Both sit on the demo stage, whose
+   data-theme picks the set. */
+
+.demo-stage {
+  --cb-font: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --cb-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cb-page: oklch(100% 0 0);                    /* the page under the cards */
+  --cb-surface: oklch(100% 0 0);                 /* white cards and dialogs */
+  --cb-band: oklch(98.5% 0.002 247.839);         /* gray-50: the wizard's stepper, the preview box */
+  --cb-chip: oklch(96.7% 0.003 264.542);         /* gray-100 */
+  --cb-edge: rgb(0 0 0 / 10%);                   /* shadcn's --border, under plain `border` */
+  --cb-line: oklch(92.8% 0.006 264.531);         /* gray-200 */
+  --cb-line-strong: oklch(87.2% 0.01 258.338);   /* gray-300 */
+  --cb-ink: oklch(21% 0.034 264.665);            /* gray-900 */
+  --cb-ink-2: oklch(27.8% 0.033 256.848);        /* gray-800 */
+  --cb-ink-3: oklch(37.3% 0.034 259.733);        /* gray-700 */
+  --cb-ink-4: oklch(44.6% 0.03 256.802);         /* gray-600 */
+  --cb-ink-5: oklch(55.1% 0.027 264.364);        /* gray-500 */
+  --cb-icon: oklch(70.7% 0.022 261.325);         /* gray-400 */
+  --cb-heading: oklch(14.5% 0 0);                /* shadcn's --foreground, for unstyled headings */
+  --cb-placeholder: oklch(55.1% 0.027 264.364 / 70%);
+
+  --cb-blue: #1371c8;                            /* the tool's blue-600 */
+  --cb-blue-hover: #105a9f;                      /* blue-700 */
+  --cb-blue-ring: #1f85d4;                       /* blue-500, the focus ring */
+  --cb-blue-edge: #4799db;                       /* blue-400, the edit buttons' border */
+  --cb-blue-tint: #e8f2fc;                       /* blue-50 */
+  --cb-blue-line: #a3cbf3;                       /* blue-200 */
+  --cb-blue-ink: #105a9f;                        /* blue-700, a picked chart type */
+  --cb-blue-note: #0c4376;                       /* blue-800 */
+  --cb-blue-title: #082d4d;                      /* blue-900 */
+  --cb-on-blue: oklch(100% 0 0);
+  --cb-green: oklch(62.7% 0.194 149.214);        /* green-600 */
+  --cb-green-tint: oklch(98.2% 0.018 155.826);   /* green-50 */
+  --cb-green-line: oklch(92.5% 0.084 155.995);   /* green-200 */
+  --cb-green-ink: oklch(44.8% 0.119 151.328);    /* green-800 */
+  --cb-accent: #1a73e8;                          /* the browser's own radio buttons */
+  --cb-radio-edge: oklch(55.6% 0 0);
+
+  --cb-overlay: rgb(0 0 0 / 50%);
+  --cb-bar: oklch(37.3% 0.034 259.733);          /* gray-700: the edit bar */
+  --cb-bar-2: oklch(44.6% 0.03 256.802);         /* gray-600 */
+  --cb-bar-on: oklch(21% 0.034 264.665);         /* gray-900 */
+  --cb-bar-ink: oklch(92.8% 0.006 264.531);      /* gray-200 */
+  --cb-bar-dim: oklch(70.7% 0.022 261.325);      /* gray-400 */
+
+  /* Recharts, as the tool sets it up (ChartCard.tsx, GridConfigPopover.tsx). */
+  --cb-grid: #d4d4d4;
+  --cb-axis: #cfcfcf;
+  --cb-tick: #6b7280;
+  --cb-series: #1371c8;
+  --cb-goal: #333333;
+  --cb-goal-black: #000000;
+  --cb-pace: #707070;
+  --cb-ocean: #428dd3;
+  --cb-light-blue: #accdec;
+  --cb-slate: #a9b6be;
+  --cb-lemon: #ffcd45;
+  --cb-salmon: #ff957d;
+  --cb-purple: #918af0;
+
+  --cb-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --cb-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.demo-stage[data-theme='dark'] {
+  --cb-page: oklch(14.5% 0 0);                   /* neutral-950 */
+  --cb-surface: oklch(20.5% 0 0);                /* neutral-900 */
+  --cb-band: oklch(17.5% 0 0);
+  --cb-chip: oklch(26.9% 0 0);
+  --cb-edge: rgb(255 255 255 / 10%);
+  --cb-line: oklch(26.9% 0 0);                   /* neutral-800 */
+  --cb-line-strong: oklch(37.1% 0 0);            /* neutral-700 */
+  --cb-ink: oklch(98.5% 0 0);
+  --cb-ink-2: oklch(92.2% 0 0);
+  --cb-ink-3: oklch(87% 0 0);
+  --cb-ink-4: oklch(70.8% 0 0);
+  --cb-ink-5: oklch(70.8% 0 0);
+  --cb-icon: oklch(55.6% 0 0);
+  --cb-heading: oklch(98.5% 0 0);
+  --cb-placeholder: oklch(70.8% 0 0 / 60%);
+
+  --cb-blue: #1f7bd0;
+  --cb-blue-hover: #4799db;
+  --cb-blue-ring: #4799db;
+  --cb-blue-edge: #3a86c9;
+  --cb-blue-tint: color-mix(in oklab, #1f85d4 16%, oklch(20.5% 0 0));
+  --cb-blue-line: color-mix(in oklab, #1f85d4 45%, oklch(20.5% 0 0));
+  --cb-blue-ink: #a3cbf3;
+  --cb-blue-note: #d1e5f9;
+  --cb-blue-title: #e8f2fc;
+  --cb-green: oklch(62.7% 0.194 149.214);
+  --cb-green-tint: color-mix(in oklab, oklch(72.3% 0.219 149.579) 10%, oklch(20.5% 0 0));
+  --cb-green-line: color-mix(in oklab, oklch(72.3% 0.219 149.579) 40%, oklch(20.5% 0 0));
+  --cb-green-ink: oklch(87.1% 0.15 154.449);
+  --cb-accent: #3b8cf0;
+  --cb-radio-edge: oklch(55.6% 0 0);
+
+  --cb-overlay: rgb(0 0 0 / 60%);
+  --cb-bar: oklch(30% 0 0);
+  --cb-bar-2: oklch(37% 0 0);
+  --cb-bar-on: oklch(14.5% 0 0);
+  --cb-bar-ink: oklch(87% 0 0);
+  --cb-bar-dim: oklch(55.6% 0 0);
+
+  --cb-grid: oklch(34% 0 0);
+  --cb-axis: oklch(40% 0 0);
+  --cb-tick: oklch(70.8% 0 0);
+  --cb-series: #3b8fdc;
+  --cb-goal: oklch(87% 0 0);
+  --cb-goal-black: oklch(92.2% 0 0);
+  --cb-pace: oklch(62% 0 0);
+  --cb-ocean: #4f9ae0;
+  /* A pale tint sits near the page in light; in dark that means dim, not light. */
+  --cb-light-blue: oklch(44% 0.07 250);
+  --cb-slate: oklch(58% 0.02 230);
+  --cb-lemon: oklch(74% 0.13 85);
+  --cb-salmon: oklch(66% 0.12 35);
+  --cb-purple: oklch(60% 0.12 285);
+
+  --cb-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --cb-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+}

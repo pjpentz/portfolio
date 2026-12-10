@@ -39,6 +39,9 @@ export const sceneLoaders: Record<DemoId, () => Promise<SceneDefinition>> = {
   'maxdiff-export': () => import('@portfolio/scene-maxdiff-export').then(module => module.maxdiffExport),
   'maxdiff-answers': () => import('@portfolio/scene-maxdiff-answers').then(module => module.maxdiffAnswers),
   'maxdiff-results': () => import('@portfolio/scene-maxdiff-results').then(module => module.maxdiffResults),
+  'chart-builder': () => import('@portfolio/scene-chart-builder').then(module => module.chartBuilder),
+  'chart-builder-columns': () => import('@portfolio/scene-chart-builder-columns').then(module => module.chartBuilderColumns),
+  'chart-builder-charts': () => import('@portfolio/scene-chart-builder-charts').then(module => module.chartBuilderCharts),
 };
 
 export const demos = Object.fromEntries(

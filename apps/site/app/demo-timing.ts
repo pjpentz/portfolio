@@ -104,5 +104,16 @@ export const demoTimings: Record<DemoId, DemoTiming> = {
   "maxdiff-results": {
     "duration": 1,
     "startTime": 0.5
+  },
+  "chart-builder": {
+    "duration": 13.150000000000002
+  },
+  "chart-builder-columns": {
+    "duration": 1,
+    "startTime": 0.5
+  },
+  "chart-builder-charts": {
+    "duration": 1,
+    "startTime": 0.5
   }
 };

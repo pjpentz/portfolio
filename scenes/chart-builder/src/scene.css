@@ -1,0 +1,3 @@
+/* The chart builder video's world: the report page sits on the card like an app window. */
+.cbv-scene .cbv-world { position: relative; }
+.cbv-scene .cbv-rest { position: absolute; width: 24px; height: 24px; }

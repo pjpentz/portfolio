@@ -179,6 +179,28 @@ export const archive: ArchiveProject[] = [
     ],
   },
   {
+    // The chart builder Patrick made for his practice insights work, so he could
+    // stop drawing charts by hand in Figma (December 10, 2026). A coded replica
+    // leads: a pasted row becomes a bar chart, then a line. The column config
+    // step and four charts the tool made follow, frozen. Only the tool itself
+    // shows; the report sits in a plain window. scenes/chart-builder/spec.md.
+    id: 'chart-builder',
+    title: 'Chart builder',
+    company: 'SimplePractice',
+    year: '2026',
+    line: 'A quick tool I built for my practice insights work, so I could stop drawing charts by hand in Figma',
+    tab: 'product',
+    // The bar chart card alone (Patrick, December 10, 2026), drawn from the
+    // studio on a see-through background at 549 px wide, so the whole card
+    // fills the list's 4:3 thumbnail instead of sitting in it as a strip.
+    thumbnail: { from: 'sources/chart-builder-card.png' },
+    sections: [
+      { blocks: [{ demo: 'chart-builder', label: 'Chart builder' }] },
+      { title: 'Setting up the data', blocks: [{ demo: 'chart-builder-columns', label: 'Column config in the Configure data wizard', frozen: true }] },
+      { title: 'Charts it made', blocks: [{ demo: 'chart-builder-charts', label: 'Four chart cards the tool made', frozen: true }] },
+    ],
+  },
+  {
     // Patrick designed the flow and layout, with data-based versions of each
     // slide for different practices. Marketing restyled it before launch, keeping
     // the flow (Patrick, December 1, 2026). His cream version leads; the shipped

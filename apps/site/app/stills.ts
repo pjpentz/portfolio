@@ -353,5 +353,78 @@ export const stillData: Record<string, DemoStillData> = {
         }
       }
     }
+  },
+  "chart-builder": {
+    "moments": {
+      "card": "11.18",
+      "page": "0",
+      "reduced": "11.18"
+    },
+    "frames": {
+      "0": {
+        "shot": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1072,
+            "height": 804
+          },
+          "scale": 1,
+          "pad": 0,
+          "align": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "crop": {
+          "x": -1,
+          "y": -1,
+          "width": 1073,
+          "height": 806
+        },
+        "files": {
+          "light": {
+            "small": "chart-builder-0ms-light-small.avif",
+            "large": "chart-builder-0ms-light-large.avif"
+          },
+          "dark": {
+            "small": "chart-builder-0ms-dark-small.avif",
+            "large": "chart-builder-0ms-dark-large.avif"
+          }
+        }
+      },
+      "11.18": {
+        "shot": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1072,
+            "height": 804
+          },
+          "scale": 1,
+          "pad": 0,
+          "align": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "crop": {
+          "x": -1,
+          "y": -1,
+          "width": 1073,
+          "height": 806
+        },
+        "files": {
+          "light": {
+            "small": "chart-builder-11180ms-light-small.avif",
+            "large": "chart-builder-11180ms-light-large.avif"
+          },
+          "dark": {
+            "small": "chart-builder-11180ms-dark-small.avif",
+            "large": "chart-builder-11180ms-dark-large.avif"
+          }
+        }
+      }
+    }
   }
 };
