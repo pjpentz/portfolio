@@ -12,6 +12,7 @@ import { hasRoomBelow, ROOMS, roomOf } from './after-hours/rooms.ts';
 import { isConstrainedNetwork, prefetchRouteScenes, PROJECT_PAGE } from './route-prefetch.ts';
 import { sceneLists } from './scene-files.ts';
 import { musicLibrary } from './music.ts';
+import { dropOwnVisits, OwnVisitMark } from './own-visits.ts';
 // Dev only: the studio's options link opens the site in a theme, or as touch (options.ts).
 import './options.ts';
 import type { Route } from './+types/root';
@@ -146,9 +147,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <RouteFocus />
         <HistoryTransitions />
         <PageChangeCleanup />
-        {/* Vercel's page views and load times: no cookies, and each loads its script from this site's own address. */}
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel's page views and load times: no cookies, and each loads its script from this site's own address. The owner's own visits aren't sent (own-visits.ts). */}
+        <OwnVisitMark />
+        <Analytics beforeSend={dropOwnVisits} />
+        <SpeedInsights beforeSend={dropOwnVisits} />
         <Scripts />
       </body>
     </html>
